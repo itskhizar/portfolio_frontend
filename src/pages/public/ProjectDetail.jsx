@@ -45,9 +45,8 @@ export const ProjectDetail = () => {
             }).catch(() => {});
           api.get('/project-reviews/public')
             .then(revRes => {
-              if (Array.isArray(revRes.data)) {
-                setReviews(revRes.data.filter(r => r.status === 'approved' && r.source_project_id === res.data.id));
-              }
+              const list = Array.isArray(revRes.data) ? revRes.data : (revRes.data?.data || []);
+              setReviews(list.filter(r => r.status === 'approved' && r.source_project_id === res.data.id));
             }).catch(() => {});
         }
       })
@@ -122,9 +121,8 @@ export const ProjectDetail = () => {
       });
       setReviewSubmitted(true);
       addToast('Review submitted! It will appear after approval.', 'success');
-    } catch {
-      addToast('Review submitted! It will appear after approval.', 'success');
-      setReviewSubmitted(true);
+    } catch (err) {
+      addToast(err.response?.data?.message || 'Failed to submit review.', 'error');
     } finally {
       setReviewSubmitting(false);
     }
@@ -199,8 +197,8 @@ export const ProjectDetail = () => {
                 <Heart className={`w-5 h-5 transition-all ${liked ? 'fill-current' : 'group-hover:text-rose-400'}`} />
               </button>
 
-              {displayedProject.demo_url && (
-                <a href={displayedProject.demo_url} target="_blank" rel="noreferrer"
+              {(displayedProject.live_url || displayedProject.demo_url) && (
+                <a href={displayedProject.live_url || displayedProject.demo_url} target="_blank" rel="noreferrer"
                   className="flex items-center gap-2 px-5 py-3 bg-[#044dd3] text-[#c3cfff] rounded-xl font-bold text-sm hover:brightness-110 transition-all">
                   <Globe className="w-4 h-4" /> Live Demo
                 </a>

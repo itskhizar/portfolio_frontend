@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
+import { unwrapList } from '../../utils/apiHelpers';
 
 export const ClientInvoices = () => {
   const { addToast } = useToast();
@@ -21,7 +22,7 @@ export const ClientInvoices = () => {
     const fetchInvoices = async () => {
       try {
         const res = await api.get('/invoices');
-        setInvoices(res.data || []);
+        setInvoices(unwrapList(res));
       } catch (err) {
         console.error('Failed to load client invoices:', err);
         addToast('Failed to retrieve billing records.', 'error');
@@ -153,9 +154,9 @@ export const ClientInvoices = () => {
                       ${Number(inv.total_amount).toFixed(2)}
                     </td>
                     <td className="px-6 py-4.5 text-right">
-                      {inv.shareable_link_token ? (
+                      {inv.share_token || inv.shareable_link_token ? (
                         <Link 
-                          to={`/invoices/view/${inv.shareable_link_token}`}
+                          to={`/invoices/view/${inv.share_token || inv.shareable_link_token}`}
                           target="_blank"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg font-bold text-xs transition"
                         >

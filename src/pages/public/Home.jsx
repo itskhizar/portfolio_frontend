@@ -45,6 +45,7 @@ export const Home = () => {
   const [reviews, setReviews] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [services, setServices] = useState([]);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
 
   // Typewriter effect state
@@ -98,13 +99,20 @@ export const Home = () => {
       })
       .catch(err => console.log('Service Categories Snapshot fallbacks:', err));
 
+    // 4b. Fetch actual Services
+    api.get('/services')
+      .then(res => {
+        const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        setServices(list.filter(s => s.is_active).slice(0, 6));
+      })
+      .catch(err => console.log('Services Snapshot fallbacks:', err));
+
     // 5. Fetch Client Reviews
     api.get('/project-reviews/public')
       .then(res => {
-        if (Array.isArray(res.data)) {
-          const approved = res.data.filter(r => r.status === 'approved');
-          setReviews(approved);
-        }
+        const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        const approved = list.filter(r => r.status === 'approved');
+        setReviews(approved);
       })
       .catch(err => console.log('Reviews Snapshot fallbacks:', err));
 
@@ -209,17 +217,17 @@ export const Home = () => {
     {
       reviewer_name: 'Marcus Thorne',
       project_category: 'CTO, SaaS Development',
-      comment: "Khizar's ability to translate our abstract requirements into a high-performance system was exceptional. The codebase is clean, the deployment was flawless, and the performance exceeds all expectations."
+      review_text: "Khizar's ability to translate our abstract requirements into a high-performance system was exceptional. The codebase is clean, the deployment was flawless, and the performance exceeds all expectations."
     },
     {
       reviewer_name: 'Sarah Chen',
       project_category: 'Founder, Fintech-X',
-      comment: "Exceptional attention to detail in the API architecture. Best freelancer we've worked with in years."
+      review_text: "Exceptional attention to detail in the API architecture. Best freelancer we've worked with in years."
     },
     {
       reviewer_name: 'David Miller',
       project_category: 'VP Product, Cloud Scale',
-      comment: "Delivered a complex multi-tenant system ahead of schedule. Highly recommend for SaaS projects."
+      review_text: "Delivered a complex multi-tenant system ahead of schedule. Highly recommend for SaaS projects."
     }
   ];
 
@@ -271,7 +279,12 @@ export const Home = () => {
     { id: 's2', name: 'Mobile Solutions', slug: 'mobile-app', description: 'Native-feel iOS and Android applications built with speed.' },
     { id: 's3', name: 'API Architecture', slug: 'api-development', description: 'Scalable backends and seamless third-party integrations.' }
   ];
-  const displayedServices = categories.length > 0 ? categories.slice(0, 6) : fallbackServices;
+  // Prefer actual services; fallback to categories mapped as services
+  const displayedServices = services.length > 0
+    ? services
+    : categories.length > 0
+      ? categories.slice(0, 6).map(cat => ({ id: cat.id, name: cat.name, slug: cat.slug, description: cat.description || 'Professional solutions built for your requirements.' }))
+      : fallbackServices;
 
   const PROCESS_SUBTEXTS = {
     'Discovery': 'Scope & Spec',
@@ -684,26 +697,36 @@ export const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {displayedServices.map((service, index) => (
-              <Link
-                key={service.id}
-                to={`/start-project?category=${service.slug}`}
-                className={`bg-[#0B1423] p-8 sm:p-10 rounded-3xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] transition-all duration-350 group flex flex-col justify-start items-start reveal ${staggerDelays[index % 4]} ${servicesVisible ? 'visible' : ''}`}
-              >
-                <div className="w-12 h-12 bg-[#0891B2]/5 border border-[#0891B2]/20 rounded-xl flex items-center justify-center text-[#22D3EE] mb-6 group-hover:bg-[#22D3EE] group-hover:text-[#060D18] transition-all duration-350">
-                  <span className="material-symbols-outlined text-2xl">{CATEGORY_ICONS[service.slug] || 'widgets'}</span>
-                </div>
-                <h3 className="font-heading text-lg font-bold mb-3 text-[#F1F5F9] group-hover:text-[#22D3EE] transition-colors duration-300">{service.name}</h3>
-                <p className="text-[#94A3B8] text-sm leading-relaxed mb-6 flex-grow">{service.description}</p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#22D3EE] tracking-wider uppercase group-hover:gap-2.5 transition-all duration-350 mt-auto">
-                  <span>Start Project</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            ))}
+            {displayedServices.map((service, index) => {
+              const catSlug = service.category?.slug || service.slug || '';
+              const icon = CATEGORY_ICONS[catSlug] || CATEGORY_ICONS[service.icon_url] || 'widgets';
+              return (
+                <Link
+                  key={service.id}
+                  to={`/start-project?category=${catSlug}`}
+                  className={`bg-[#0B1423] p-8 sm:p-10 rounded-3xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] transition-all duration-350 group flex flex-col justify-start items-start reveal ${staggerDelays[index % 4]} ${servicesVisible ? 'visible' : ''}`}
+                >
+                  <div className="w-12 h-12 bg-[#0891B2]/5 border border-[#0891B2]/20 rounded-xl flex items-center justify-center text-[#22D3EE] mb-6 group-hover:bg-[#22D3EE] group-hover:text-[#060D18] transition-all duration-350">
+                    <span className="material-symbols-outlined text-2xl">{icon}</span>
+                  </div>
+                  <h3 className="font-heading text-lg font-bold mb-3 text-[#F1F5F9] group-hover:text-[#22D3EE] transition-colors duration-300">{service.name}</h3>
+                  <p className="text-[#94A3B8] text-sm leading-relaxed mb-4 flex-grow">{service.description}</p>
+                  {service.price_from && (
+                    <span className="font-mono text-[10px] text-[#F59E0B] bg-[#F59E0B]/5 border border-[#F59E0B]/20 px-2 py-0.5 rounded mb-4 uppercase tracking-widest">
+                      From ${Number(service.price_from).toLocaleString()}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#22D3EE] tracking-wider uppercase group-hover:gap-2.5 transition-all duration-350 mt-auto">
+                    <span>Start Project</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
+
 
       {/* ────────────────────────────────────────── 8-PHASE WORKFLOW ────────────────────────────────────────── */}
       <section className="py-24 lg:py-28 bg-[#060D18] overflow-hidden" id="process" ref={processRef}>
@@ -822,19 +845,38 @@ export const Home = () => {
               {displayedBlogs.map((post) => (
                 <div key={post.id} className="group bg-[#0B1423] rounded-3xl border border-[#1E3A5F]/60 overflow-hidden hover:border-[#22D3EE]/40 hover:shadow-[0_8px_30px_rgba(8,145,178,0.06)] transition-all duration-300 flex flex-col">
                   <div className="aspect-[21/9] bg-[#0c141f] overflow-hidden relative">
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#0891B2]/20 to-transparent"></div>
-                    <div className="absolute inset-0 flex items-center justify-center font-mono text-4xl opacity-[0.03] font-bold select-none uppercase tracking-widest">
-                      {post.category || 'INSIGHTS'}
-                    </div>
+                    {post.cover_image_url ? (
+                      <img
+                        src={post.cover_image_url}
+                        alt={post.title}
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700"
+                      />
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-tr from-[#0891B2]/20 to-transparent"></div>
+                        <div className="absolute inset-0 flex items-center justify-center font-mono text-4xl opacity-[0.03] font-bold select-none uppercase tracking-widest">
+                          {(post.tags && post.tags[0]) || post.category || 'INSIGHTS'}
+                        </div>
+                      </>
+                    )}
                   </div>
                   <div className="p-8 sm:p-10 flex-grow flex flex-col items-start justify-start">
-                    <span className="font-mono text-[11px] text-[#22D3EE] mb-3 block uppercase tracking-wider font-semibold">{post.category || 'Tech'}</span>
+                    <div className="flex gap-2 mb-3 flex-wrap">
+                      {(post.tags || [post.category]).filter(Boolean).slice(0,2).map((tag, i) => (
+                        <span key={i} className="font-mono text-[11px] text-[#22D3EE] uppercase tracking-wider font-semibold bg-[#22D3EE]/5 border border-[#22D3EE]/20 px-2 py-0.5 rounded-md">{tag}</span>
+                      ))}
+                    </div>
                     <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#F1F5F9] mb-4 group-hover:text-[#22D3EE] transition-colors duration-300">{post.title}</h3>
                     <p className="text-[#94A3B8] text-sm leading-relaxed mb-6 flex-grow">{post.excerpt}</p>
-                    <Link to={`/blog/${post.slug}`} className="flex items-center gap-2 font-bold text-sm text-[#22D3EE] group-hover:gap-3.5 transition-all mt-auto border-b border-[#22D3EE]/15 pb-1 font-mono uppercase text-xs">
-                      <span>Read Full Article</span>
-                      <span className="material-symbols-outlined text-base">arrow_forward</span>
-                    </Link>
+                    <div className="flex items-center justify-between w-full mt-auto pt-4 border-t border-[#1E3A5F]/30">
+                      <Link to={`/blog/${post.slug}`} className="flex items-center gap-2 font-bold text-sm text-[#22D3EE] group-hover:gap-3.5 transition-all font-mono uppercase text-xs">
+                        <span>Read Article</span>
+                        <span className="material-symbols-outlined text-base">arrow_forward</span>
+                      </Link>
+                      {post.views_count > 0 && (
+                        <span className="font-mono text-[10px] text-[#64748B] uppercase tracking-wider">{post.views_count.toLocaleString()} views</span>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}

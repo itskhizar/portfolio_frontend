@@ -11,6 +11,7 @@ const labelCls = 'block text-[10px] font-bold text-slate-500 uppercase tracking-
 export default function AdminReviews() {
   const { addToast } = useToast();
   const [reviews, setReviews] = useState([]);
+  const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filterStatus, setFilterStatus] = useState('ALL');
   
@@ -18,12 +19,19 @@ export default function AdminReviews() {
   const [editingId, setEditingId] = useState(null);
   const [editedComment, setEditedComment] = useState('');
   const [savingEdit, setSavingEdit] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
   const loadReviews = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await api.get('/project-reviews');
-      setReviews(unwrapList(res));
+      const [revRes, projRes] = await Promise.all([
+        api.get('/project-reviews'),
+        api.get('/portfolio-projects?publishedOnly=false'),
+      ]);
+      setReviews(unwrapList(revRes));
+      const projList = Array.isArray(projRes.data) ? projRes.data : (projRes.data?.data || []);
+      setProjects(projList);
     } catch (err) {
       console.error(err);
       addToast('Failed to load reviews.', 'error');
@@ -61,10 +69,24 @@ export default function AdminReviews() {
     if (!editedComment.trim()) return;
     setSavingEdit(true);
     try {
-      // Moderate with updated comment text
       await handleModerate(id, 'approved', editedComment.trim());
     } finally {
       setSavingEdit(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    setDeletingId(id);
+    try {
+      await api.delete(`/project-reviews/${id}`);
+      setReviews((prev) => prev.filter((r) => r.id !== id));
+      addToast('Review deleted successfully.', 'success');
+    } catch (err) {
+      console.error(err);
+      addToast('Failed to delete review.', 'error');
+    } finally {
+      setDeletingId(null);
+      setConfirmDeleteId(null);
     }
   };
 
@@ -149,6 +171,8 @@ export default function AdminReviews() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredReviews.map((rev) => {
             const isEditing = editingId === rev.id;
+            const isConfirmDelete = confirmDeleteId === rev.id;
+            const linkedProject = projects.find(p => p.id === rev.source_project_id);
             return (
               <div
                 key={rev.id}
@@ -159,7 +183,8 @@ export default function AdminReviews() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-bold text-slate-200 text-sm">{rev.reviewer_name}</h3>
-                      <p className="text-[10px] text-slate-505 font-mono">{rev.reviewer_email}</p>
+                      <p className="text-[10px] text-slate-500 font-mono">{rev.reviewer_email}</p>
+                      <p className="text-[10px] text-slate-600 mt-0.5">{new Date(rev.created_at).toLocaleString()}</p>
                     </div>
                     {/* Stars */}
                     <div className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2 py-0.5 text-[10px] font-bold text-amber-400">
@@ -167,6 +192,14 @@ export default function AdminReviews() {
                       {rev.rating}/5
                     </div>
                   </div>
+
+                  {/* Linked Portfolio Project */}
+                  {linkedProject && (
+                    <div className="flex items-center gap-1.5 px-2 py-1 bg-cyan-500/5 border border-cyan-500/15 rounded-lg">
+                      <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Project:</span>
+                      <span className="text-[10px] font-bold text-cyan-400">{linkedProject.title}</span>
+                    </div>
+                  )}
 
                   {isEditing ? (
                     <div className="space-y-2">
@@ -202,16 +235,39 @@ export default function AdminReviews() {
                   )}
 
                   {rev.edited_by_admin && (
-                    <span className="text-[9px] text-cyan-400 font-bold bg-cyan-505/10 border border-cyan-505/20 px-2 py-0.5 rounded-full inline-block">
+                    <span className="text-[9px] text-cyan-400 font-bold bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded-full inline-block">
                       Edited by Admin
                     </span>
                   )}
                 </div>
 
+                {/* Delete confirmation overlay */}
+                {isConfirmDelete && (
+                  <div className="bg-red-950/40 border border-red-500/30 rounded-xl p-3 flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-red-300">Permanently delete this review?</span>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => handleDelete(rev.id)}
+                        disabled={deletingId === rev.id}
+                        className="flex items-center gap-1 px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition"
+                      >
+                        {deletingId === rev.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Trash2 className="w-3 h-3" />}
+                        Delete
+                      </button>
+                      <button
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="px-3 py-1 text-slate-400 hover:text-white text-xs font-bold transition"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Moderate actions footer */}
                 <div className="flex items-center justify-between pt-3 border-t border-white/5 mt-3">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] font-bold text-slate-505 uppercase tracking-wider">Status:</span>
+                    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Status:</span>
                     <span
                       className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full border ${
                         rev.status === 'approved'
@@ -256,6 +312,13 @@ export default function AdminReviews() {
                         <X className="w-3.5 h-3.5" />
                       </button>
                     )}
+                    <button
+                      onClick={() => setConfirmDeleteId(isConfirmDelete ? null : rev.id)}
+                      className="p-1.5 text-slate-600 hover:text-red-400 bg-white/5 border border-white/10 rounded-lg transition"
+                      title="Delete review"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 </div>
 

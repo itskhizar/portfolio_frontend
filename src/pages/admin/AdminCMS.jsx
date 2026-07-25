@@ -86,12 +86,19 @@ export default function AdminCMS() {
   const openEditor = (type, item = null) => {
     setEditingItem(item ? { ...item, type } : { type, isNew: true });
     if (item) {
-      setCmsForm({ ...item });
+      // Convert tech_stack array to comma-separated string for the input field
+      setCmsForm({
+        ...item,
+        tech_stack_input: Array.isArray(item.tech_stack) ? item.tech_stack.join(', ') : (item.tech_stack || ''),
+        image_url: item.thumbnail_url || item.image_url || '',
+        repository_url: item.github_url || item.repository_url || '',
+        live_demo_url: item.live_url || item.live_demo_url || '',
+      });
     } else {
       const defaults = {
         skill: { name: '', category: '', proficiency_level: 4, icon_url: '', is_active: true },
         journey: { title: '', company_name: '', milestone_type: 'career', event_date: '', description: '', icon_url: '' },
-        project: { title: '', short_description: '', full_description: '', is_featured: false, repository_url: '', live_demo_url: '', image_url: '', is_published: true },
+        project: { title: '', short_description: '', full_description: '', is_featured: false, repository_url: '', live_demo_url: '', image_url: '', tech_stack_input: '', is_published: true },
         service: { name: '', description: '', price_from: '', delivery_days: '', service_category_id: '', is_active: true },
         qualification: { title: '', institution: '', type: 'degree', year: '', description: '', icon: '', display_order: 0, is_active: true },
       };
@@ -116,15 +123,21 @@ export default function AdminCMS() {
       };
     }
     if (type === 'project') {
+      const techArr = (cmsForm.tech_stack_input || '')
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
       payload = {
         ...cmsForm,
-        github_url: cmsForm.repository_url || cmsForm.github_url,
-        live_url: cmsForm.live_demo_url || cmsForm.live_url,
-        thumbnail_url: cmsForm.image_url || cmsForm.thumbnail_url,
+        github_url: cmsForm.repository_url || cmsForm.github_url || '',
+        live_url: cmsForm.live_demo_url || cmsForm.live_url || '',
+        thumbnail_url: cmsForm.image_url || cmsForm.thumbnail_url || '',
+        tech_stack: techArr,
       };
       delete payload.repository_url;
       delete payload.live_demo_url;
       delete payload.image_url;
+      delete payload.tech_stack_input;
     }
     try {
       if (isNew) {
@@ -308,6 +321,17 @@ export default function AdminCMS() {
                       <input type="text" value={cmsForm[f.key] || ''} onChange={e => setCmsForm({ ...cmsForm, [f.key]: e.target.value })} className={inputCls} placeholder="https://..." />
                     </div>
                   ))}
+                </div>
+                <div>
+                  <label className={labelCls}>Technologies (comma-separated) *</label>
+                  <input
+                    type="text"
+                    value={cmsForm.tech_stack_input || ''}
+                    onChange={e => setCmsForm({ ...cmsForm, tech_stack_input: e.target.value })}
+                    className={inputCls}
+                    placeholder="e.g. React, Node.js, PostgreSQL, Tailwind CSS"
+                  />
+                  <p className="text-[10px] text-slate-600 mt-1">Separate each technology with a comma. These appear as tags on the public portfolio page.</p>
                 </div>
                 <div className="flex gap-5">
                   {[

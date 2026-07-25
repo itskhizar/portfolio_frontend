@@ -57,7 +57,11 @@ export const Reviews = () => {
     }
     setSubmitting(true);
     try {
-      await api.post('/project-reviews', form);
+      const payload = { ...form };
+      if (!payload.source_project_id) {
+        delete payload.source_project_id;
+      }
+      await api.post('/project-reviews', payload);
       setSubmitted(true);
       addToast('Review submitted! It will appear after moderation.', 'success');
     } catch (err) {

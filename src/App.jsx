@@ -15,7 +15,6 @@ import { ToastProvider } from './context/ToastContext';
 import { Home } from './pages/public/Home';
 import { About } from './pages/public/About';
 import { Skills } from './pages/public/Skills';
-import { Journey } from './pages/public/Journey';
 import { Projects } from './pages/public/Projects';
 import { ProjectDetail } from './pages/public/ProjectDetail';
 import { Services } from './pages/public/Services';
@@ -67,7 +66,6 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/skills" element={<Skills />} />
-              <Route path="/journey" element={<Journey />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/:id" element={<ProjectDetail />} />
               <Route path="/services" element={<Services />} />

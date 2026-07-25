@@ -37,9 +37,7 @@ export const PublicLayout = () => {
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
     { label: 'Skills', path: '/skills' },
-    { label: 'Journey', path: '/journey' },
     { label: 'Projects', path: '/projects' },
-    { label: 'Strategy', path: '/strategy' },
     { label: 'Services', path: '/services' },
     { label: 'Blog', path: '/blog' },
     { label: 'Reviews', path: '/reviews' },
@@ -239,7 +237,6 @@ export const PublicLayout = () => {
             <div className="flex flex-col gap-3">
               <Link to="/projects" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Case Studies</Link>
               <Link to="/skills" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Technical Stack</Link>
-              <Link to="/journey" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Journey Archive</Link>
               <Link to="/blog" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Technical Blog</Link>
             </div>
           </div>
@@ -252,7 +249,6 @@ export const PublicLayout = () => {
             <div className="flex flex-col gap-3">
               <Link to="/client/login" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Client Portal</Link>
               <Link to="/start-project" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Submit Request</Link>
-              <Link to="/strategy" className="text-[13.5px] text-[#94A3B8] hover:text-[#22D3EE] hover:translate-x-1 transition-all duration-300">Workflow Strategy</Link>
             </div>
           </div>
 

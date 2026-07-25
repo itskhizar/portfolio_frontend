@@ -46,9 +46,9 @@ const InvoicePreview = ({ inv, items, profile }) => {
       </div>
 
       <div className="space-y-1.5 py-2 border-b border-white/5 border-t border-white/5">
-        {items.filter(i => i.description).map((item, i) => (
+        {items.filter(i => i.description || Number(i.unit_price) > 0).map((item, i) => (
           <div key={i} className="flex justify-between text-[11px]">
-            <span className="text-slate-400 flex-1 pr-2">{item.description} × {item.quantity}</span>
+            <span className="text-slate-400 flex-1 pr-2">{item.description || 'Milestone Payment'} × {item.quantity}</span>
             <span className="font-semibold text-slate-300">{fmt(Number(item.quantity || 0) * Number(item.unit_price || 0))}</span>
           </div>
         ))}
@@ -106,9 +106,29 @@ const InvoiceBuilder = ({ projectId, invoiceId, clients, projects, profile, onSa
   const updateItem = (i, field, val) => setItems(p => p.map((it, idx) => idx === i ? { ...it, [field]: val } : it));
 
   const save = async (status = form.status) => {
+    // 1. Check if project is selected
+    if (!form.client_project_id) {
+      addToast('Please select a project.', 'warning');
+      return;
+    }
+
+    // 2. Filter and process line items: keep items that have a description or a positive price
+    const processedItems = items
+      .filter(i => (i.description && i.description.trim()) || Number(i.unit_price) > 0)
+      .map(i => ({
+        description: i.description && i.description.trim() ? i.description.trim() : 'Milestone Payment',
+        quantity: Number(i.quantity || 1),
+        unit_price: Number(i.unit_price || 0),
+      }));
+
+    if (processedItems.length === 0) {
+      addToast('Please add at least one line item with a price or description.', 'warning');
+      return;
+    }
+
     setSaving(true);
     try {
-      const payload = { ...form, status, line_items: items.filter(i => i.description) };
+      const payload = { ...form, status, line_items: processedItems };
       if (invoiceId) {
         await api.patch(`/invoices/${invoiceId}`, payload);
       } else {

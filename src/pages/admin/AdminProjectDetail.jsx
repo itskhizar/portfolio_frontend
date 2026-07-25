@@ -50,19 +50,46 @@ function StatusBadge({ status }) {
 /* ─── TAB: Overview ─────────────────────────────────────────── */
 const OverviewTab = ({ project, onSave }) => {
   const [editing, setEditing] = useState(false);
-  const [form, setForm] = useState({ admin_notes: project.admin_notes || '', completion_percentage: project.completion_percentage || 0 });
+  const [form, setForm] = useState({
+    admin_notes: project.admin_notes || '',
+    completion_percentage: project.completion_percentage || 0,
+    agreed_amount: project.agreed_amount != null ? Number(project.agreed_amount) : '',
+    start_date: project.start_date ? new Date(project.start_date).toISOString().slice(0, 10) : '',
+    end_date: project.end_date ? new Date(project.end_date).toISOString().slice(0, 10) : '',
+  });
   const [saving, setSaving] = useState(false);
   const { addToast } = useToast();
+
+  // Reset form when project changes or edit is cancelled
+  useEffect(() => {
+    setForm({
+      admin_notes: project.admin_notes || '',
+      completion_percentage: project.completion_percentage || 0,
+      agreed_amount: project.agreed_amount != null ? Number(project.agreed_amount) : '',
+      start_date: project.start_date ? new Date(project.start_date).toISOString().slice(0, 10) : '',
+      end_date: project.end_date ? new Date(project.end_date).toISOString().slice(0, 10) : '',
+    });
+  }, [project, editing]);
 
   const save = async () => {
     setSaving(true);
     try {
-      await api.patch(`/client-projects/${project.id}`, form);
+      const payload = {
+        admin_notes: form.admin_notes,
+        completion_percentage: form.completion_percentage,
+        agreed_amount: form.agreed_amount === '' ? null : Number(form.agreed_amount),
+        start_date: form.start_date ? new Date(form.start_date).toISOString() : null,
+        end_date: form.end_date ? new Date(form.end_date).toISOString() : null,
+      };
+      await api.patch(`/client-projects/${project.id}`, payload);
       addToast('Project updated.', 'success');
-      onSave({ ...project, ...form });
+      onSave({ ...project, ...payload });
       setEditing(false);
-    } catch { addToast('Update failed.', 'error'); }
-    finally { setSaving(false); }
+    } catch { 
+      addToast('Update failed.', 'error'); 
+    } finally { 
+      setSaving(false); 
+    }
   };
 
   const pct = project.completion_percentage || 0;
@@ -74,7 +101,7 @@ const OverviewTab = ({ project, onSave }) => {
         {[
           ['Client', project.client?.full_name || '—', 'text-slate-200'],
           ['Email', project.client?.email || '—', 'text-cyan-400'],
-          ['Category', project.service_category?.name || '—', 'text-slate-200'],
+          ['Category', project.request?.service_category?.name || project.service_category?.name || '—', 'text-slate-200'],
           ['Agreed Amount', project.agreed_amount ? fmt(project.agreed_amount) : '—', 'text-emerald-400'],
           ['Start Date', project.start_date ? new Date(project.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—', 'text-slate-200'],
           ['End Date', project.end_date ? new Date(project.end_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—', 'text-slate-200'],
@@ -86,16 +113,16 @@ const OverviewTab = ({ project, onSave }) => {
         ))}
       </div>
 
-      {/* Progress Card */}
+      {/* Progress & Edit Card */}
       <div className={`${card} p-5`}>
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-cyan-400" />
-            Progress & Notes
+            Project Details & Progress
           </h3>
           {!editing ? (
             <button onClick={() => setEditing(true)} className="flex items-center gap-1.5 text-[10px] font-bold text-cyan-400 hover:text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-lg transition">
-              <Edit3 className="w-3 h-3" /> Edit
+              <Edit3 className="w-3 h-3" /> Edit Overview
             </button>
           ) : (
             <div className="flex gap-2">
@@ -107,8 +134,39 @@ const OverviewTab = ({ project, onSave }) => {
             </div>
           )}
         </div>
+        
         {editing ? (
           <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className={labelCls}>Agreed Amount ($)</label>
+                <input
+                  type="number" min="0" placeholder="e.g. 500"
+                  value={form.agreed_amount}
+                  onChange={e => setForm({ ...form, agreed_amount: e.target.value })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Start Date</label>
+                <input
+                  type="date"
+                  value={form.start_date}
+                  onChange={e => setForm({ ...form, start_date: e.target.value })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>End Date</label>
+                <input
+                  type="date"
+                  value={form.end_date}
+                  onChange={e => setForm({ ...form, end_date: e.target.value })}
+                  className={inputCls}
+                />
+              </div>
+            </div>
+            
             <div>
               <label className={labelCls}>Completion % ({form.completion_percentage}%)</label>
               <input
@@ -117,11 +175,13 @@ const OverviewTab = ({ project, onSave }) => {
                 className="w-full accent-cyan-400"
               />
             </div>
+            
             <div>
               <label className={labelCls}>Admin Notes (private)</label>
               <textarea
                 rows={4} value={form.admin_notes}
                 onChange={e => setForm({ ...form, admin_notes: e.target.value })}
+                placeholder="Write private project notes here..."
                 className={`${inputCls} resize-none`}
               />
             </div>
@@ -151,6 +211,7 @@ const OverviewTab = ({ project, onSave }) => {
     </div>
   );
 };
+
 
 /* ─── TAB: Milestones ───────────────────────────────────────── */
 const MilestonesTab = ({ projectId }) => {
