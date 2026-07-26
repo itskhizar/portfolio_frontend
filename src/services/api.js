@@ -24,11 +24,11 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
-    
+
     // Prevent infinite retry loops
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
-      
+
       const refreshToken = localStorage.getItem('refresh_token');
       if (refreshToken) {
         try {
@@ -54,11 +54,11 @@ api.interceptors.response.use(
           }
         } catch (refreshError) {
           console.error('Session expired. Unable to refresh credentials:', refreshError);
-          
+
           // Clear credentials
           localStorage.removeItem('access_token');
           localStorage.removeItem('refresh_token');
-          
+
           // Fire a global logout event to let context update the UI
           window.dispatchEvent(new Event('auth_logout'));
         }

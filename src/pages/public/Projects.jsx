@@ -178,8 +178,8 @@ export const Projects = () => {
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-5 py-2 rounded-lg font-mono text-[12px] uppercase border transition-all duration-200 ${selectedCategory === cat
-                    ? 'bg-[#0891B2] border-[#0891B2] text-[#0c141f] font-bold shadow-lg shadow-[#0891B2]/20'
-                    : 'bg-[#232a36] border-[#3e484d] text-[#bdc8ce] hover:border-[#0891B2]/50'
+                  ? 'bg-[#0891B2] border-[#0891B2] text-[#0c141f] font-bold shadow-lg shadow-[#0891B2]/20'
+                  : 'bg-[#232a36] border-[#3e484d] text-[#bdc8ce] hover:border-[#0891B2]/50'
                   }`}
               >
                 {cat}

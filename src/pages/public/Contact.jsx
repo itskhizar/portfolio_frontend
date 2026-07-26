@@ -26,7 +26,7 @@ export const Contact = () => {
       .then(res => {
         if (res.data) setProfile(mergeProfile(res.data));
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const faqs = [
@@ -91,29 +91,29 @@ export const Contact = () => {
               <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <Field id="name" label="Your Name *" error={errors.name}>
-                    <input id="name" type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})}
+                    <input id="name" type="text" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
                       className={`w-full bg-[#0B1524] border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none transition ${errors.name ? 'border-rose-500/70' : 'border-slate-800 focus:border-cyan-500/70'}`}
                       placeholder="Jane Smith" />
                   </Field>
                   <Field id="email" label="Email Address *" error={errors.email}>
-                    <input id="email" type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})}
+                    <input id="email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
                       className={`w-full bg-[#0B1524] border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none transition ${errors.email ? 'border-rose-500/70' : 'border-slate-800 focus:border-cyan-500/70'}`}
                       placeholder="jane@company.com" />
                   </Field>
                 </div>
                 <Field id="subject" label="Subject *" error={errors.subject}>
-                  <input id="subject" type="text" value={form.subject} onChange={e => setForm({...form, subject: e.target.value})}
+                  <input id="subject" type="text" value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })}
                     className={`w-full bg-[#0B1524] border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none transition ${errors.subject ? 'border-rose-500/70' : 'border-slate-800 focus:border-cyan-500/70'}`}
                     placeholder="Quick question about your services..." />
                 </Field>
                 <Field id="message" label="Message *" error={errors.message}>
-                  <textarea id="message" rows={7} value={form.message} onChange={e => setForm({...form, message: e.target.value})}
+                  <textarea id="message" rows={7} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })}
                     className={`w-full bg-[#0B1524] border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none transition resize-none ${errors.message ? 'border-rose-500/70' : 'border-slate-800 focus:border-cyan-500/70'}`}
                     placeholder="Tell me what you have in mind..." />
                 </Field>
                 <div>
                   <label className="flex items-start gap-3 cursor-pointer group">
-                    <input type="checkbox" checked={form.consent} onChange={e => setForm({...form, consent: e.target.checked})}
+                    <input type="checkbox" checked={form.consent} onChange={e => setForm({ ...form, consent: e.target.checked })}
                       className="w-4 h-4 mt-0.5 accent-cyan-500 flex-shrink-0" />
                     <span className="text-xs text-slate-400 group-hover:text-slate-300 transition">I agree to be contacted about my enquiry. Your information will never be shared with third parties.</span>
                   </label>

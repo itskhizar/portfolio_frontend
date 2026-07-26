@@ -87,14 +87,14 @@ export const About = () => {
         const data = res.data?.data || res.data || [];
         if (data.length > 0) setSkills(data);
       })
-      .catch(() => {});
+      .catch(() => { });
 
     api.get('/qualifications')
       .then(res => {
         const data = Array.isArray(res.data) ? res.data : (res.data?.data || []);
         setQualifications(data);
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, []);
 
@@ -106,8 +106,8 @@ export const About = () => {
     title: cat,
     iconType: cat.toLowerCase().includes('front') ? 'layers'
       : cat.toLowerCase().includes('back') ? 'terminal'
-      : cat.toLowerCase().includes('devops') || cat.toLowerCase().includes('cloud') ? 'cloud'
-      : 'terminal',
+        : cat.toLowerCase().includes('devops') || cat.toLowerCase().includes('cloud') ? 'cloud'
+          : 'terminal',
     desc: `Specialized in ${skills.filter(s => s.category === cat).map(s => s.name).slice(0, 5).join(', ')} and more.`,
   }));
 
@@ -242,7 +242,7 @@ export const About = () => {
       <section className="bg-[#151c27] border-y border-[#3e484d]/20 py-16 mb-24 relative z-10" ref={statsRef}>
         <div className="max-w-[1200px] mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((stat, i) => (
-            <div key={i} className={`reveal ${['reveal-delay-1','reveal-delay-2','reveal-delay-3','reveal-delay-4'][i]} ${statsVisible ? 'visible' : ''}`}>
+            <div key={i} className={`reveal ${['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4'][i]} ${statsVisible ? 'visible' : ''}`}>
               <StatCard value={stat.value} label={stat.label} visible={statsVisible} />
             </div>
           ))}
@@ -260,7 +260,7 @@ export const About = () => {
           {specialties.map((spec, i) => (
             <div
               key={i}
-              className={`glass-card p-8 rounded-2xl group hover:-translate-y-2 hover:border-[#0891B2] hover:shadow-[0_0_30px_rgba(8,145,178,0.15)] transition-all duration-500 reveal ${['reveal-delay-1','reveal-delay-2','reveal-delay-3'][i]} ${specVisible ? 'visible' : ''}`}
+              className={`glass-card p-8 rounded-2xl group hover:-translate-y-2 hover:border-[#0891B2] hover:shadow-[0_0_30px_rgba(8,145,178,0.15)] transition-all duration-500 reveal ${['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3'][i]} ${specVisible ? 'visible' : ''}`}
             >
               <div className="w-14 h-14 bg-[#0891B2]/8 border border-[#0891B2]/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#0891B2]/20 group-hover:border-[#0891B2]/50 transition-all duration-350">
                 {getSpecIcon(spec.iconType)}
@@ -346,7 +346,7 @@ export const About = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {workProcess.map((step, i) => (
-            <div key={i} className={`relative flex flex-col items-center text-center group reveal ${['reveal-delay-1','reveal-delay-2','reveal-delay-3','reveal-delay-4'][i]} ${processVisible ? 'visible' : ''}`}>
+            <div key={i} className={`relative flex flex-col items-center text-center group reveal ${['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4'][i]} ${processVisible ? 'visible' : ''}`}>
               <div className="w-16 h-16 rounded-2xl bg-[#152B42] border border-[#0891B2] flex items-center justify-center mb-6 relative z-10 group-hover:bg-[#0891B2] group-hover:text-[#0c141f] group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(8,145,178,0.3)] transition-all duration-400">
                 <span className="font-heading text-2xl font-bold">{step.num}</span>
               </div>

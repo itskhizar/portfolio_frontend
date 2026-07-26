@@ -42,15 +42,15 @@ export const ProjectDetail = () => {
                   .slice(0, 3);
                 setRelated(similar);
               }
-            }).catch(() => {});
+            }).catch(() => { });
           api.get('/project-reviews/public')
             .then(revRes => {
               const list = Array.isArray(revRes.data) ? revRes.data : (revRes.data?.data || []);
               setReviews(list.filter(r => r.status === 'approved' && r.source_project_id === res.data.id));
-            }).catch(() => {});
+            }).catch(() => { });
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -226,11 +226,10 @@ export const ProjectDetail = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-4 font-bold text-xs uppercase tracking-widest whitespace-nowrap border-b-2 transition-all ${
-                  activeTab === tab.id
+                className={`py-4 font-bold text-xs uppercase tracking-widest whitespace-nowrap border-b-2 transition-all ${activeTab === tab.id
                     ? 'text-[#6cd3f7] border-[#6cd3f7]'
                     : 'text-[#bdc8ce] border-transparent hover:text-[#6cd3f7]'
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -397,7 +396,7 @@ export const ProjectDetail = () => {
               <div className="flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-[#3e484d] pb-8 md:pb-0">
                 <span className="text-6xl font-bold text-[#6cd3f7]" style={{ fontFamily: "'Syne', sans-serif" }}>{avgRating}</span>
                 <div className="flex items-center gap-1 my-3">
-                  {[1,2,3,4,5].map(s => (
+                  {[1, 2, 3, 4, 5].map(s => (
                     <Star key={s} className={`w-5 h-5 ${s <= Math.round(parseFloat(avgRating)) ? 'text-amber-400 fill-current' : 'text-[#3e484d]'}`} />
                   ))}
                 </div>
@@ -423,7 +422,7 @@ export const ProjectDetail = () => {
                 <div key={review.id || i} className="relative bg-[#232a36] border-l-4 border-l-[#6cd3f7] p-8 rounded-r-2xl border-y border-r border-[#3e484d] overflow-hidden hover:bg-[#2e3541] transition-colors">
                   <span className="absolute top-3 right-5 text-8xl opacity-5 font-serif select-none text-white">"</span>
                   <div className="flex gap-1 mb-4">
-                    {[1,2,3,4,5].map(s => (
+                    {[1, 2, 3, 4, 5].map(s => (
                       <Star key={s} className={`w-4 h-4 ${s <= (review.rating || 5) ? 'text-amber-400 fill-current' : 'text-[#3e484d]'}`} />
                     ))}
                   </div>
@@ -501,9 +500,8 @@ export const ProjectDetail = () => {
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(0)}
                           className="transition-transform hover:scale-110">
-                          <Star className={`w-8 h-8 transition-colors ${
-                            star <= (hoverRating || reviewForm.rating) ? 'text-amber-400 fill-current' : 'text-[#3e484d]'
-                          }`} />
+                          <Star className={`w-8 h-8 transition-colors ${star <= (hoverRating || reviewForm.rating) ? 'text-amber-400 fill-current' : 'text-[#3e484d]'
+                            }`} />
                         </button>
                       ))}
                     </div>
