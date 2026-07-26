@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Terminal, Layers, Cloud } from 'lucide-react';
+import { FileText, Terminal, Layers, Cloud, Download, Eye } from 'lucide-react';
 import api from '../../services/api';
 import { useReveal } from '../../hooks/useReveal';
 
@@ -211,21 +211,37 @@ export const About = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             {profile.resume_url && profile.resume_url !== '#' ? (
-              <a
-                href={profile.resume_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#0891B2] text-[#060D18] px-8 py-3.5 rounded-xl font-bold hover:translate-y-[-2px] hover:shadow-[0_0_25px_rgba(8,145,178,0.4)] transition-all duration-300 flex items-center gap-2"
-              >
-                Download CV <FileText className="w-4 h-4" />
-              </a>
+              <div className="flex rounded-xl overflow-hidden shadow-[0_0_20px_rgba(8,145,178,0.2)] border border-[#0891B2]/30">
+                {/* View button */}
+                <a
+                  href={profile.resume_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#0891B2] text-[#060D18] px-6 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-2 text-sm"
+                  title="View CV in browser"
+                >
+                  <Eye className="w-4 h-4" />
+                  View CV
+                </a>
+                {/* Divider */}
+                <div className="w-px bg-[#060D18]/30" />
+                {/* Download button */}
+                <a
+                  href={profile.resume_url}
+                  download="Khizar_Ahmad_Resume.pdf"
+                  className="bg-[#0891B2] text-[#060D18] px-4 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-1 text-sm"
+                  title="Download CV"
+                >
+                  <Download className="w-4 h-4" />
+                </a>
+              </div>
             ) : (
               <button
                 disabled
                 className="bg-white/5 text-slate-500 px-8 py-3.5 rounded-xl font-bold cursor-not-allowed flex items-center gap-2 border border-white/10"
                 title="CV not yet uploaded"
               >
-                CV Not Available <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4" /> CV Not Available
               </button>
             )}
             <Link
