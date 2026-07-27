@@ -278,8 +278,18 @@ export const Home = () => {
 
   const staggerDelays = ['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4'];
 
-  // Only show services that actually exist in the backend — no hardcoded fallbacks
-  const displayedServices = services;
+  const fallbackServices = [
+    { id: 's1', name: 'Custom Web Application Development', price_from: 750, description: 'Design and develop scalable, secure, and high-performance web applications tailored to your business needs.' },
+    { id: 's2', name: 'SaaS Platform Development', price_from: 2000, description: 'Build modern Software-as-a-Service (SaaS) platforms with multi-user authentication, subscription-ready architecture, and dashboards.' },
+    { id: 's3', name: 'Business Website Development', price_from: 500, description: 'Develop modern business websites for companies, startups, agencies, and organizations with responsive design.' },
+    { id: 's4', name: 'E-Commerce Store Development', price_from: 850, description: 'Build feature-rich eCommerce solutions using WooCommerce or custom development with secure payment integration.' },
+    { id: 's5', name: 'Content Management System (CMS) Development', price_from: 650, description: 'Develop customized Content Management Systems enabling businesses to manage blogs, pages, users, and content.' },
+    { id: 's6', name: 'REST API & Backend Development', price_from: 600, description: 'Develop secure, scalable RESTful APIs and backend services using NestJS and PHP with JWT authentication.' },
+    { id: 's7', name: 'Portfolio & Personal Branding Websites', price_from: 300, description: 'Create premium personal portfolio websites that showcase your skills, projects, services, and achievements.' },
+    { id: 's8', name: 'Website Maintenance & Technical Support', price_from: 150, description: 'Provide continuous website maintenance, feature enhancements, bug fixing, security updates, and performance optimization.' }
+  ];
+
+  const displayedServices = services.length > 0 ? services : fallbackServices;
 
   const PROCESS_SUBTEXTS = {
     'Discovery': 'Scope & Spec',
@@ -661,7 +671,7 @@ export const Home = () => {
       </section>
 
       {/* ────────────────────────────────────────── FEATURED PROJECTS ────────────────────────────────────────── */}
-      <section className="py-24 lg:py-28 bg-[#060D18]" id="portfolio" ref={portfolioRef}>
+      <section className="py-16 lg:py-20 bg-[#060D18]" id="portfolio" ref={portfolioRef}>
         <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${portfolioVisible ? 'visible' : ''}`}>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div>
@@ -743,8 +753,7 @@ export const Home = () => {
       </section>
 
       {/* ────────────────────────────────────────── TECHNICAL SERVICES ────────────────────────────────────────── */}
-      {displayedServices.length > 0 && (
-      <section className="py-24 lg:py-28 bg-[#040912]" id="services" ref={servicesRef}>
+      <section className="py-16 lg:py-20 bg-[#040912]" id="services" ref={servicesRef}>
         <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${servicesVisible ? 'visible' : ''}`}>
           <div className="text-center mb-16">
             <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Services Menu</span>
@@ -782,11 +791,10 @@ export const Home = () => {
           </div>
         </div>
       </section>
-      )}
 
 
       {/* ────────────────────────────────────────── HOW IT WORKS ────────────────────────────────────────── */}
-      <section className="py-24 lg:py-32 bg-[#060D18] overflow-hidden" id="process" ref={howItWorksRef}>
+      <section className="py-16 lg:py-20 bg-[#060D18] overflow-hidden" id="process" ref={howItWorksRef}>
         <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${howItWorksVisible ? 'visible' : ''}`}>
           <div className="text-center mb-16">
             <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Transparent Process</span>
