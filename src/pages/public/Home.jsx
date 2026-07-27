@@ -365,6 +365,7 @@ export const Home = () => {
 
             <a
               href="/Khizar_Ahmad_Resume.pdf"
+              download="Khizar_Ahmad_Resume.pdf"
               target="_blank"
               rel="noreferrer"
               className="w-full sm:w-auto mx-auto sm:mx-0 justify-center inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-[#22D3EE] bg-[#0F2236]/90 border border-[#22D3EE]/35 hover:border-[#22D3EE] hover:bg-[#22D3EE]/15 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-cyan-950/50 mb-8 hero-fade-up group"

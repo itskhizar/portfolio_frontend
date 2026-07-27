@@ -142,6 +142,11 @@ export default function AdminCMS() {
       delete payload.image_url;
       delete payload.tech_stack_input;
     }
+    if (type === 'service') {
+      if (!payload.service_category_id) {
+        delete payload.service_category_id;
+      }
+    }
     try {
       if (isNew) {
         await api.post(endpoint, payload);
@@ -357,18 +362,9 @@ export default function AdminCMS() {
             {/* SERVICE FIELDS */}
             {editingItem.type === 'service' && (
               <>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className={labelCls}>Service Name *</label>
-                    <input type="text" required value={cmsForm.name || ''} onChange={e => setCmsForm({ ...cmsForm, name: e.target.value })} className={inputCls} />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Category *</label>
-                    <select required value={cmsForm.service_category_id || ''} onChange={e => setCmsForm({ ...cmsForm, service_category_id: e.target.value })} className={selectCls}>
-                      <option value="">Select category...</option>
-                      {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </select>
-                  </div>
+                <div>
+                  <label className={labelCls}>Service Name *</label>
+                  <input type="text" required value={cmsForm.name || ''} onChange={e => setCmsForm({ ...cmsForm, name: e.target.value })} className={inputCls} placeholder="e.g. Web Development" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -618,7 +614,9 @@ export default function AdminCMS() {
                   <div key={srv.id} className={`${card} p-5 flex items-start justify-between gap-4 hover:border-white/15 transition-all group`}>
                     <div className="flex-1 min-w-0">
                       <h4 className="font-bold text-white text-sm">{srv.name}</h4>
-                      <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider mt-0.5">{srv.service_category?.name}</div>
+                      {srv.service_category?.name && (
+                        <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider mt-0.5">{srv.service_category.name}</div>
+                      )}
                       <p className="text-xs text-slate-500 mt-2 max-w-2xl line-clamp-2">{srv.description}</p>
                       <div className="flex items-center gap-4 mt-2 text-[11px] text-slate-500 font-semibold">
                         {srv.price_from && <span className="text-cyan-400">From ${srv.price_from}</span>}
