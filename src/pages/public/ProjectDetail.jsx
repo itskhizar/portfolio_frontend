@@ -113,13 +113,16 @@ export const ProjectDetail = () => {
     if (!reviewForm.name.trim() || !reviewForm.comment.trim()) { addToast('Name and comment are required.', 'error'); return; }
     setReviewSubmitting(true);
     try {
-      await api.post('/project-reviews', {
+      const payload = {
         reviewer_name: reviewForm.name,
         reviewer_email: reviewForm.email,
         rating: reviewForm.rating,
         comment: reviewForm.comment,
-        source_project_id: displayedProject.id
-      });
+      };
+      if (displayedProject && displayedProject.id && typeof displayedProject.id === 'string' && displayedProject.id.trim()) {
+        payload.source_project_id = displayedProject.id.trim();
+      }
+      await api.post('/project-reviews', payload);
       setReviewSubmitted(true);
       addToast('Review submitted! It will appear after approval.', 'success');
     } catch (err) {
