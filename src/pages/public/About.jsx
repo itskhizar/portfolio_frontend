@@ -214,7 +214,7 @@ export const About = () => {
             <div className="flex rounded-xl overflow-hidden shadow-[0_0_20px_rgba(8,145,178,0.2)] border border-[#0891B2]/30">
               {/* View button */}
               <a
-                href="/Khizar_Ahmad_Resume.pdf"
+                href="/Khizar_Ahmad_Resume.pdf?v=3"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#0891B2] text-[#060D18] px-6 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-2 text-sm"
@@ -227,7 +227,7 @@ export const About = () => {
               <div className="w-px bg-[#060D18]/30" />
               {/* Download button */}
               <a
-                href="/Khizar_Ahmad_Resume.pdf"
+                href="/Khizar_Ahmad_Resume.pdf?v=3"
                 download="Khizar_Ahmad_Resume.pdf"
                 className="bg-[#0891B2] text-[#060D18] px-4 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-1 text-sm"
                 title="Download CV"

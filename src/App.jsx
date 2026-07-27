@@ -56,7 +56,7 @@ import AdminSettings from './pages/admin/AdminSettings';
 
 function ResumeRedirect() {
   React.useEffect(() => {
-    window.location.replace('/Khizar_Ahmad_Resume.pdf');
+    window.location.replace('/Khizar_Ahmad_Resume.pdf?v=3');
   }, []);
   return (
     <div className="min-h-screen bg-[#060D18] flex items-center justify-center text-cyan-400 font-mono">

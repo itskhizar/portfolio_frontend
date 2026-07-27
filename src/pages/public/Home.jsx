@@ -364,7 +364,7 @@ export const Home = () => {
             </div>
 
             <a
-              href="/Khizar_Ahmad_Resume.pdf"
+              href="/Khizar_Ahmad_Resume.pdf?v=3"
               download="Khizar_Ahmad_Resume.pdf"
               target="_blank"
               rel="noreferrer"
