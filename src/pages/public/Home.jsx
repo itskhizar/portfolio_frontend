@@ -399,8 +399,8 @@ export const Home = () => {
               <div style={{ width: '320px', height: '320px', background: 'radial-gradient(ellipse, rgba(34,211,238,0.10) 0%, transparent 70%)', borderRadius: '50%' }} />
             </div>
 
-            {/* Main portrait container — exactly matching the circle size */}
-            <div className="relative hero-portrait-zone w-[280px] h-[280px] flex items-center justify-center">
+            {/* Main portrait container — responsive size scaling for mobile */}
+            <div className="relative hero-portrait-zone w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] md:w-[280px] md:h-[280px] flex items-center justify-center">
 
               {/* ── Circular Portrait Frame ── */}
               <div
@@ -427,19 +427,19 @@ export const Home = () => {
                 >
                   {/* Greyscale layer — visible by default */}
                   <img
-                    alt="Khizar — Graduation"
+                    alt="Khizar — Software Engineer"
                     className="hero-img-bw absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%' }}
-                    src="/myself.jpeg"
-                    onError={(e) => { e.target.src = profile.profile_image_url || DEFAULT_PROFILE_IMAGE; }}
+                    style={{ objectPosition: 'center 10%', imageRendering: '-webkit-optimize-contrast' }}
+                    src={profile.profile_image_url || '/portfolio_image.png'}
+                    onError={(e) => { e.target.src = '/portfolio_image.png'; }}
                     draggable={false}
                   />
                   {/* Color layer — revealed on hover */}
                   <img
                     alt=""
                     className="hero-img-color absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%' }}
-                    src="/myself.jpeg"
+                    style={{ objectPosition: 'center 10%', imageRendering: '-webkit-optimize-contrast' }}
+                    src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.style.display = 'none'; }}
                     draggable={false}
                     aria-hidden="true"

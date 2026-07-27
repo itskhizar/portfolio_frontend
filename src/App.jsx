@@ -54,6 +54,17 @@ import AdminBlog from './pages/admin/AdminBlog';
 import AdminAnalytics from './pages/admin/AdminAnalytics';
 import AdminSettings from './pages/admin/AdminSettings';
 
+function ResumeRedirect() {
+  React.useEffect(() => {
+    window.location.replace('/Khizar_Ahmad_Resume.pdf');
+  }, []);
+  return (
+    <div className="min-h-screen bg-[#060D18] flex items-center justify-center text-cyan-400 font-mono">
+      Loading Resume...
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <ToastProvider>
@@ -76,6 +87,7 @@ export default function App() {
               <Route path="/start-project" element={<StartProject />} />
               <Route path="/strategy" element={<Strategy />} />
             </Route>
+            <Route path="/resume" element={<ResumeRedirect />} />
             <Route path="/invoices/view/:token" element={<InvoiceView />} />
 
             {/* PORTAL ENTRIES (UNPROTECTED LOGINS) */}

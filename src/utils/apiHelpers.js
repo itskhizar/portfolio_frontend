@@ -49,6 +49,8 @@ export const DEFAULT_PROFILE = {
   email: 'devworkspace3300@gmail.com',
   whatsapp_number: '923328912706',
   availability_status: 'available',
+  profile_image_url: '/portfolio_image.png',
+  resume_url: '/Khizar_Ahmad_Resume.pdf',
   social_links: {
     github: '',
     linkedin: '',
@@ -62,6 +64,8 @@ export function mergeProfile(apiData, fallback = DEFAULT_PROFILE) {
   return {
     ...fallback,
     ...apiData,
+    profile_image_url: apiData.profile_image_url || fallback.profile_image_url,
+    resume_url: (apiData.resume_url && apiData.resume_url !== '#') ? apiData.resume_url : fallback.resume_url,
     name: apiData.full_name || apiData.name || fallback.name,
     email: apiData.email_public || apiData.email || fallback.email,
     social_links: {

@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/Khizar_Ahmad_Resume.pdf",
+      "destination": "/Khizar_Ahmad_Resume.pdf"
+    },
+    {
+      "source": "/((?!api/|.*\\.[\\w]+$).*)",
+      "destination": "/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
