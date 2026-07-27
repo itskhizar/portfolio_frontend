@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Terminal, Layers, Cloud, Download, Eye } from 'lucide-react';
+import { Terminal, Layers, Cloud, Download, Eye } from 'lucide-react';
 import api from '../../services/api';
 import { useReveal } from '../../hooks/useReveal';
 
@@ -169,7 +169,7 @@ export const About = () => {
             <img
               alt="Khizar Ahmed — Software Engineer"
               className="w-full aspect-[4/5] object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-              style={{ objectPosition: '78% 20%', imageRendering: '-webkit-optimize-contrast' }}
+              style={{ objectPosition: '76% 12%', imageRendering: '-webkit-optimize-contrast', transform: 'scale(1.08)', transformOrigin: '76% 12%' }}
               src={profile.profile_image_url || '/portfolio_image.png'}
               onError={(e) => { e.target.src = '/portfolio_image.png'; }}
             />
@@ -211,40 +211,30 @@ export const About = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {profile.resume_url && profile.resume_url !== '#' ? (
-              <div className="flex rounded-xl overflow-hidden shadow-[0_0_20px_rgba(8,145,178,0.2)] border border-[#0891B2]/30">
-                {/* View button */}
-                <a
-                  href={profile.resume_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#0891B2] text-[#060D18] px-6 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-2 text-sm"
-                  title="View CV in browser"
-                >
-                  <Eye className="w-4 h-4" />
-                  View CV
-                </a>
-                {/* Divider */}
-                <div className="w-px bg-[#060D18]/30" />
-                {/* Download button */}
-                <a
-                  href={profile.resume_url}
-                  download="Khizar_Ahmad_Resume.pdf"
-                  className="bg-[#0891B2] text-[#060D18] px-4 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-1 text-sm"
-                  title="Download CV"
-                >
-                  <Download className="w-4 h-4" />
-                </a>
-              </div>
-            ) : (
-              <button
-                disabled
-                className="bg-white/5 text-slate-500 px-8 py-3.5 rounded-xl font-bold cursor-not-allowed flex items-center gap-2 border border-white/10"
-                title="CV not yet uploaded"
+            <div className="flex rounded-xl overflow-hidden shadow-[0_0_20px_rgba(8,145,178,0.2)] border border-[#0891B2]/30">
+              {/* View button */}
+              <a
+                href="/Khizar_Ahmad_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#0891B2] text-[#060D18] px-6 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-2 text-sm"
+                title="View CV in browser"
               >
-                <FileText className="w-4 h-4" /> CV Not Available
-              </button>
-            )}
+                <Eye className="w-4 h-4" />
+                View CV
+              </a>
+              {/* Divider */}
+              <div className="w-px bg-[#060D18]/30" />
+              {/* Download button */}
+              <a
+                href="/Khizar_Ahmad_Resume.pdf"
+                download="Khizar_Ahmad_Resume.pdf"
+                className="bg-[#0891B2] text-[#060D18] px-4 py-3.5 font-bold hover:bg-[#06b6d4] hover:shadow-[0_0_25px_rgba(8,145,178,0.5)] transition-all duration-300 flex items-center gap-1 text-sm"
+                title="Download CV"
+              >
+                <Download className="w-4 h-4" />
+              </a>
+            </div>
             <Link
               to="/contact"
               className="px-8 py-3.5 border border-[#1E3A5F] hover:border-[#0891B2]/60 hover:bg-[#0c141f] text-[#dce3f3] rounded-xl font-bold transition-all duration-300 hover:translate-y-[-2px]"

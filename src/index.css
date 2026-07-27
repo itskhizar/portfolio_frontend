@@ -4,7 +4,9 @@
   body {
     background-color: #060D18;
     color: #dce3f3;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 }
@@ -118,15 +120,20 @@
   background: #0891b2;
 }
 
-/* Custom Fonts mapping for convenience */
-.font-heading {
-  font-family: 'Syne', sans-serif;
+/* ─── Typography System ─────────────────────────────────────────── */
+/* Display / Heading / Brand: Syne — high-end editorial display font  */
+/* Body: DM Sans — highly readable UI text                           */
+/* Mono: JetBrains Mono — code, labels, tags                         */
+
+.font-heading,
+.font-brand {
+  font-family: 'Syne', sans-serif !important;
 }
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', monospace !important;
 }
 .font-body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif !important;
 }
 
 /* Hero entrance animations */

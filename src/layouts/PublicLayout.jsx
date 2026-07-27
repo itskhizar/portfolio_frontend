@@ -59,9 +59,8 @@ export const PublicLayout = () => {
             <div className="w-8 h-8 rounded-lg bg-[#0891B2]/10 border border-[#0891B2]/30 flex items-center justify-center text-[#22D3EE] group-hover:border-[#22D3EE] transition-all duration-300">
               <span className="font-mono text-sm font-bold">&lt;/&gt;</span>
             </div>
-            <div className="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-[#f1f5f9] group-hover:text-[#22D3EE] transition-colors duration-300">
+            <div className="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-[#f1f5f9] group-hover:text-[#22D3EE] transition-colors duration-300">
               {(profile.name || 'KHIZAR').split(' ')[0].toUpperCase()}
-              <span className="text-[#22D3EE]"></span>
             </div>
           </Link>
 

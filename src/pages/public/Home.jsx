@@ -260,6 +260,10 @@ export const Home = () => {
   const [portfolioRef, portfolioVisible] = useReveal();
   const [servicesRef, servicesVisible] = useReveal();
   const [processRef, processVisible] = useReveal();
+  const [howItWorksRef, howItWorksVisible] = useReveal();
+  const [whyMeRef, whyMeVisible] = useReveal();
+  const [faqRef, faqVisible] = useReveal();
+  const [openFaq, setOpenFaq] = React.useState(null);
 
   const renderStars = (level = 4) => (
     <div className="flex gap-0.5">
@@ -324,11 +328,11 @@ export const Home = () => {
               className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-extrabold tracking-tighter mb-3 leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r from-[#f1f5f9] via-white to-[#94a3b8] hero-fade-up"
               style={{ animationDelay: '0.12s' }}
             >
-              {profile.name}
+              {(profile.name || 'Khizar').split(' ')[0]}
             </h1>
 
             <div className="h-10 mb-4 hero-fade-up flex items-center" style={{ animationDelay: '0.2s' }}>
-              <p className="font-heading text-2xl sm:text-3xl md:text-4xl text-[#22D3EE] font-bold tracking-tight typing-cursor inline">
+              <p className="font-heading text-2xl sm:text-3xl md:text-4xl text-[#22D3EE] font-bold typing-cursor inline">
                 {typingText}
               </p>
             </div>
@@ -352,40 +356,38 @@ export const Home = () => {
               </Link>
               <Link
                 to="/projects"
-                className="px-8 py-4 border border-[#1E3A5F] hover:bg-[#0c141f] hover:border-[#22D3EE]/40 text-[#dce3f3] rounded-xl font-bold text-base sm:text-lg transition-all duration-300 flex items-center justify-center gap-2 group"
+                className="px-8 py-4 border border-[#1E3A5F] hover:bg-[#0c141f] hover:border-[#22D3EE]/40 text-[#dce3f3] rounded-xl font-bold text-base sm:text-lg transition-all duration-300 flex items-center justify-center gap-2 group text-center"
               >
                 <span>{profile.cta_secondary_label || 'View My Work'}</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-350" />
               </Link>
             </div>
 
-            {profile.resume_url && profile.resume_url !== '#' && (
-              <a
-                href={profile.resume_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-[#22D3EE] bg-[#0F2236]/90 border border-[#22D3EE]/35 hover:border-[#22D3EE] hover:bg-[#22D3EE]/15 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-cyan-950/50 mb-8 hero-fade-up group"
-                style={{ animationDelay: '0.42s' }}
-              >
-                <Download className="w-4 h-4 text-[#22D3EE] group-hover:translate-y-0.5 transition-transform" />
-                <span>Download Resume (PDF)</span>
-              </a>
-            )}
+            <a
+              href="/Khizar_Ahmad_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="w-full sm:w-auto mx-auto sm:mx-0 justify-center inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-[#22D3EE] bg-[#0F2236]/90 border border-[#22D3EE]/35 hover:border-[#22D3EE] hover:bg-[#22D3EE]/15 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-cyan-950/50 mb-8 hero-fade-up group"
+              style={{ animationDelay: '0.42s' }}
+            >
+              <Download className="w-4 h-4 text-[#22D3EE] group-hover:translate-y-0.5 transition-transform" />
+              <span>Download Resume</span>
+            </a>
 
             {/* Social Icons Row */}
             <div
-              className="flex items-center gap-6 pt-5 border-t border-[#1E3A5F]/20 w-full sm:w-fit hero-fade-up"
+              className="flex items-center justify-center sm:justify-start gap-6 pt-5 border-t border-[#1E3A5F]/20 w-full sm:w-fit hero-fade-up"
               style={{ animationDelay: '0.48s' }}
             >
-              <a className="text-[#94A3B8] hover:text-[#22D3EE] transition-colors flex items-center gap-2 text-xs font-mono tracking-wider uppercase" href={profile.social_links.github} target="_blank" rel="noreferrer">
+              <a className="text-[#94A3B8] hover:text-[#22D3EE] transition-colors flex items-center gap-2 text-xs font-mono tracking-wider uppercase" href={profile.social_links.github || 'https://github.com/itskhizar'} target="_blank" rel="noreferrer">
                 <span className="material-symbols-outlined text-[18px]">terminal</span>
                 <span>GitHub</span>
               </a>
-              <a className="text-[#94A3B8] hover:text-[#22D3EE] transition-colors flex items-center gap-2 text-xs font-mono tracking-wider uppercase" href={profile.social_links.linkedin} target="_blank" rel="noreferrer">
+              <a className="text-[#94A3B8] hover:text-[#22D3EE] transition-colors flex items-center gap-2 text-xs font-mono tracking-wider uppercase" href={profile.social_links.linkedin || 'https://www.linkedin.com/in/khizar-ahmad-0b2935248/'} target="_blank" rel="noreferrer">
                 <span className="material-symbols-outlined text-[18px]">share</span>
                 <span>LinkedIn</span>
               </a>
-              <a className="text-[#94A3B8] hover:text-[#22D3EE] transition-colors flex items-center gap-2 text-xs font-mono tracking-wider uppercase" href={profile.social_links.whatsapp} target="_blank" rel="noreferrer">
+              <a className="text-[#94A3B8] hover:text-[#22D3EE] transition-colors flex items-center gap-2 text-xs font-mono tracking-wider uppercase" href={profile.social_links.whatsapp || 'https://wa.me/923328912706'} target="_blank" rel="noreferrer">
                 <span className="material-symbols-outlined text-[18px]">chat</span>
                 <span>WhatsApp</span>
               </a>
@@ -429,7 +431,7 @@ export const Home = () => {
                   <img
                     alt="Khizar — Software Engineer"
                     className="hero-img-bw absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: '78% 20%', imageRendering: '-webkit-optimize-contrast' }}
+                    style={{ objectPosition: '83.5% 18%', imageRendering: '-webkit-optimize-contrast' }}
                     src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.src = '/portfolio_image.png'; }}
                     draggable={false}
@@ -438,7 +440,7 @@ export const Home = () => {
                   <img
                     alt=""
                     className="hero-img-color absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: '78% 20%', imageRendering: '-webkit-optimize-contrast' }}
+                    style={{ objectPosition: '83.5% 18%', imageRendering: '-webkit-optimize-contrast' }}
                     src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.style.display = 'none'; }}
                     draggable={false}
@@ -728,35 +730,201 @@ export const Home = () => {
       </section>
 
 
-      {/* ────────────────────────────────────────── 8-PHASE WORKFLOW ────────────────────────────────────────── */}
-      <section className="py-24 lg:py-28 bg-[#060D18] overflow-hidden" id="process" ref={processRef}>
-        <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${processVisible ? 'visible' : ''}`}>
+      {/* ────────────────────────────────────────── HOW IT WORKS ────────────────────────────────────────── */}
+      <section className="py-24 lg:py-32 bg-[#060D18] overflow-hidden" id="process" ref={howItWorksRef}>
+        <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${howItWorksVisible ? 'visible' : ''}`}>
           <div className="text-center mb-16">
-            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Operations Blueprint</span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mb-4">Proven 8-Phase Engineering Process</h2>
-            <p className="text-[#94A3B8] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">Systematic, transparent methodology that guarantees high-grade project execution.</p>
+            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Transparent Process</span>
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F1F5F9] tracking-tight mb-4">How We'll Work Together</h2>
+            <p className="text-[#94A3B8] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              A transparent, step-by-step development process that keeps you informed from the first conversation to the final deployment.
+            </p>
           </div>
 
-          <div className="relative process-line">
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 relative z-10">
-              {PROCESS_PHASES.map((phase, index) => (
-                <div key={phase} className="flex flex-col items-center group">
-                  <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex flex-col items-center justify-center font-heading text-base sm:text-lg font-bold mb-4 relative z-10 transition-all duration-300 ${index === 7
-                      ? 'bg-[#22D3EE] text-[#060D18] border border-[#22D3EE] shadow-lg shadow-[#22D3EE]/30'
-                      : 'bg-[#0B1423] border border-[#1E3A5F]/60 group-hover:border-[#22D3EE] group-hover:text-[#22D3EE] group-hover:scale-[1.05] group-hover:shadow-[0_0_15px_rgba(34,211,238,0.15)]'
-                    }`}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { step: '01', icon: '💬', title: 'Discovery & Consultation', desc: 'We discuss your business goals, project requirements, target audience, features, budget, and timeline. No commitment required for this call.', tag: 'Free Call' },
+              { step: '02', icon: '📋', title: 'Planning & Proposal', desc: 'I analyze your requirements and deliver a detailed scope document with timeline, milestones, cost estimation, and technology stack recommendations.', tag: '48h Turnaround' },
+              { step: '03', icon: '🎨', title: 'UI/UX Design', desc: 'Before development starts, you receive modern UI designs and workflow mockups for your review and approval. Your feedback shapes the product.', tag: 'Approval First' },
+              { step: '04', icon: '💻', title: 'Development', desc: 'I build your application using React, Next.js, NestJS, Node.js, PostgreSQL, Docker, and cloud infrastructure — all following clean code principles.', tag: 'Modern Stack' },
+              { step: '05', icon: '⭐', title: 'Client Portal Access', desc: 'You receive secure access to your personal client dashboard where you can view progress, approve features, chat directly, share documents, and track deadlines in real time.', tag: 'Your Dashboard', highlight: true },
+              { step: '06', icon: '🧪', title: 'Testing & QA', desc: 'Every feature undergoes rigorous testing before delivery — performance benchmarks, security scans, responsive design validation, and end-to-end bug fixes.', tag: 'Zero Bugs Policy' },
+              { step: '07', icon: '🚀', title: 'Deployment', desc: 'I deploy to Vercel, AWS, DigitalOcean, Railway, or your preferred host with full SSL configuration, domain setup, email, and automated backups.', tag: 'Production Ready' },
+              { step: '08', icon: '🛠', title: 'Ongoing Support', desc: 'After launch, I provide continuous bug fixes, feature updates, security patches, and performance optimizations. You are never left alone post-delivery.', tag: 'Always Here' },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className={`relative bg-[#0B1423] rounded-2xl p-7 border transition-all duration-300 group hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] flex flex-col gap-4 ${item.highlight
+                    ? 'border-[#22D3EE]/50 shadow-[0_0_30px_rgba(34,211,238,0.08)]'
+                    : 'border-[#1E3A5F]/60 hover:border-[#22D3EE]/40'
+                  }`}
+              >
+                {item.highlight && (
+                  <div className="absolute -top-3 left-6 px-3 py-1 bg-[#22D3EE] text-[#060D18] rounded-full text-[10px] font-mono font-black uppercase tracking-wider">Unique Feature</div>
+                )}
+                <div className="flex items-start justify-between">
+                  <span className="text-3xl">{item.icon}</span>
+                  <span className={`font-mono text-[10px] px-2 py-1 rounded-md uppercase tracking-wider font-bold ${item.highlight ? 'bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/30' : 'bg-[#1E3A5F]/40 text-[#64748B] border border-[#1E3A5F]/60'
+                    }`}>{item.tag}</span>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] text-[#22D3EE] font-bold mb-1.5">STEP {item.step}</p>
+                  <h3 className={`font-heading text-[17px] font-bold mb-2 transition-colors duration-300 ${item.highlight ? 'text-[#22D3EE]' : 'text-[#F1F5F9] group-hover:text-[#22D3EE]'
+                    }`}>{item.title}</h3>
+                  <p className="text-[#94A3B8] text-[13px] leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ────────────────────────────────────────── WHY CHOOSE ME ────────────────────────────────────────── */}
+      <section className="py-24 lg:py-28 bg-[#040912]" ref={whyMeRef}>
+        <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${whyMeVisible ? 'visible' : ''}`}>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Value Proposition</span>
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F1F5F9] tracking-tight mb-6 leading-tight">
+                Why Clients Choose<br /><span className="text-[#22D3EE]">Me</span>
+              </h2>
+              <p className="text-[#94A3B8] text-base leading-relaxed mb-8">
+                Beyond just writing code — I deliver complete, transparent, production-ready digital products with full client visibility throughout every stage.
+              </p>
+              <div className="flex flex-col gap-4">
+                {[
+                  { icon: '🎯', title: 'Transparent Process', desc: 'You track every milestone in real time through your personal client dashboard.' },
+                  { icon: '⚡', title: 'Fast Delivery', desc: 'Efficient sprints and clear scope management means no surprises and on-time launches.' },
+                  { icon: '🔒', title: 'Security First', desc: 'All applications are built with authentication, data protection, and security best practices from day one.' },
+                  { icon: '📱', title: 'Pixel-Perfect Responsive', desc: 'Every pixel is optimized for mobile, tablet, and desktop — tested across all major browsers.' },
+                ].map((item) => (
+                  <div key={item.title} className="flex gap-4 p-4 rounded-xl hover:bg-[#0B1423] transition-all duration-300 group cursor-default">
+                    <span className="text-2xl mt-0.5 flex-shrink-0">{item.icon}</span>
+                    <div>
+                      <p className="font-bold text-[#F1F5F9] mb-1 group-hover:text-[#22D3EE] transition-colors">{item.title}</p>
+                      <p className="text-[#64748B] text-sm leading-relaxed">{item.desc}</p>
+                    </div>
                   </div>
-                  <span className={`font-mono text-[10px] uppercase text-center font-bold tracking-wider mb-1 ${index === 7 ? 'text-[#22D3EE]' : 'text-[#f1f5f9]'
-                    }`}>
-                    {phase}
-                  </span>
-                  <span className="font-mono text-[9px] text-[#64748B] text-center font-medium opacity-80 group-hover:text-[#22D3EE]/80 transition-colors">
-                    {PROCESS_SUBTEXTS[phase]}
-                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                'Modern UI/UX', 'Clean Architecture', 'SEO Optimized', 'Secure Auth',
+                'Responsive Design', 'API Integration', 'DB Optimization', 'Scalable',
+                'Docker Ready', 'CI/CD Pipeline', 'Full Documentation', '24/7 Support'
+              ].map((item, i) => (
+                <div
+                  key={item}
+                  className={`p-4 rounded-xl border flex items-center gap-3 group hover:border-[#22D3EE]/50 hover:bg-[#0B1423] transition-all duration-300 ${i % 3 === 0 ? 'border-[#22D3EE]/20 bg-[#22D3EE]/5' : 'border-[#1E3A5F]/40 bg-[#0B1423]/50'
+                    }`}
+                >
+                  <span className="text-[#22D3EE] font-bold text-lg flex-shrink-0">✓</span>
+                  <span className="font-mono text-[11px] text-[#94A3B8] uppercase tracking-wide group-hover:text-[#F1F5F9] transition-colors font-semibold">{item}</span>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ────────────────────────────────────────── CLIENT DASHBOARD PREVIEW ────────────────────────────────────────── */}
+      <section className="py-24 lg:py-28 bg-[#060D18] relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#22D3EE]/3 rounded-full blur-[150px] pointer-events-none" />
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 relative z-10">
+          <div className="text-center mb-12">
+            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Your Personal Workspace</span>
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F1F5F9] tracking-tight mb-4">
+              What Happens After You Hire Me?
+            </h2>
+            <p className="text-[#94A3B8] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              After hiring me, you receive secure access to a personal client dashboard — making our collaboration transparent, organized, and stress-free from day one.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            {[
+              { icon: '📊', title: 'Track Progress in Real Time', desc: 'See exactly which features are completed, in progress, and upcoming — updated live as development advances.' },
+              { icon: '💬', title: 'Direct Communication', desc: 'Chat directly, share files, and provide feedback through the portal. No more lost WhatsApp messages or email threads.' },
+              { icon: '✅', title: 'Approve Milestones', desc: 'Review each completed phase, request changes, and approve features before we move to the next stage.' },
+              { icon: '📄', title: 'Documents & Invoices', desc: 'Download project files, contracts, invoices, and deliverables at any time from your secure dashboard.' },
+              { icon: '🎯', title: 'Deadline Visibility', desc: 'Never wonder about timelines. Every task has a due date and you can see exactly where we are at any moment.' },
+              { icon: '🛡', title: 'Post-Launch Support', desc: 'After delivery, continue using the portal for maintenance requests, bug reports, and feature enhancements.' },
+            ].map((item) => (
+              <div key={item.title} className="bg-[#0B1423] rounded-2xl p-7 border border-[#1E3A5F]/60 hover:border-[#22D3EE]/40 hover:shadow-[0_8px_30px_rgba(34,211,238,0.06)] transition-all duration-300 group">
+                <span className="text-3xl mb-4 block">{item.icon}</span>
+                <h3 className="font-heading text-[17px] font-bold text-[#F1F5F9] mb-2 group-hover:text-[#22D3EE] transition-colors">{item.title}</h3>
+                <p className="text-[#64748B] text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-[#0B1423] rounded-2xl border border-[#22D3EE]/20 p-8 sm:p-10">
+            <p className="font-mono text-[#22D3EE] text-[11px] uppercase tracking-widest font-bold mb-4">// The Full Journey</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-3">
+              {[
+                'Submit Inquiry', 'Consultation', 'Proposal', 'Dashboard Access',
+                'Live Progress', 'Review & Feedback', 'Final Testing', 'Launch', 'Maintenance'
+              ].map((step, i) => (
+                <div key={step} className="flex flex-col items-center gap-2 text-center group">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 group-hover:scale-110 ${i === 3 ? 'bg-[#22D3EE] text-[#060D18] border-[#22D3EE]' : 'bg-[#060D18] border-[#1E3A5F]/60 text-[#64748B] group-hover:border-[#22D3EE] group-hover:text-[#22D3EE]'
+                    }`}>{i + 1}</div>
+                  <span className="font-mono text-[9px] text-[#64748B] uppercase tracking-wider group-hover:text-[#22D3EE]/80 transition-colors leading-tight">{step}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+            <Link
+              to="/start-project"
+              className="px-8 py-4 bg-[#22D3EE] text-[#060D18] rounded-xl font-bold text-base hover:scale-[1.03] active:scale-[0.97] hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] transition-all duration-300 text-center"
+            >
+              Start Your Project
+            </Link>
+            <Link
+              to="/client"
+              className="px-8 py-4 border border-[#1E3A5F]/60 hover:border-[#22D3EE]/40 bg-[#0B1423] text-[#dce3f3] hover:text-white rounded-xl font-bold text-base hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 text-center"
+            >
+              View Client Portal
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ────────────────────────────────────────── FAQ ────────────────────────────────────────── */}
+      <section className="py-24 lg:py-28 bg-[#040912]" ref={faqRef}>
+        <div className={`max-w-[860px] mx-auto px-6 sm:px-8 reveal ${faqVisible ? 'visible' : ''}`}>
+          <div className="text-center mb-14">
+            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Common Questions</span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight">Frequently Asked Questions</h2>
+          </div>
+          <div className="flex flex-col gap-3">
+            {[
+              { q: 'How long does a project take?', a: 'Timeline depends on scope and complexity. A simple website takes 1–2 weeks, a full SaaS platform typically 4–12 weeks. Every project starts with a detailed proposal including a clear timeline.' },
+              { q: 'How do payments work?', a: 'I work with milestone-based payments. Typically 30% upfront to begin, 40% at mid-point delivery, and 30% on final launch. For larger projects, we can discuss a custom schedule.' },
+              { q: 'Can I track my project progress?', a: 'Absolutely. You receive access to a personal client dashboard where you can view real-time progress, completed tasks, upcoming milestones, and communicate directly.' },
+              { q: 'Will I receive the source code?', a: 'Yes, full source code ownership is transferred to you upon project completion and final payment. You own 100% of the code.' },
+              { q: 'Do you provide maintenance after launch?', a: 'Yes. I offer ongoing maintenance packages covering bug fixes, security patches, performance optimization, and feature additions. We discuss this during the proposal phase.' },
+              { q: 'Can you redesign an existing website?', a: 'Absolutely. I handle both redesigns and migrations. I will audit your existing site, identify improvement areas, and deliver a modern, high-performance replacement.' },
+              { q: 'Do you sign NDAs?', a: 'Yes. I am happy to sign an NDA before any project discussion. Your ideas and business information remain completely confidential.' },
+              { q: 'Can we communicate via Zoom?', a: 'Yes. I am available for Zoom calls, Google Meet, or any video platform you prefer. We typically do a kickoff call, milestone reviews, and a final demo call.' },
+            ].map((item, i) => (
+              <div key={i} className="bg-[#0B1423] rounded-xl border border-[#1E3A5F]/60 overflow-hidden hover:border-[#22D3EE]/30 transition-all duration-300">
+                <button
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left group"
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                >
+                  <span className={`font-heading font-bold text-[15px] transition-colors duration-300 ${openFaq === i ? 'text-[#22D3EE]' : 'text-[#F1F5F9] group-hover:text-[#22D3EE]'}`}>{item.q}</span>
+                  <span className={`text-[#22D3EE] font-bold text-xl flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
+                </button>
+                {openFaq === i && (
+                  <div className="px-6 pb-5">
+                    <p className="text-[#94A3B8] text-sm leading-relaxed border-t border-[#1E3A5F]/30 pt-4">{item.a}</p>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -862,7 +1030,7 @@ export const Home = () => {
                   </div>
                   <div className="p-8 sm:p-10 flex-grow flex flex-col items-start justify-start">
                     <div className="flex gap-2 mb-3 flex-wrap">
-                      {(post.tags || [post.category]).filter(Boolean).slice(0,2).map((tag, i) => (
+                      {(post.tags || [post.category]).filter(Boolean).slice(0, 2).map((tag, i) => (
                         <span key={i} className="font-mono text-[11px] text-[#22D3EE] uppercase tracking-wider font-semibold bg-[#22D3EE]/5 border border-[#22D3EE]/20 px-2 py-0.5 rounded-md">{tag}</span>
                       ))}
                     </div>

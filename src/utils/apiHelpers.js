@@ -52,8 +52,8 @@ export const DEFAULT_PROFILE = {
   profile_image_url: '/portfolio_image.png',
   resume_url: '/Khizar_Ahmad_Resume.pdf',
   social_links: {
-    github: '',
-    linkedin: '',
+    github: 'https://github.com/itskhizar',
+    linkedin: 'https://www.linkedin.com/in/khizar-ahmad-0b2935248/',
     twitter: '',
     whatsapp: 'https://wa.me/923328912706',
   },
@@ -70,14 +70,14 @@ export function mergeProfile(apiData, fallback = DEFAULT_PROFILE) {
     email: apiData.email_public || apiData.email || fallback.email,
     social_links: {
       ...fallback.social_links,
-      github: apiData.github_url || fallback.social_links?.github || '',
-      linkedin: apiData.linkedin_url || fallback.social_links?.linkedin || '',
+      github: apiData.github_url || fallback.social_links?.github || 'https://github.com/itskhizar',
+      linkedin: apiData.linkedin_url || fallback.social_links?.linkedin || 'https://www.linkedin.com/in/khizar-ahmad-0b2935248/',
       twitter: apiData.twitter_url || fallback.social_links?.twitter || '',
       whatsapp: apiData.whatsapp_number
         ? (String(apiData.whatsapp_number).startsWith('http')
           ? apiData.whatsapp_number
           : `https://wa.me/${String(apiData.whatsapp_number).replace(/\D/g, '')}`)
-        : fallback.social_links?.whatsapp || '',
+        : fallback.social_links?.whatsapp || 'https://wa.me/923328912706',
     },
   };
 }
