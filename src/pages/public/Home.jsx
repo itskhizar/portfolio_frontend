@@ -431,7 +431,7 @@ export const Home = () => {
                   <img
                     alt="Khizar — Software Engineer"
                     className="hero-img-bw absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: '83.5% 18%', imageRendering: '-webkit-optimize-contrast' }}
+                    style={{ objectPosition: 'center 15%', imageRendering: '-webkit-optimize-contrast' }}
                     src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.src = '/portfolio_image.png'; }}
                     draggable={false}
@@ -440,7 +440,7 @@ export const Home = () => {
                   <img
                     alt=""
                     className="hero-img-color absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: '83.5% 18%', imageRendering: '-webkit-optimize-contrast' }}
+                    style={{ objectPosition: 'center 15%', imageRendering: '-webkit-optimize-contrast' }}
                     src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.style.display = 'none'; }}
                     draggable={false}
@@ -755,8 +755,8 @@ export const Home = () => {
               <div
                 key={item.step}
                 className={`relative bg-[#0B1423] rounded-2xl p-7 border transition-all duration-300 group hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] flex flex-col gap-4 ${item.highlight
-                    ? 'border-[#22D3EE]/50 shadow-[0_0_30px_rgba(34,211,238,0.08)]'
-                    : 'border-[#1E3A5F]/60 hover:border-[#22D3EE]/40'
+                  ? 'border-[#22D3EE]/50 shadow-[0_0_30px_rgba(34,211,238,0.08)]'
+                  : 'border-[#1E3A5F]/60 hover:border-[#22D3EE]/40'
                   }`}
               >
                 {item.highlight && (

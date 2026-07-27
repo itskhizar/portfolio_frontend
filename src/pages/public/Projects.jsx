@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import api from '../../services/api';
 import { unwrapList } from '../../utils/apiHelpers';
 
@@ -11,7 +11,13 @@ export const Projects = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('newest'); // newest, featured, likes
-  const [likedProjects, setLikedProjects] = useState({});
+  const [lightboxUrl, setLightboxUrl] = useState(null);
+
+  // Load persisted likes from localStorage
+  const [likedProjects, setLikedProjects] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('liked_projects') || '{}'); }
+    catch { return {}; }
+  });
 
   useEffect(() => {
     api.get('/portfolio-projects')
@@ -96,23 +102,30 @@ export const Projects = () => {
 
   const displayedProjects = loadError ? fallbackProjects : projects;
 
-  // Liked logic
+  // Liked logic — optimistic update + localStorage persistence
   const handleLike = async (e, projectId) => {
     e.preventDefault();
     e.stopPropagation();
     if (likedProjects[projectId]) return;
+
+    // Optimistic update
+    setProjects(prev =>
+      prev.map(p => (p.id === projectId ? { ...p, likes_count: (p.likes_count || 0) + 1 } : p))
+    );
+    const updatedLikes = { ...likedProjects, [projectId]: true };
+    setLikedProjects(updatedLikes);
+    try { localStorage.setItem('liked_projects', JSON.stringify(updatedLikes)); } catch { }
 
     try {
       await api.post(`/portfolio-projects/${projectId}/like`, {
         visitor_fingerprint: 'local-session-hash-visitor',
         fingerprint: 'local-session-hash-visitor'
       });
-      setProjects(prev =>
-        prev.map(p => (p.id === projectId ? { ...p, likes_count: (p.likes_count || 0) + 1 } : p))
-      );
-      setLikedProjects(prev => ({ ...prev, [projectId]: true }));
     } catch (err) {
-      console.error('Failed to like project:', err);
+      // 409 = already liked — fine; any other error: silently ignore (optimistic already applied)
+      if (err?.response?.status !== 409) {
+        console.warn('Like API error:', err?.response?.status);
+      }
     }
   };
 
@@ -223,13 +236,22 @@ export const Projects = () => {
             {filteredAndSorted.map((project) => (
               <article key={project.id} className="glass-card rounded-2xl overflow-hidden group hover:border-[#0891B2] hover:shadow-[0_0_25px_rgba(8,145,178,0.3)] transition-all duration-300 flex flex-col justify-between">
                 <div>
-                  <div className="aspect-video relative overflow-hidden bg-[#070e19]">
+                  {/* Thumbnail — click to view full image */}
+                  <div
+                    className="relative overflow-hidden bg-[#070e19] flex items-center justify-center min-h-[190px] cursor-pointer group/img"
+                    onClick={e => { e.preventDefault(); if (project.thumbnail_url) setLightboxUrl(project.thumbnail_url); }}
+                  >
                     <img
                       alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      src={project.thumbnail_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDYNd8L1AbI4eIAtJalCTQH0bEsKSap-Fjmt-98E4Gts8Qc5LeSh8vVoNpM4DEWHjoeitmlZtVcWYJhC03gQ6-CezwHi3oALdeh-xs1Pscks2zU41G4ZLYTTp8KcnrZ-CrDaVL6PDu99BObkeQnslBVhn6tpELxFo7N_rIonw6NmbCfdXpffcM5Zk3Xb-EXgdAPDLkwLPfNQQGps7ZitYi05_LS7kqOVlHHIlrr666YTxggWydkmVgmKWTttjskwUUhAOGzNun8096u"}
+                      className="w-full max-h-[230px] object-contain p-1 group-hover:scale-[1.02] transition-transform duration-500"
+                      src={project.thumbnail_url || 'https://lh3.googleusercontent.com/aida-public/AB6AXuDYNd8L1AbI4eIAtJalCTQH0bEsKSap-Fjmt-98E4Gts8Qc5LeSh8vVoNpM4DEWHjoeitmlZtVcWYJhC03gQ6-CezwHi3oALdeh-xs1Pscks2zU41G4ZLYTTp8KcnrZ-CrDaVL6PDu99BObkeQnslBVhn6tpELxFo7N_rIonw6NmbCfdXpffcM5Zk3Xb-EXgdAPDLkwLPfNQQGps7ZitYi05_LS7kqOVlHHIlrr666YTxggWydkmVgmKWTttjskwUUhAOGzNun8096u'}
                     />
-                    <div className="absolute top-4 left-4">
+                    {project.thumbnail_url && (
+                      <div className="absolute inset-0 bg-[#0c141f]/50 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity">
+                        <span className="text-[10px] font-bold text-white bg-[#0c141f]/90 border border-[#3e484d] px-2.5 py-1.5 rounded-lg">🔍 View</span>
+                      </div>
+                    )}
+                    <div className="absolute top-3 left-3">
                       <span className="px-3 py-1 bg-[#0c141f]/80 backdrop-blur-md rounded-lg font-mono text-[10px] text-[#0891B2] border border-[#0891B2]/30 uppercase">
                         {project.category}
                       </span>
@@ -299,6 +321,28 @@ export const Projects = () => {
           </button>
         </div>
       </main>
+
+      {/* ── LIGHTBOX ── */}
+      {lightboxUrl && (
+        <div
+          className="fixed inset-0 z-[9999] bg-[#0c141f]/96 flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          onClick={() => setLightboxUrl(null)}
+        >
+          <button
+            onClick={() => setLightboxUrl(null)}
+            className="absolute top-6 right-6 p-2.5 text-[#bdc8ce] hover:text-white rounded-xl bg-[#19202c] border border-[#3e484d] transition z-10"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <div className="max-w-6xl w-full max-h-[90vh] flex items-center justify-center" onClick={e => e.stopPropagation()}>
+            <img
+              src={lightboxUrl}
+              alt="Project Screenshot"
+              className="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-[#3e484d] bg-[#070e19]"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -6,6 +6,7 @@ import {
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { unwrapData, unwrapList } from '../../utils/apiHelpers';
+import { formatExternalUrl } from '../../utils/urlHelper';
 
 const card = 'bg-white/3 border border-white/8 rounded-2xl backdrop-blur-sm';
 const inputCls = 'w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/40 focus:bg-white/8 transition-all';
@@ -127,10 +128,12 @@ export default function AdminCMS() {
         .split(',')
         .map(t => t.trim())
         .filter(Boolean);
+      const rawGithub = cmsForm.repository_url || cmsForm.github_url || '';
+      const rawLive = cmsForm.live_demo_url || cmsForm.live_url || '';
       payload = {
         ...cmsForm,
-        github_url: cmsForm.repository_url || cmsForm.github_url || '',
-        live_url: cmsForm.live_demo_url || cmsForm.live_url || '',
+        github_url: rawGithub ? formatExternalUrl(rawGithub) : '',
+        live_url: rawLive ? formatExternalUrl(rawLive) : '',
         thumbnail_url: cmsForm.image_url || cmsForm.thumbnail_url || '',
         tech_stack: techArr,
       };
@@ -298,7 +301,11 @@ export default function AdminCMS() {
                     <label className={labelCls}>Category Tag *</label>
                     <select required value={cmsForm.category || ''} onChange={e => setCmsForm({ ...cmsForm, category: e.target.value })} className={selectCls}>
                       <option value="">Select category...</option>
-                      {['Web App', 'Mobile App', 'SaaS', 'API', 'E-Commerce', 'WordPress', 'Shopify', 'UI/UX Design', 'Other'].map(c => <option key={c} value={c}>{c}</option>)}
+                      {Array.from(new Set([
+                        ...services.map(s => s.name),
+                        ...categories.map(c => c.name),
+                        'Web App', 'Mobile App', 'SaaS', 'API', 'E-Commerce', 'WordPress', 'Shopify', 'UI/UX Design', 'Other'
+                      ].filter(Boolean))).map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
                   </div>
                 </div>

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
+import { formatExternalUrl } from '../../utils/urlHelper';
 
 const TABS = ['overview', 'reviews', 'write-review'];
 
@@ -198,13 +199,13 @@ export const ProjectDetail = () => {
               </button>
 
               {(displayedProject.live_url || displayedProject.demo_url) && (
-                <a href={displayedProject.live_url || displayedProject.demo_url} target="_blank" rel="noreferrer"
+                <a href={formatExternalUrl(displayedProject.live_url || displayedProject.demo_url)} target="_blank" rel="noreferrer"
                   className="flex items-center gap-2 px-5 py-3 bg-[#044dd3] text-[#c3cfff] rounded-xl font-bold text-sm hover:brightness-110 transition-all">
                   <Globe className="w-4 h-4" /> Live Demo
                 </a>
               )}
               {displayedProject.github_url && (
-                <a href={displayedProject.github_url} target="_blank" rel="noreferrer"
+                <a href={formatExternalUrl(displayedProject.github_url)} target="_blank" rel="noreferrer"
                   className="flex items-center gap-2 px-5 py-3 border border-[#3e484d] bg-[#19202c] rounded-xl font-bold text-sm hover:bg-[#232a36] transition-all">
                   <GitBranch className="w-4 h-4" /> GitHub
                 </a>
@@ -247,11 +248,25 @@ export const ProjectDetail = () => {
             {/* Left: Main Content */}
             <div className="lg:col-span-7 space-y-10">
               {/* Cover Image */}
-              <div className="relative rounded-2xl overflow-hidden border border-[#3e484d] aspect-video bg-[#19202c]">
+              <div
+                onClick={() => displayedProject.thumbnail_url && setActiveImageIndex('cover')}
+                className={`relative rounded-2xl overflow-hidden border border-[#3e484d] bg-[#070e19] min-h-[300px] sm:min-h-[420px] flex items-center justify-center ${displayedProject.thumbnail_url ? 'cursor-pointer group' : ''}`}
+              >
                 {displayedProject.thumbnail_url ? (
-                  <img src={displayedProject.thumbnail_url} alt={displayedProject.title} className="w-full h-full object-cover" />
+                  <>
+                    <img
+                      src={displayedProject.thumbnail_url}
+                      alt={displayedProject.title}
+                      className="w-full max-h-[550px] object-contain p-2 group-hover:scale-[1.01] transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-[#0c141f]/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                      <span className="text-xs font-bold text-white bg-[#0c141f]/90 border border-[#3e484d] px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2">
+                        🔍 Click to View Full Image
+                      </span>
+                    </div>
+                  </>
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-4">
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 py-16">
                     <div className="w-16 h-16 rounded-2xl bg-[#232a36] border border-[#3e484d] flex items-center justify-center">
                       <Layers className="w-8 h-8 text-[#6cd3f7]" />
                     </div>
@@ -530,14 +545,22 @@ export const ProjectDetail = () => {
 
       {/* ── LIGHTBOX ── */}
       {activeImageIndex !== null && (
-        <div className="fixed inset-0 z-[9999] bg-[#0c141f]/95 flex items-center justify-center p-4 sm:p-8">
-          <button onClick={() => setActiveImageIndex(null)}
-            className="absolute top-6 right-6 p-2 text-[#bdc8ce] hover:text-white rounded-xl bg-[#19202c] border border-[#3e484d] transition">
+        <div
+          className="fixed inset-0 z-[9999] bg-[#0c141f]/95 flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          onClick={() => setActiveImageIndex(null)}
+        >
+          <button
+            onClick={() => setActiveImageIndex(null)}
+            className="absolute top-6 right-6 p-2 text-[#bdc8ce] hover:text-white rounded-xl bg-[#19202c] border border-[#3e484d] transition z-10"
+          >
             <X className="w-6 h-6" />
           </button>
-          <div className="max-w-5xl w-full max-h-[85vh] flex items-center justify-center">
-            <img src={gallery[activeImageIndex]} alt={`Screenshot ${activeImageIndex}`}
-              className="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-[#3e484d]" />
+          <div className="max-w-6xl w-full max-h-[90vh] flex items-center justify-center" onClick={e => e.stopPropagation()}>
+            <img
+              src={activeImageIndex === 'cover' ? displayedProject.thumbnail_url : gallery[activeImageIndex]}
+              alt="Project View"
+              className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-[#3e484d] bg-[#070e19]"
+            />
           </div>
         </div>
       )}

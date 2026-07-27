@@ -15,6 +15,7 @@ import {
   Download
 } from 'lucide-react';
 import api from '../../services/api';
+import { unwrapList } from '../../utils/apiHelpers';
 
 export const Services = () => {
   const [categories, setCategories] = useState([]);
@@ -27,12 +28,10 @@ export const Services = () => {
       api.get('/services')
     ])
       .then(([catRes, svcRes]) => {
-        if (Array.isArray(catRes.data)) {
-          setCategories(catRes.data.filter(c => c.is_active).sort((a, b) => (a.display_order || 0) - (b.display_order || 0)));
-        }
-        if (Array.isArray(svcRes.data)) {
-          setServices(svcRes.data.filter(s => s.is_active));
-        }
+        const catList = unwrapList(catRes);
+        const svcList = unwrapList(svcRes);
+        setCategories(catList.filter(c => c.is_active).sort((a, b) => (a.display_order || 0) - (b.display_order || 0)));
+        setServices(svcList.filter(s => s.is_active));
       })
       .catch(err => console.log('Services API fallback:', err))
       .finally(() => setLoading(false));
