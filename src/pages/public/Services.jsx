@@ -37,13 +37,7 @@ export const Services = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  const displayedServices = services.length > 0 ? services : categories.map(cat => ({
-    id: cat.id,
-    name: cat.name,
-    description: cat.description || 'Professional design and development solutions built to your requirements.',
-    icon: cat.slug || 'terminal',
-    price_from: null
-  }));
+  const displayedServices = services;
 
   const getIcon = (iconName) => {
     switch (iconName) {

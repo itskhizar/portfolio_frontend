@@ -19,15 +19,15 @@ export const StartProject = () => {
   const [searchParams] = useSearchParams();
   const { addToast } = useToast();
   
-  const [categories, setCategories] = useState([]);
-  const [isLoadingCats, setIsLoadingCats] = useState(true);
+  const [services, setServices] = useState([]);
+  const [isLoadingServices, setIsLoadingServices] = useState(true);
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [referenceId, setReferenceId] = useState(null);
 
-  // Form State
+  // Form State — service_id holds the selected service UUID
   const [formData, setFormData] = useState({
-    category_id: '',
+    service_id: '',
     client_name: '',
     client_email: '',
     client_phone: '',
@@ -43,28 +43,29 @@ export const StartProject = () => {
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    // Fetch service categories for Step 1
-    api.get('/service-categories')
+    // Fetch services from the backend
+    api.get('/services')
       .then((res) => {
-        if (Array.isArray(res.data)) {
-          const active = res.data.filter(c => c.is_active);
-          setCategories(active);
-          
-          // Pre-select category if passed in query string
-          const categorySlug = searchParams.get('category');
-          if (categorySlug) {
-            const found = active.find(c => c.slug === categorySlug);
-            if (found) {
-              setFormData(prev => ({ ...prev, category_id: found.id }));
-            }
+        const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+        const active = list.filter(s => s.is_active);
+        setServices(active);
+
+        // Pre-select if ?service=ServiceName is in the URL
+        const serviceParam = searchParams.get('service');
+        if (serviceParam) {
+          const found = active.find(
+            s => s.name.toLowerCase() === serviceParam.toLowerCase()
+          );
+          if (found) {
+            setFormData(prev => ({ ...prev, service_id: found.id }));
           }
         }
       })
-      .catch((err) => console.error('Failed to load categories:', err))
-      .finally(() => setIsLoadingCats(false));
+      .catch((err) => console.error('Failed to load services:', err))
+      .finally(() => setIsLoadingServices(false));
   }, [searchParams]);
 
-  const selectedCategory = categories.find(c => c.id === formData.category_id);
+  const selectedService = services.find(s => s.id === formData.service_id);
 
   // Form value change helper
   const handleChange = (field, val, isCustom = false) => {
@@ -82,12 +83,11 @@ export const StartProject = () => {
     }
   };
 
-  // Live validator
   const validateForm = () => {
     const newErrors = {};
     if (step === 1) {
-      if (!formData.category_id) {
-        newErrors.category_id = 'Please select a project category to continue';
+      if (!formData.service_id) {
+        newErrors.service_id = 'Please select a service to continue';
       }
     } else if (step === 2) {
       if (!formData.client_name.trim()) newErrors.client_name = 'Full name is required';
@@ -101,15 +101,6 @@ export const StartProject = () => {
         newErrors.project_description = 'Please describe your project requirements';
       } else if (formData.project_description.trim().length < 20) {
         newErrors.project_description = 'Description must be at least 20 characters';
-      }
-
-      // Validate dynamic dynamic fields if required in intake_fields schema
-      if (selectedCategory && Array.isArray(selectedCategory.intake_fields)) {
-        selectedCategory.intake_fields.forEach(field => {
-          if (field.required && !formData.custom_field_data[field.key]) {
-            newErrors[`custom_${field.key}`] = `${field.label} is required`;
-          }
-        });
       }
     }
     setErrors(newErrors);
@@ -134,8 +125,20 @@ export const StartProject = () => {
 
     setSubmitting(true);
     try {
-      // POST intake request to NestJS /project-requests
-      const res = await api.post('/project-requests', formData);
+      // Build payload — include service name in custom_field_data and category_id if available
+      const payload = {
+        ...formData,
+        category_id: selectedService?.category_id || undefined,
+        custom_field_data: {
+          ...formData.custom_field_data,
+          service_name: selectedService?.name || '',
+          service_id: formData.service_id,
+        }
+      };
+      // Remove service_id from top-level (not a backend field)
+      delete payload.service_id;
+
+      const res = await api.post('/project-requests', payload);
       setReferenceId(res.data?.id || 'REQ-' + Math.floor(1000 + Math.random() * 9000));
       addToast('Project request submitted successfully!', 'success');
       setStep(4);
@@ -165,17 +168,8 @@ export const StartProject = () => {
     'Flexible'
   ];
 
-  // Static fallback if API fails
-  const fallbackCategories = [
-    { id: '1', name: 'Custom Web App', slug: 'web-development', description: 'Complex dashboards, tools, and bespoke digital platforms.' },
-    { id: '2', name: 'Mobile Solutions', slug: 'mobile-app', description: 'Native-feel iOS and Android applications built with speed.' },
-    { id: '3', name: 'API Architecture', slug: 'api-development', description: 'Scalable backends and seamless third-party integrations.' },
-    { id: '4', name: 'SaaS Product', slug: 'saas', description: 'End-to-end multi-tenant subscription-based software.' },
-    { id: '5', name: 'UI/UX Design', slug: 'ui-ux-design', description: 'High-fidelity prototypes and conversion-focused interfaces.' },
-    { id: '6', name: 'Cloud Strategy', slug: 'api-development', description: 'Infrastructure optimization, AWS/Azure, and DevOps.' }
-  ];
-
-  const displayedCats = categories.length > 0 ? categories : (isLoadingCats ? [] : fallbackCategories);
+  // displayedServices — only real backend services, no hardcoded fallback
+  const displayedServices = services;
 
   return (
     <div className="bg-[#060D18] min-h-screen text-[#F8FAFC] py-8 sm:py-10 px-4 sm:px-6">
@@ -209,7 +203,7 @@ export const StartProject = () => {
                 }`}>
                   {step > 1 ? <Check className="w-4 h-4" /> : '1'}
                 </span>
-                <span className={`font-semibold ${step >= 1 ? 'text-[#0891B2]' : 'text-[#64748B]'}`}>Category</span>
+                <span className={`font-semibold ${step >= 1 ? 'text-[#0891B2]' : 'text-[#64748B]'}`}>Service</span>
               </div>
               <div className={`h-0.5 flex-grow mx-3 sm:mx-4 transition-all duration-300 ${step > 1 ? 'bg-[#0891B2]' : 'bg-[#1E3A5F]'}`} />
 
@@ -241,29 +235,35 @@ export const StartProject = () => {
         {/* ────────────────────────────────────────── STEP 1: CATEGORY SELECTION ────────────────────────────────────────── */}
         {step === 1 && (
           <div className="flex flex-col gap-6">
-            <h2 className="text-lg sm:text-xl font-bold text-[#F1F5F9] text-center">What are we building?</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-[#F1F5F9] text-center">What service do you need?</h2>
 
-            {errors.category_id && (
+            {errors.service_id && (
               <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-800/40 text-rose-300 text-sm flex items-center gap-2">
                 <AlertCircle className="w-5 h-5 text-rose-400" />
-                {errors.category_id}
+                {errors.service_id}
               </div>
             )}
 
-            {isLoadingCats ? (
+            {isLoadingServices ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <div key={i} className="h-44 rounded-2xl bg-slate-900/60 border border-slate-850 animate-pulse" />
                 ))}
               </div>
+            ) : displayedServices.length === 0 ? (
+              <div className="text-center py-16 text-slate-500 border border-dashed border-[#1E3A5F] rounded-2xl">
+                <span className="material-symbols-outlined text-4xl mb-3 block text-[#1E3A5F]">build_circle</span>
+                <p className="font-semibold text-sm text-slate-400">No services available yet</p>
+                <p className="text-xs mt-1">Check back soon or <a href="/contact" className="text-[#0891B2] hover:underline">contact directly</a>.</p>
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                {displayedCats.map((cat) => (
+                {displayedServices.map((svc) => (
                   <button
-                    key={cat.id}
-                    onClick={() => handleChange('category_id', cat.id)}
+                    key={svc.id}
+                    onClick={() => handleChange('service_id', svc.id)}
                     className={`p-5 sm:p-6 rounded-2xl border text-left flex flex-col gap-4 min-h-[160px] transition-all duration-300 group ${
-                      formData.category_id === cat.id
+                      formData.service_id === svc.id
                         ? 'border-[#0891B2] bg-[#0F2236]/80 shadow-lg shadow-[#0891B2]/10'
                         : 'border-[#1E3A5F] bg-[#0F2236]/40 hover:border-[#0891B2]/40'
                     }`}
@@ -272,7 +272,7 @@ export const StartProject = () => {
                       <div className="w-10 h-10 rounded-xl bg-[#0891B2]/10 border border-[#1E3A5F] flex items-center justify-center text-[#0891B2]">
                         <FileCode2 className="w-5 h-5" />
                       </div>
-                      {formData.category_id === cat.id && (
+                      {formData.service_id === svc.id && (
                         <span className="w-5 h-5 rounded-full bg-[#0891B2] flex items-center justify-center text-[#060D18]">
                           <Check className="w-3.5 h-3.5" />
                         </span>
@@ -280,11 +280,14 @@ export const StartProject = () => {
                     </div>
                     <div>
                       <h4 className="text-base font-bold text-[#F1F5F9] group-hover:text-[#0891B2] transition-colors">
-                        {cat.name}
+                        {svc.name}
                       </h4>
-                      <p className="text-xs text-[#94A3B8] mt-2 line-clamp-2 leading-relaxed">
-                        {cat.description}
-                      </p>
+                      {svc.description && (
+                        <p className="text-xs text-[#94A3B8] mt-2 line-clamp-2 leading-relaxed">{svc.description}</p>
+                      )}
+                      {svc.price_from && (
+                        <p className="text-xs text-[#F59E0B] mt-2 font-semibold">From ${Number(svc.price_from).toLocaleString()}</p>
+                      )}
                     </div>
                   </button>
                 ))}
@@ -294,7 +297,7 @@ export const StartProject = () => {
             <div className="flex justify-center mt-2">
               <button
                 onClick={handleNext}
-                disabled={!formData.category_id}
+                disabled={!formData.service_id || displayedServices.length === 0}
                 className="bg-[#0891B2] hover:bg-[#0e7490] text-[#060D18] font-bold px-8 py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center gap-2"
               >
                 Continue
@@ -447,59 +450,8 @@ export const StartProject = () => {
 
             </div>
 
-            {/* Dynamic intake_fields from Service Category JSON schema */}
-            {selectedCategory && Array.isArray(selectedCategory.intake_fields) && selectedCategory.intake_fields.length > 0 && (
-              <div className="border-t border-slate-850 pt-6 flex flex-col gap-5">
-                <h3 className="text-sm font-bold tracking-wider uppercase text-slate-355">
-                  Category-Specific Specifications
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {selectedCategory.intake_fields.map((field) => (
-                    <div key={field.key} className="flex flex-col gap-2 md:col-span-2">
-                      <label className="text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                        {field.label} {field.required && <span className="text-rose-500">*</span>}
-                      </label>
-                      {field.type === 'textarea' ? (
-                        <textarea
-                          value={formData.custom_field_data[field.key] || ''}
-                          onChange={(e) => handleChange(field.key, e.target.value, true)}
-                          rows="4"
-                          className={`px-4.5 py-3 rounded-xl bg-slate-900 border text-sm text-slate-200 focus:outline-none focus:border-cyan-500/80 transition ${
-                            errors[`custom_${field.key}`] ? 'border-rose-800' : 'border-slate-800'
-                          }`}
-                          placeholder={`Specify details regarding ${field.label.toLowerCase()}`}
-                        />
-                      ) : field.type === 'select' ? (
-                        <select
-                          value={formData.custom_field_data[field.key] || ''}
-                          onChange={(e) => handleChange(field.key, e.target.value, true)}
-                          className={`px-4.5 py-3 rounded-xl bg-slate-900 border text-sm text-slate-350 focus:outline-none focus:border-cyan-500/80 transition ${
-                            errors[`custom_${field.key}`] ? 'border-rose-800' : 'border-slate-800'
-                          }`}
-                        >
-                          <option value="">Choose an Option</option>
-                          {Array.isArray(field.options) && field.options.map(opt => (
-                            <option key={opt} value={opt}>{opt}</option>
-                          ))}
-                        </select>
-                      ) : (
-                        <input
-                          type={field.type || 'text'}
-                          value={formData.custom_field_data[field.key] || ''}
-                          onChange={(e) => handleChange(field.key, e.target.value, true)}
-                          className={`px-4.5 py-3 rounded-xl bg-slate-900 border text-sm text-slate-200 focus:outline-none focus:border-cyan-500/80 transition ${
-                            errors[`custom_${field.key}`] ? 'border-rose-800' : 'border-slate-800'
-                          }`}
-                        />
-                      )}
-                      {errors[`custom_${field.key}`] && (
-                        <span className="text-xs text-rose-455 font-medium">{errors[`custom_${field.key}`]}</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* No intake_fields for standalone services — section removed */}
+
 
             {/* Back / Next buttons */}
             <div className="flex items-center justify-between border-t border-slate-850 pt-6 mt-2">
@@ -539,9 +491,12 @@ export const StartProject = () => {
               </div>
 
               <div className="p-5 rounded-xl border border-slate-850 bg-slate-900/40">
-                <h4 className="text-xs font-bold uppercase text-[#0891B2] tracking-wider mb-2">Project Scope</h4>
-                <p className="font-bold text-slate-100">{selectedCategory?.name}</p>
-                <p className="text-slate-450 mt-1">Budget: <strong className="text-slate-200">{formData.budget_range}</strong></p>
+                <h4 className="text-xs font-bold uppercase text-[#0891B2] tracking-wider mb-2">Selected Service</h4>
+                <p className="font-bold text-slate-100">{selectedService?.name || '—'}</p>
+                {selectedService?.description && (
+                  <p className="text-slate-400 text-xs mt-1 line-clamp-2">{selectedService.description}</p>
+                )}
+                <p className="text-slate-450 mt-2">Budget: <strong className="text-slate-200">{formData.budget_range}</strong></p>
                 <p className="text-slate-450 mt-0.5">Timeline: <strong className="text-slate-200">{formData.timeline_expectation}</strong></p>
               </div>
 
@@ -551,19 +506,7 @@ export const StartProject = () => {
                 <p className="text-slate-400 leading-relaxed whitespace-pre-wrap">{formData.project_description}</p>
               </div>
 
-              {/* Dynamic summary */}
-              {selectedCategory && Array.isArray(selectedCategory.intake_fields) && selectedCategory.intake_fields.length > 0 && (
-                <div className="p-5 rounded-xl border border-slate-850 bg-slate-900/40 md:col-span-2">
-                  <h4 className="text-xs font-bold uppercase text-cyan-400 tracking-wider mb-3">Dynamically Provided Parameters</h4>
-                  <div className="flex flex-col gap-2">
-                    {selectedCategory.intake_fields.map(f => (
-                      <p key={f.key} className="text-slate-400">
-                        <strong className="text-slate-300">{f.label}:</strong> {formData.custom_field_data[f.key] || 'Not provided'}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              )}
+
             </div>
 
             <div className="p-4 bg-slate-900/80 rounded-xl border border-slate-800 text-xs text-slate-500 leading-relaxed">

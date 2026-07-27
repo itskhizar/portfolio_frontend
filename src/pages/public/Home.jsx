@@ -278,17 +278,8 @@ export const Home = () => {
 
   const staggerDelays = ['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4'];
 
-  const fallbackServices = [
-    { id: 's1', name: 'Custom Web Apps', slug: 'web-development', description: 'Complex dashboards, tools, and bespoke digital platforms.' },
-    { id: 's2', name: 'Mobile Solutions', slug: 'mobile-app', description: 'Native-feel iOS and Android applications built with speed.' },
-    { id: 's3', name: 'API Architecture', slug: 'api-development', description: 'Scalable backends and seamless third-party integrations.' }
-  ];
-  // Prefer actual services; fallback to categories mapped as services
-  const displayedServices = services.length > 0
-    ? services
-    : categories.length > 0
-      ? categories.slice(0, 6).map(cat => ({ id: cat.id, name: cat.name, slug: cat.slug, description: cat.description || 'Professional solutions built for your requirements.' }))
-      : fallbackServices;
+  // Only show services that actually exist in the backend — no hardcoded fallbacks
+  const displayedServices = services;
 
   const PROCESS_SUBTEXTS = {
     'Discovery': 'Scope & Spec',
@@ -689,6 +680,7 @@ export const Home = () => {
       </section>
 
       {/* ────────────────────────────────────────── TECHNICAL SERVICES ────────────────────────────────────────── */}
+      {displayedServices.length > 0 && (
       <section className="py-24 lg:py-28 bg-[#040912]" id="services" ref={servicesRef}>
         <div className={`max-w-[1280px] mx-auto px-6 sm:px-8 reveal ${servicesVisible ? 'visible' : ''}`}>
           <div className="text-center mb-16">
@@ -704,7 +696,7 @@ export const Home = () => {
               return (
                 <Link
                   key={service.id}
-                  to={`/start-project?category=${catSlug}`}
+                  to={`/start-project?service=${encodeURIComponent(service.name)}`}
                   className={`bg-[#0B1423] p-8 sm:p-10 rounded-3xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] transition-all duration-350 group flex flex-col justify-start items-start reveal ${staggerDelays[index % 4]} ${servicesVisible ? 'visible' : ''}`}
                 >
                   <div className="w-12 h-12 bg-[#0891B2]/5 border border-[#0891B2]/20 rounded-xl flex items-center justify-center text-[#22D3EE] mb-6 group-hover:bg-[#22D3EE] group-hover:text-[#060D18] transition-all duration-350">
@@ -727,6 +719,7 @@ export const Home = () => {
           </div>
         </div>
       </section>
+      )}
 
 
       {/* ────────────────────────────────────────── HOW IT WORKS ────────────────────────────────────────── */}
