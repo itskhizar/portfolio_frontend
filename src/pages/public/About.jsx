@@ -279,6 +279,86 @@ export const About = () => {
         </div>
       </section>
 
+      {/* ── CAREER JOURNEY TIMELINE ── */}
+      <section className="pb-24 px-8 max-w-[1200px] mx-auto relative z-10">
+        <div className="mb-12">
+          <span className="font-mono text-[11px] text-[#0891B2] uppercase tracking-widest font-bold block mb-3">// Milestone Journey</span>
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#F1F5F9] mb-4">Career & Growth Timeline</h2>
+          <div className="h-0.5 w-16 bg-gradient-to-r from-[#0891B2] to-transparent" />
+        </div>
+
+        <div className="space-y-8 border-l border-[#1E3A5F] pl-6 sm:pl-8 relative">
+          {[
+            { period: '2022 – 2026', title: 'BS Computer Science Degree', org: 'AWKUM University', desc: 'Core computer science fundamentals, data structures, relational DBMS, operating systems, and web architecture.' },
+            { period: '2023 – 2024', title: 'Filenod Academy Platform', org: 'SaaS Engineering', desc: 'Engineered a complete Learning Management SaaS platform managing students, courses, grades, & administrative operations.' },
+            { period: '2024 – 2025', title: 'Enterprise Web & UK Client Projects', org: 'International Deliverables', desc: 'Delivered TA Recruit (UK Recruitment system), Al Rasheed Hospital Management, and Roomzy Student Accommodation marketplace.' },
+            { period: '2025 – Present', title: 'Software Engineering & SaaS Expansion', org: 'Full-Stack Architecture', desc: 'Building high-throughput NestJS microservices, PostgreSQL databases, React interfaces, and digital client collaboration platforms.' }
+          ].map((item, idx) => (
+            <div key={idx} className="relative group">
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full border-4 border-[#0c141f] bg-[#0891B2] group-hover:scale-125 transition-transform" />
+              <div className="glass-card p-6 rounded-2xl border border-[#1E3A5F]/60 hover:border-[#0891B2]/50 transition-all">
+                <span className="font-mono text-xs text-[#0891B2] font-bold">{item.period}</span>
+                <h4 className="font-bold text-[#F1F5F9] text-lg mt-1">{item.title}</h4>
+                <p className="text-[#64748B] text-xs font-mono uppercase tracking-wider mb-2">{item.org}</p>
+                <p className="text-sm text-[#bdc8ce] leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── PROFESSIONAL COMPETENCIES & LANGUAGES ── */}
+      <section className="pb-24 px-8 max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+        <div className="glass-card p-8 rounded-2xl border border-[#1E3A5F]">
+          <span className="font-mono text-[11px] text-[#0891B2] uppercase tracking-widest font-bold block mb-3">// Core Competencies</span>
+          <h3 className="font-heading text-2xl font-bold text-[#F1F5F9] mb-6">Engineering Capabilities</h3>
+          <ul className="space-y-3">
+            {[
+              'Software Architecture & System Design',
+              'Full SDLC Management & Agile Practices',
+              'Relational Database Modeling (PostgreSQL, MySQL)',
+              'Client Requirement Analysis & Technical Scoping',
+              'RESTful API Engineering & JWT Security',
+              'Modular Component Systems & Clean Architecture'
+            ].map((comp, idx) => (
+              <li key={idx} className="flex items-center gap-3 text-sm text-[#bdc8ce]">
+                <span className="w-2 h-2 rounded-full bg-[#0891B2]" />
+                <span>{comp}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-8">
+          <div className="glass-card p-8 rounded-2xl border border-[#1E3A5F]">
+            <span className="font-mono text-[11px] text-[#0891B2] uppercase tracking-widest font-bold block mb-3">// Communication</span>
+            <h3 className="font-heading text-2xl font-bold text-[#F1F5F9] mb-6">Languages</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-4 bg-[#0F2236] rounded-xl border border-[#1E3A5F]">
+                <h4 className="font-bold text-[#F1F5F9] text-base">English</h4>
+                <p className="text-xs text-[#0891B2] font-mono mt-1">Professional Working</p>
+              </div>
+              <div className="p-4 bg-[#0F2236] rounded-xl border border-[#1E3A5F]">
+                <h4 className="font-bold text-[#F1F5F9] text-base">Urdu</h4>
+                <p className="text-xs text-[#0891B2] font-mono mt-1">Native / Fluent</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="glass-card p-8 rounded-2xl border border-[#1E3A5F]">
+            <span className="font-mono text-[11px] text-[#0891B2] uppercase tracking-widest font-bold block mb-3">// Personal Passions</span>
+            <h3 className="font-heading text-2xl font-bold text-[#F1F5F9] mb-6">Interests & Pursuits</h3>
+            <div className="flex flex-wrap gap-2">
+              {['High-Performance Web Systems', 'SaaS Multi-Tenancy', 'Open Source', 'Football & Sports', 'Continuous Learning'].map((interest, i) => (
+                <span key={i} className="px-3.5 py-2 bg-[#0F2236] border border-[#1E3A5F] rounded-xl text-xs font-mono text-[#F1F5F9]">
+                  {interest}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── EDUCATION & CERTIFICATIONS ── */}
       <section className="pb-24 px-8 max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 relative z-10" ref={eduRef}>
         {/* Education */}

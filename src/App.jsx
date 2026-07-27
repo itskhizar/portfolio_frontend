@@ -24,6 +24,7 @@ import { Reviews } from './pages/public/Reviews';
 import { Contact } from './pages/public/Contact';
 import { StartProject } from './pages/public/StartProject';
 import { Strategy } from './pages/public/Strategy';
+import { Resume } from './pages/public/Resume';
 import InvoiceView from './pages/public/InvoiceView';
 import NotFound from './pages/public/NotFound';
 
@@ -86,8 +87,8 @@ export default function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/start-project" element={<StartProject />} />
               <Route path="/strategy" element={<Strategy />} />
+              <Route path="/resume" element={<Resume />} />
             </Route>
-            <Route path="/resume" element={<ResumeRedirect />} />
             <Route path="/invoices/view/:token" element={<InvoiceView />} />
 
             {/* PORTAL ENTRIES (UNPROTECTED LOGINS) */}

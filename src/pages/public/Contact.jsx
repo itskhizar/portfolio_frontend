@@ -171,11 +171,21 @@ export const Contact = () => {
               </div>
 
               <div className="pt-4 border-t border-slate-850">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 mb-3">
                   <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${profile.availability_status === 'available' ? 'bg-emerald-500' : profile.availability_status === 'busy' ? 'bg-amber-500' : 'bg-slate-500'}`} />
-                  <span className="text-sm font-bold text-slate-300">{profile.availability_status === 'available' ? 'Available for new projects' : profile.availability_status === 'busy' ? 'Busy — limited intake' : 'Currently unavailable'}</span>
+                  <span className="text-sm font-bold text-slate-300">{profile.availability_status === 'available' ? 'Available for new engineering roles & contracts' : profile.availability_status === 'busy' ? 'Busy — limited intake' : 'Currently unavailable'}</span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1.5 ml-4.5">I typically respond within 24 hours.</p>
+                
+                <div className="space-y-2 mt-4">
+                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Available For</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['Full-time', 'Remote', 'Hybrid', 'On-site', 'Freelance', 'Contract'].map((item, idx) => (
+                      <span key={idx} className="px-2.5 py-1 bg-[#0F2236] border border-[#1E3A5F] rounded-lg text-xs font-mono text-cyan-400">
+                        ✓ {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

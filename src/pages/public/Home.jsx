@@ -514,6 +514,61 @@ export const Home = () => {
         </div>
       </header>
 
+      {/* ────────────────────────────────────────── PROFESSIONAL HIGHLIGHTS ────────────────────────────────────────── */}
+      <section className="py-8 bg-[#040912] border-y border-[#1E3A5F]/40 relative z-20">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
+          {[
+            { icon: 'school', title: 'BS CS Graduate', sub: 'AWKUM University' },
+            { icon: 'code_blocks', title: 'Software Engineer', sub: 'Full-Stack Architecture' },
+            { icon: 'rocket_launch', title: '6+ Live Apps', sub: 'Production Systems' },
+            { icon: 'public', title: 'Global Clients', sub: 'UK & International' },
+            { icon: 'terminal', title: 'Modern Stack', sub: 'React • NestJS • PHP' }
+          ].map((item, idx) => (
+            <div key={idx} className="glass-panel p-4 rounded-xl border border-[#1E3A5F]/50 flex flex-col items-center text-center hover:border-[#22D3EE]/50 hover:bg-[#0F2236]/60 transition-all duration-300">
+              <span className="material-symbols-outlined text-[#22D3EE] text-2xl mb-1.5">{item.icon}</span>
+              <span className="font-heading font-bold text-xs sm:text-sm text-[#F1F5F9]">{item.title}</span>
+              <span className="font-mono text-[10px] text-[#64748B] uppercase tracking-wider mt-0.5">{item.sub}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ────────────────────────────────────────── WHAT I CAN BUILD (CAPABILITY SECTION) ────────────────────────────────────────── */}
+      <section className="py-20 lg:py-24 bg-[#060D18] relative">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-8">
+          <div className="text-center mb-14">
+            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Core Capabilities</span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] mb-4 tracking-tight">What I Deliver</h2>
+            <p className="text-[#94A3B8] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              Enterprise-grade digital solutions engineered for reliability, security, and long-term business performance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {[
+              { icon: 'web', title: 'Full Stack Web Apps', desc: 'Bespoke web platforms with responsive UI, real-time data, and robust backends.' },
+              { icon: 'cloud_queue', title: 'SaaS Platforms', desc: 'Multi-tenant subscription architecture with role permissions, analytics, & billing.' },
+              { icon: 'dashboard_customize', title: 'Admin CRM Dashboards', desc: 'Tailored management portals for project tracking, invoices, & client workflows.' },
+              { icon: 'badge', title: 'Recruitment & HR Systems', desc: 'Candidate onboarding, compliance verification, and recruiter management portals.' },
+              { icon: 'local_hospital', title: 'Healthcare Management', desc: 'Patient services, appointment scheduling, medical records, & hospital CMS.' },
+              { icon: 'api', title: 'REST APIs & Backend', desc: 'Scalable NestJS & PHP APIs with JWT authentication, TypeORM, & database optimization.' },
+              { icon: 'shopping_cart', title: 'E-Commerce Solutions', desc: 'WooCommerce & custom storefronts with payment gateways & inventory tracking.' },
+              { icon: 'star', title: 'Portfolio & CMS Websites', desc: 'High-converting personal branding sites with dynamic publishing & SEO optimization.' }
+            ].map((cap, i) => (
+              <div key={i} className="glass-panel p-6 rounded-2xl border border-[#1E3A5F]/60 hover:border-[#22D3EE]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-[#0891B2]/10 border border-[#0891B2]/20 flex items-center justify-center text-[#22D3EE] mb-4 group-hover:bg-[#22D3EE] group-hover:text-[#060D18] transition-all">
+                    <span className="material-symbols-outlined text-xl">{cap.icon}</span>
+                  </div>
+                  <h3 className="font-heading font-bold text-base text-[#F1F5F9] mb-2 group-hover:text-[#22D3EE] transition-colors">{cap.title}</h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed">{cap.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       {/* ────────────────────────────────────────── ABOUT SNAPSHOT ────────────────────────────────────────── */}
       <section className="py-24 lg:py-28 bg-[#060D18] relative" id="about" ref={aboutRef}>
@@ -526,10 +581,10 @@ export const Home = () => {
             <p className="text-[#94A3B8] text-base sm:text-lg leading-relaxed mb-10">
               {profile.bio}
             </p>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 mb-8">
               {[
-                { value: '5+', label: 'Projects Delivered' },
-                { value: '4+', label: 'Years of Experience' },
+                { value: '6+', label: 'Production Apps' },
+                { value: '4+', label: 'Years Experience' },
                 { value: '10+', label: 'Satisfied Clients' },
                 { value: '15k+', label: 'Code Commits' }
               ].map((stat) => (
@@ -539,6 +594,14 @@ export const Home = () => {
                 </div>
               ))}
             </div>
+
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#0F2236] border border-[#22D3EE]/40 hover:border-[#22D3EE] text-[#22D3EE] font-bold text-xs sm:text-sm rounded-xl tracking-wider uppercase transition-all duration-300 group"
+            >
+              <span>Read Full Profile</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <div className="lg:col-span-5 code-editor reveal-delay-2">
