@@ -139,7 +139,7 @@ export const About = () => {
   ];
 
   return (
-    <div className="bg-[#0c141f] min-h-screen text-[#dce3f3] selection:bg-[#0891B2]/30 custom-scrollbar relative z-10 pt-[72px]">
+    <div className="bg-[#0c141f] min-h-screen text-[#dce3f3] selection:bg-[#0891B2]/30 custom-scrollbar relative z-10">
       {/* Background Matrix Decor */}
       <div className="fixed inset-0 dot-matrix pointer-events-none z-0" />
 
@@ -148,20 +148,20 @@ export const About = () => {
       <div className="fixed bottom-0 left-0 w-[400px] h-[400px] bg-indigo-950/8 rounded-full blur-[150px] pointer-events-none z-0" />
 
       {/* ── HEADER SECTION ── */}
-      <header className="py-20 px-8 max-w-[1200px] mx-auto relative z-10" ref={heroRef}>
-        <div className={`flex flex-col gap-4 reveal ${heroVisible ? 'visible' : ''}`}>
+      <header className="pt-6 sm:pt-10 pb-4 sm:pb-6 px-6 sm:px-8 max-w-[1200px] mx-auto relative z-10" ref={heroRef}>
+        <div className={`flex flex-col gap-3 reveal ${heroVisible ? 'visible' : ''}`}>
           <nav className="flex items-center gap-2 text-[#0891B2] font-mono text-[12px] tracking-widest">
             <Link className="opacity-60 hover:opacity-100 transition-opacity" to="/">HOME</Link>
             <span className="opacity-30">/</span>
             <span>ABOUT ME</span>
           </nav>
-          <h1 className="font-heading text-5xl md:text-6xl text-[#F1F5F9] font-bold tracking-tight">About Me</h1>
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl text-[#F1F5F9] font-bold tracking-tight">About Me</h1>
           <div className="h-1 w-24 bg-gradient-to-r from-[#0891B2] to-transparent rounded-full" />
         </div>
       </header>
 
       {/* ── BIO SECTION ── */}
-      <section className="pb-28 px-8 max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.6fr] gap-16 items-center relative z-10">
+      <section className="pb-16 sm:pb-20 px-6 sm:px-8 max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.6fr] gap-10 md:gap-16 items-center relative z-10">
         {/* Profile Image */}
         <div className={`relative group reveal reveal-delay-1 ${heroVisible ? 'visible' : ''}`}>
           <div className="absolute -inset-6 bg-[#0891B2]/10 blur-3xl opacity-30 group-hover:opacity-60 transition-opacity duration-700 rounded-full" />
@@ -169,7 +169,7 @@ export const About = () => {
             <img
               alt="Khizar Ahmed — Software Engineer"
               className="w-full aspect-[4/5] object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-              style={{ objectPosition: 'center 15%' }}
+              style={{ objectPosition: '78% 20%', imageRendering: '-webkit-optimize-contrast' }}
               src={profile.profile_image_url || '/portfolio_image.png'}
               onError={(e) => { e.target.src = '/portfolio_image.png'; }}
             />

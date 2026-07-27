@@ -157,7 +157,7 @@ export const Projects = () => {
       {/* Background Matrix Grid */}
       <div className="fixed inset-0 dot-matrix pointer-events-none z-0"></div>
 
-      <main className="relative z-10 pt-32 pb-24 px-6 md:px-12 max-w-[1200px] mx-auto">
+      <main className="relative z-10 pt-6 sm:pt-10 pb-16 px-6 md:px-12 max-w-[1200px] mx-auto">
         {/* Page Header */}
         <header className="mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0891B2]/30 bg-[#0891B2]/10 mb-6">

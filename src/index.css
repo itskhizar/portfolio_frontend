@@ -306,3 +306,15 @@
     heroTagEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both,
     heroTagFloat 5s ease-in-out calc(var(--tag-delay, 0s) + 0.5s) infinite;
 }
+
+@media (max-width: 640px) {
+  .hero-tag {
+    transform: scale(0.82);
+  }
+  .hero-tag-react { top: -20px !important; left: -15px !important; }
+  .hero-tag-nest { top: -20px !important; right: -15px !important; }
+  .hero-tag-node { top: 85px !important; left: -35px !important; }
+  .hero-tag-docker { top: 85px !important; right: -35px !important; }
+  .hero-tag-ts { bottom: -20px !important; left: -10px !important; }
+  .hero-tag-pg { bottom: -20px !important; right: -10px !important; }
+}

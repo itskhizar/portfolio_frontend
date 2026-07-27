@@ -77,13 +77,13 @@ export const Services = () => {
   };
 
   return (
-    <div className="bg-[#0c141f] min-h-screen text-[#dce3f3] selection:bg-[#6cd3f7]/30 custom-scrollbar relative z-10 pt-[72px]">
+    <div className="bg-[#0c141f] min-h-screen text-[#dce3f3] selection:bg-[#6cd3f7]/30 custom-scrollbar relative z-10">
       {/* Background Grid */}
       <div className="fixed inset-0 dot-matrix pointer-events-none z-0"></div>
 
       <main className="relative z-10 overflow-hidden min-h-screen">
         {/* Page Header */}
-        <section className="relative z-10 pt-20 pb-16 px-8 max-w-[1200px] mx-auto text-center">
+        <section className="relative z-10 pt-6 sm:pt-10 pb-10 px-8 max-w-[1200px] mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#19202c] border border-[#1E3A5F] rounded-full mb-6">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
             <span className="font-mono text-[10px] tracking-widest text-[#6cd3f7] uppercase">Available for Projects</span>

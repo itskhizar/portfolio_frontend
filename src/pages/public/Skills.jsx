@@ -74,7 +74,7 @@ export const Skills = () => {
   };
 
   return (
-    <div className="bg-[#0c141f] min-h-screen text-[#dce3f3] selection:bg-[#6cd3f7]/30 pt-[140px] pb-20 px-8 max-w-[1200px] mx-auto relative z-10">
+    <div className="bg-[#0c141f] min-h-screen text-[#dce3f3] selection:bg-[#6cd3f7]/30 pt-6 sm:pt-10 pb-16 px-6 sm:px-8 max-w-[1200px] mx-auto relative z-10">
       {/* Background Grid Matrix */}
       <div className="fixed inset-0 dot-matrix pointer-events-none z-0"></div>
 

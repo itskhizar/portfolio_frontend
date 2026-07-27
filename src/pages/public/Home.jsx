@@ -300,15 +300,15 @@ export const Home = () => {
   return (
     <div className="bg-[#060D18] text-[#dce3f3] select-none">
       {/* ────────────────────────────────────────── HERO SECTION ────────────────────────────────────────── */}
-      <header className="relative dot-matrix overflow-hidden py-16 sm:py-20 lg:py-24 pb-24 lg:pb-32 border-b border-[#1E3A5F]/20">
+      <header className="relative dot-matrix overflow-hidden pt-4 sm:pt-8 lg:pt-10 pb-12 sm:pb-16 lg:pb-20 border-b border-[#1E3A5F]/20">
         {/* Ambient Glows */}
         <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#0891B2]/5 rounded-full blur-[130px] pointer-events-none" />
         <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-indigo-950/10 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             <div
-              className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#10B9810c] border border-[#10B98125] rounded-full mb-6 hero-fade-up"
+              className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#10B9810c] border border-[#10B98125] rounded-full mb-5 hero-fade-up"
               style={{ animationDelay: '0.05s' }}
             >
               <span className="relative flex h-2 w-2">
@@ -321,27 +321,27 @@ export const Home = () => {
             </div>
 
             <h1
-              className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-extrabold tracking-tighter mb-4 leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r from-[#f1f5f9] via-white to-[#94a3b8] hero-fade-up"
+              className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-extrabold tracking-tighter mb-3 leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r from-[#f1f5f9] via-white to-[#94a3b8] hero-fade-up"
               style={{ animationDelay: '0.12s' }}
             >
               {profile.name}
             </h1>
 
-            <div className="h-12 mb-6 hero-fade-up flex items-center" style={{ animationDelay: '0.2s' }}>
+            <div className="h-10 mb-4 hero-fade-up flex items-center" style={{ animationDelay: '0.2s' }}>
               <p className="font-heading text-2xl sm:text-3xl md:text-4xl text-[#22D3EE] font-bold tracking-tight typing-cursor inline">
                 {typingText}
               </p>
             </div>
 
             <p
-              className="text-[#94A3B8] text-base sm:text-lg max-w-xl mb-10 leading-relaxed hero-fade-up"
+              className="text-[#94A3B8] text-base sm:text-lg max-w-xl mb-8 leading-relaxed hero-fade-up"
               style={{ animationDelay: '0.28s' }}
             >
               {profile.tagline || profile.bio}
             </p>
 
             <div
-              className="flex flex-col sm:flex-row gap-4 mb-10 w-full sm:w-auto hero-fade-up"
+              className="flex flex-col sm:flex-row gap-4 mb-6 w-full sm:w-auto hero-fade-up"
               style={{ animationDelay: '0.36s' }}
             >
               <Link
@@ -364,11 +364,11 @@ export const Home = () => {
                 href={profile.resume_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-[#64748B] hover:text-[#22D3EE] transition-colors mb-10 hero-fade-up"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider uppercase text-[#22D3EE] bg-[#0F2236]/90 border border-[#22D3EE]/35 hover:border-[#22D3EE] hover:bg-[#22D3EE]/15 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-lg shadow-cyan-950/50 mb-8 hero-fade-up group"
                 style={{ animationDelay: '0.42s' }}
               >
-                <Download className="w-4 h-4" />
-                <span>Download Resume</span>
+                <Download className="w-4 h-4 text-[#22D3EE] group-hover:translate-y-0.5 transition-transform" />
+                <span>Download Resume (PDF)</span>
               </a>
             )}
 
@@ -392,11 +392,11 @@ export const Home = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative flex justify-center items-center py-10 lg:py-0 hero-fade-up" style={{ animationDelay: '0.55s' }}>
+          <div className="lg:col-span-5 relative flex justify-center items-center py-6 lg:py-0 hero-fade-up" style={{ animationDelay: '0.55s' }}>
 
             {/* Ambient background glow */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div style={{ width: '320px', height: '320px', background: 'radial-gradient(ellipse, rgba(34,211,238,0.10) 0%, transparent 70%)', borderRadius: '50%' }} />
+              <div style={{ width: '320px', height: '320px', background: 'radial-gradient(ellipse, rgba(34,211,238,0.12) 0%, transparent 70%)', borderRadius: '50%' }} />
             </div>
 
             {/* Main portrait container — responsive size scaling for mobile */}
@@ -413,7 +413,7 @@ export const Home = () => {
                 <div
                   className="absolute inset-[-4px] rounded-full pointer-events-none z-20"
                   style={{
-                    background: 'linear-gradient(135deg, rgba(34,211,238,0.8) 0%, rgba(8,145,178,0.2) 50%, rgba(34,211,238,0.6) 100%)',
+                    background: 'linear-gradient(135deg, rgba(34,211,238,0.85) 0%, rgba(8,145,178,0.25) 50%, rgba(34,211,238,0.7) 100%)',
                     padding: '2px',
                     WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
                     WebkitMaskComposite: 'xor',
@@ -429,7 +429,7 @@ export const Home = () => {
                   <img
                     alt="Khizar — Software Engineer"
                     className="hero-img-bw absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%', imageRendering: '-webkit-optimize-contrast' }}
+                    style={{ objectPosition: '78% 20%', imageRendering: '-webkit-optimize-contrast' }}
                     src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.src = '/portfolio_image.png'; }}
                     draggable={false}
@@ -438,7 +438,7 @@ export const Home = () => {
                   <img
                     alt=""
                     className="hero-img-color absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%', imageRendering: '-webkit-optimize-contrast' }}
+                    style={{ objectPosition: '78% 20%', imageRendering: '-webkit-optimize-contrast' }}
                     src={profile.profile_image_url || '/portfolio_image.png'}
                     onError={(e) => { e.target.style.display = 'none'; }}
                     draggable={false}
@@ -470,7 +470,7 @@ export const Home = () => {
               {/* ── Tech tags — 6 tags positioned symmetrically around the 280x280 circle ── */}
 
               {/* React · top-left */}
-              <div className="absolute z-20 hero-tag" style={{ top: '-15px', left: '-55px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-react" style={{ top: '-15px', left: '-55px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#61DAFB] animate-pulse flex-shrink-0" />
                   <span className="text-slate-200">React</span>
@@ -478,7 +478,7 @@ export const Home = () => {
               </div>
 
               {/* NestJS · top-right */}
-              <div className="absolute z-20 hero-tag" style={{ top: '-15px', right: '-60px', '--tag-delay': '1.2s', animationDelay: '0.5s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-nest" style={{ top: '-15px', right: '-60px', '--tag-delay': '1.2s', animationDelay: '0.5s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#E0234E] animate-pulse flex-shrink-0" />
                   <span className="text-slate-200">NestJS</span>
@@ -486,7 +486,7 @@ export const Home = () => {
               </div>
 
               {/* Node.js · middle-left */}
-              <div className="absolute z-20 hero-tag" style={{ top: '115px', left: '-90px', '--tag-delay': '2.5s', animationDelay: '0.7s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-node" style={{ top: '115px', left: '-90px', '--tag-delay': '2.5s', animationDelay: '0.7s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#68A063] flex-shrink-0" />
                   <span className="text-slate-200">Node.js</span>
@@ -494,7 +494,7 @@ export const Home = () => {
               </div>
 
               {/* Docker · middle-right */}
-              <div className="absolute z-20 hero-tag" style={{ top: '115px', right: '-95px', '--tag-delay': '3.7s', animationDelay: '0.9s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-docker" style={{ top: '115px', right: '-95px', '--tag-delay': '3.7s', animationDelay: '0.9s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#2496ED] flex-shrink-0" />
                   <span className="text-slate-200">Docker</span>
@@ -502,7 +502,7 @@ export const Home = () => {
               </div>
 
               {/* TypeScript · bottom-left */}
-              <div className="absolute z-20 hero-tag" style={{ bottom: '-15px', left: '-45px', '--tag-delay': '0.8s', animationDelay: '1.1s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-ts" style={{ bottom: '-15px', left: '-45px', '--tag-delay': '0.8s', animationDelay: '1.1s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#3178C6] flex-shrink-0" />
                   <span className="text-slate-200">TypeScript</span>
@@ -510,7 +510,7 @@ export const Home = () => {
               </div>
 
               {/* PostgreSQL · bottom-right */}
-              <div className="absolute z-20 hero-tag" style={{ bottom: '-15px', right: '-50px', '--tag-delay': '2.0s', animationDelay: '1.3s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-pg" style={{ bottom: '-15px', right: '-50px', '--tag-delay': '2.0s', animationDelay: '1.3s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#336791] flex-shrink-0" />
                   <span className="text-slate-200">Postgres</span>

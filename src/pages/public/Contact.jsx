@@ -66,7 +66,7 @@ export const Contact = () => {
 
 
   return (
-    <div className="bg-[#060B13] min-h-screen text-[#F8FAFC] py-16 px-4">
+    <div className="bg-[#060B13] min-h-screen text-[#F8FAFC] pt-6 sm:pt-10 pb-16 px-4">
       <div className="max-w-7xl mx-auto">
 
         <div className="text-center max-w-2xl mx-auto mb-20">
