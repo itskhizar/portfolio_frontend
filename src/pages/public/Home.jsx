@@ -431,17 +431,17 @@ export const Home = () => {
                   <img
                     alt="Khizar — Software Engineer"
                     className="hero-img-bw absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: 'center 15%', imageRendering: '-webkit-optimize-contrast' }}
-                    src={profile.profile_image_url || '/portfolio_image.png'}
-                    onError={(e) => { e.target.src = '/portfolio_image.png'; }}
+                    style={{ objectPosition: 'center center', imageRendering: '-webkit-optimize-contrast' }}
+                    src={profile.profile_image_url || '/portfolio_image-cropped.png'}
+                    onError={(e) => { e.target.src = '/portfolio_image-cropped.png'; }}
                     draggable={false}
                   />
                   {/* Color layer — revealed on hover */}
                   <img
                     alt=""
                     className="hero-img-color absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: 'center 15%', imageRendering: '-webkit-optimize-contrast' }}
-                    src={profile.profile_image_url || '/portfolio_image.png'}
+                    style={{ objectPosition: 'center center', imageRendering: '-webkit-optimize-contrast' }}
+                    src={profile.profile_image_url || '/portfolio_image-cropped.png'}
                     onError={(e) => { e.target.style.display = 'none'; }}
                     draggable={false}
                     aria-hidden="true"

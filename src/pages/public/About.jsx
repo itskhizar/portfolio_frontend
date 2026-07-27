@@ -169,9 +169,9 @@ export const About = () => {
             <img
               alt="Khizar Ahmed — Software Engineer"
               className="w-full aspect-[4/5] object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-              style={{ objectPosition: 'center 15%', imageRendering: '-webkit-optimize-contrast' }}
-              src={profile.profile_image_url || '/portfolio_image.png'}
-              onError={(e) => { e.target.src = '/portfolio_image.png'; }}
+              style={{ objectPosition: 'center center', imageRendering: '-webkit-optimize-contrast' }}
+              src={profile.profile_image_url || '/portfolio_image-cropped.png'}
+              onError={(e) => { e.target.src = '/portfolio_image-cropped.png'; }}
             />
             {/* Gradient overlays */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0c141f]/60 via-transparent to-transparent pointer-events-none" />
