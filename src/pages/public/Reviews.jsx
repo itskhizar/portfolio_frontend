@@ -58,7 +58,7 @@ export const Reviews = () => {
     setSubmitting(true);
     try {
       const payload = { ...form };
-      if (!payload.source_project_id) {
+      if (!payload.source_project_id || typeof payload.source_project_id !== 'string' || !payload.source_project_id.trim()) {
         delete payload.source_project_id;
       }
       await api.post('/project-reviews', payload);
