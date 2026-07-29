@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- HOMEPAGE – Highest priority -->
+  <url>
+    <loc>https://www.khizarahmad.com/</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.khizarahmad.com/portfolio_image.png</image:loc>
+      <image:title>Khizar Ahmad – Full-Stack Software Engineer</image:title>
+      <image:caption>Portfolio of Khizar Ahmad, Full-Stack Software Engineer from Pakistan</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ABOUT -->
+  <url>
+    <loc>https://www.khizarahmad.com/about</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khizarahmad.com/myself.jpeg</image:loc>
+      <image:title>Khizar Ahmad – Software Engineer Profile</image:title>
+    </image:image>
+  </url>
+
+  <!-- SERVICES -->
+  <url>
+    <loc>https://www.khizarahmad.com/services</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- PROJECTS -->
+  <url>
+    <loc>https://www.khizarahmad.com/projects</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- SKILLS -->
+  <url>
+    <loc>https://www.khizarahmad.com/skills</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- BLOG -->
+  <url>
+    <loc>https://www.khizarahmad.com/blog</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- REVIEWS / TESTIMONIALS -->
+  <url>
+    <loc>https://www.khizarahmad.com/reviews</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- CONTACT -->
+  <url>
+    <loc>https://www.khizarahmad.com/contact</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- START PROJECT / HIRE ME -->
+  <url>
+    <loc>https://www.khizarahmad.com/start-project</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- RESUME -->
+  <url>
+    <loc>https://www.khizarahmad.com/resume</loc>
+    <lastmod>2025-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>
