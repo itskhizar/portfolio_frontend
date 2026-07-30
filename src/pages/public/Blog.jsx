@@ -47,14 +47,15 @@ export const Blog = () => {
   });
 
   useEffect(() => {
-    api.get('/blog-posts')
+    api.get('/blog-posts?publishedOnly=true')
       .then(res => {
         const raw = Array.isArray(res.data) ? res.data : (res.data?.data || []);
         const published = raw.filter(p => p.is_published !== false);
         setPosts(published);
 
+        // Build category list from ACTUAL data — only show tabs that have articles
         const cats = new Set();
-        published.forEach(p => { if (p.category) cats.add(p.category); });
+        published.forEach(p => { if (p.category && p.category.trim()) cats.add(p.category.trim()); });
         setAllCategories(['All', ...Array.from(cats)]);
       })
       .catch(() => {})
@@ -100,12 +101,15 @@ export const Blog = () => {
     },
   ];
 
+  // Use real posts if loaded, otherwise show fallbacks for empty state
   const displayedPosts = posts.length > 0 ? posts : fallbackPosts;
-  const displayCategories = allCategories.length > 1 ? allCategories : ['All', 'Software Development', 'Artificial Intelligence', 'Web Development', 'Backend Engineering', 'Databases', 'Career & Freelancing'];
+  // Only show category tabs from REAL API data — if no posts loaded yet, show 'All' only
+  const displayCategories = allCategories.length > 0 ? allCategories : ['All'];
 
   const filtered = activeCategory === 'All'
     ? displayedPosts
-    : displayedPosts.filter(p => p.category === activeCategory);
+    // Normalize both sides to trim whitespace for reliable matching
+    : displayedPosts.filter(p => (p.category || '').trim() === activeCategory.trim());
 
   const paginated = filtered.slice(0, page * PER_PAGE);
   const hasMore = paginated.length < filtered.length;
@@ -171,7 +175,11 @@ export const Blog = () => {
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-700 brightness-90 group-hover:brightness-100"
                         loading="lazy"
-                        onError={e => { e.target.style.display = 'none'; }}
+                        onError={e => {
+                          // On error, swap to a safe fallback instead of hiding
+                          e.target.onerror = null;
+                          e.target.src = DEFAULT_COVER_IMAGES[idx % DEFAULT_COVER_IMAGES.length];
+                        }}
                       />
                       {post.category && (
                         <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#060D18]/80 backdrop-blur-md border border-[#22D3EE]/30 rounded-lg text-[10px] font-bold uppercase tracking-wider text-[#22D3EE] max-w-[180px] truncate">
