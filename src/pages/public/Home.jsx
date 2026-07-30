@@ -448,10 +448,10 @@ export const Home = () => {
                 </div>
               </div>
 
-              {/* ── Tech tags — 8 animated tags representing MERN & LAMP stacks ── */}
+              {/* ── Main key tech tags (desktop only, hidden on mobile for clean responsive layout) ── */}
 
               {/* React · top-left */}
-              <div className="absolute z-20 hero-tag hero-tag-react" style={{ top: '-18px', left: '-60px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
+              <div className="hidden sm:flex absolute z-20 hero-tag hero-tag-react" style={{ top: '-10px', left: '-25px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#61DAFB] animate-pulse flex-shrink-0" />
                   <span className="text-slate-200">React</span>
@@ -459,58 +459,26 @@ export const Home = () => {
               </div>
 
               {/* Laravel · top-right */}
-              <div className="absolute z-20 hero-tag hero-tag-laravel" style={{ top: '-18px', right: '-65px', '--tag-delay': '0.6s', animationDelay: '0.4s' }}>
+              <div className="hidden sm:flex absolute z-20 hero-tag hero-tag-laravel" style={{ top: '-10px', right: '-25px', '--tag-delay': '0.6s', animationDelay: '0.4s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#FF2D20] animate-pulse flex-shrink-0" />
                   <span className="text-slate-200">Laravel</span>
                 </div>
               </div>
 
-              {/* PHP · middle-left */}
-              <div className="absolute z-20 hero-tag hero-tag-php" style={{ top: '65px', left: '-95px', '--tag-delay': '1.2s', animationDelay: '0.6s' }}>
+              {/* PHP 8 · bottom-left */}
+              <div className="hidden sm:flex absolute z-20 hero-tag hero-tag-php" style={{ bottom: '-10px', left: '-25px', '--tag-delay': '1.2s', animationDelay: '0.6s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#777BB4] flex-shrink-0" />
                   <span className="text-slate-200">PHP 8</span>
                 </div>
               </div>
 
-              {/* NestJS · middle-right */}
-              <div className="absolute z-20 hero-tag hero-tag-nest" style={{ top: '65px', right: '-95px', '--tag-delay': '1.8s', animationDelay: '0.8s' }}>
-                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#E0234E] animate-pulse flex-shrink-0" />
-                  <span className="text-slate-200">NestJS</span>
-                </div>
-              </div>
-
-              {/* MySQL · lower-left */}
-              <div className="absolute z-20 hero-tag hero-tag-mysql" style={{ top: '150px', left: '-90px', '--tag-delay': '2.4s', animationDelay: '1.0s' }}>
-                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#00758F] flex-shrink-0" />
-                  <span className="text-slate-200">MySQL</span>
-                </div>
-              </div>
-
-              {/* Node.js · lower-right */}
-              <div className="absolute z-20 hero-tag hero-tag-node" style={{ top: '150px', right: '-90px', '--tag-delay': '3.0s', animationDelay: '1.2s' }}>
+              {/* Node.js · bottom-right */}
+              <div className="hidden sm:flex absolute z-20 hero-tag hero-tag-node" style={{ bottom: '-10px', right: '-25px', '--tag-delay': '1.8s', animationDelay: '0.8s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#68A063] flex-shrink-0" />
                   <span className="text-slate-200">Node.js</span>
-                </div>
-              </div>
-
-              {/* TypeScript · bottom-left */}
-              <div className="absolute z-20 hero-tag hero-tag-ts" style={{ bottom: '-18px', left: '-45px', '--tag-delay': '3.6s', animationDelay: '1.4s' }}>
-                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#3178C6] flex-shrink-0" />
-                  <span className="text-slate-200">TypeScript</span>
-                </div>
-              </div>
-
-              {/* PostgreSQL · bottom-right */}
-              <div className="absolute z-20 hero-tag hero-tag-pg" style={{ bottom: '-18px', right: '-50px', '--tag-delay': '4.2s', animationDelay: '1.6s' }}>
-                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#336791] flex-shrink-0" />
-                  <span className="text-slate-200">Postgres</span>
                 </div>
               </div>
 
