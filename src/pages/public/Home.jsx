@@ -451,50 +451,50 @@ export const Home = () => {
               {/* ── 6 Tech Tags (Desktop: floating around portrait ring) ── */}
 
               {/* 1. React · top-left */}
-              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-react" style={{ top: '-15px', left: '-35px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
+              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-react" style={{ top: '-12px', left: '-25px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#61DAFB] animate-pulse flex-shrink-0" />
-                  <span className="text-slate-200 font-semibold">React</span>
+                  <span className="text-slate-200 font-bold">React</span>
                 </div>
               </div>
 
               {/* 2. Laravel · top-right */}
-              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-laravel" style={{ top: '-15px', right: '-35px', '--tag-delay': '0.6s', animationDelay: '0.4s' }}>
+              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-laravel" style={{ top: '-12px', right: '-25px', '--tag-delay': '0.6s', animationDelay: '0.4s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#FF2D20] animate-pulse flex-shrink-0" />
-                  <span className="text-slate-200 font-semibold">Laravel</span>
+                  <span className="text-slate-200 font-bold">Laravel</span>
                 </div>
               </div>
 
-              {/* 3. PHP 8 · middle-left */}
-              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-php" style={{ top: '80px', left: '-55px', '--tag-delay': '1.2s', animationDelay: '0.6s' }}>
+              {/* 3. Node.js · middle-left */}
+              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-node" style={{ top: '40%', left: '-55px', '--tag-delay': '1.2s', animationDelay: '0.6s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#777BB4] flex-shrink-0" />
-                  <span className="text-slate-200 font-semibold">PHP 8</span>
+                  <span className="w-2 h-2 rounded-full bg-[#68A063] flex-shrink-0" />
+                  <span className="text-slate-200 font-bold">Node.js</span>
                 </div>
               </div>
 
               {/* 4. NestJS · middle-right */}
-              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-nest" style={{ top: '80px', right: '-55px', '--tag-delay': '1.8s', animationDelay: '0.8s' }}>
+              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-nest" style={{ top: '40%', right: '-55px', '--tag-delay': '1.8s', animationDelay: '0.8s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#E0234E] animate-pulse flex-shrink-0" />
-                  <span className="text-slate-200 font-semibold">NestJS</span>
+                  <span className="text-slate-200 font-bold">NestJS</span>
                 </div>
               </div>
 
-              {/* 5. Node.js · bottom-left */}
-              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-node" style={{ bottom: '-15px', left: '-35px', '--tag-delay': '2.4s', animationDelay: '1.0s' }}>
-                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#68A063] flex-shrink-0" />
-                  <span className="text-slate-200 font-semibold">Node.js</span>
-                </div>
-              </div>
-
-              {/* 6. MySQL · bottom-right */}
-              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-mysql" style={{ bottom: '-15px', right: '-35px', '--tag-delay': '3.0s', animationDelay: '1.2s' }}>
+              {/* 5. MySQL · bottom-left */}
+              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-mysql" style={{ bottom: '-12px', left: '-25px', '--tag-delay': '2.4s', animationDelay: '1.0s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#00758F] flex-shrink-0" />
-                  <span className="text-slate-200 font-semibold">MySQL</span>
+                  <span className="text-slate-200 font-bold">MySQL</span>
+                </div>
+              </div>
+
+              {/* 6. PostgreSQL · bottom-right */}
+              <div className="hidden md:flex absolute z-20 hero-tag hero-tag-pg" style={{ bottom: '-12px', right: '-25px', '--tag-delay': '3.0s', animationDelay: '1.2s' }}>
+                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
+                  <span className="w-2 h-2 rounded-full bg-[#336791] flex-shrink-0" />
+                  <span className="text-slate-200 font-bold">PostgreSQL</span>
                 </div>
               </div>
 
@@ -505,14 +505,14 @@ export const Home = () => {
               {[
                 { name: 'React', color: '#61DAFB' },
                 { name: 'Laravel', color: '#FF2D20' },
-                { name: 'PHP 8', color: '#777BB4' },
-                { name: 'Node.js', color: '#68A063' },
-                { name: 'MySQL', color: '#00758F' },
                 { name: 'NestJS', color: '#E0234E' },
+                { name: 'Node.js', color: '#68A063' },
+                { name: 'PostgreSQL', color: '#336791' },
+                { name: 'MySQL', color: '#00758F' },
               ].map((tag) => (
                 <div key={tag.name} className="glass-panel flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-md border border-[#1E3A5F]/60">
                   <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: tag.color }} />
-                  <span className="text-slate-200 font-medium">{tag.name}</span>
+                  <span className="text-slate-200 font-semibold">{tag.name}</span>
                 </div>
               ))}
             </div>
