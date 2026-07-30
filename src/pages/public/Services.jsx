@@ -3,67 +3,53 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Terminal,
-  SlidersHorizontal,
   Webhook,
   Smartphone,
+  SlidersHorizontal,
   Network,
   ShoppingCart,
   Palette,
   Cloud,
   Calendar,
   Clock,
-  DollarSign,
-  Zap,
   CheckCircle,
+  Zap,
   Code2,
   Layers,
   Globe,
   Database,
-  ChevronRight,
 } from 'lucide-react';
 import api from '../../services/api';
 import { unwrapList } from '../../utils/apiHelpers';
 
+// Mirror Home.jsx CATEGORY_ICONS map for consistency
+const CATEGORY_ICONS = {
+  'web-development': 'code',
+  terminal: 'code',
+  wordpress: 'settings_input_component',
+  'api-development': 'api',
+  api: 'api',
+  'mobile-app': 'smartphone',
+  smartphone: 'smartphone',
+  account_tree: 'account_tree',
+  shopify: 'shopping_cart',
+  shopping_cart: 'shopping_cart',
+  'ui-ux-design': 'design_services',
+  design_services: 'design_services',
+  saas: 'cloud_done',
+  cloud_done: 'cloud_done',
+  database: 'database',
+  globe: 'language',
+  layers: 'layers',
+};
+
+const staggerDelays = ['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4'];
+
 const PROCESS_STEPS = [
-  { num: '01', label: 'Discovery', desc: 'Technical audit & requirement scoping' },
-  { num: '02', label: 'Blueprint',  desc: 'Architecture design & UI prototyping' },
-  { num: '03', label: 'Execution',  desc: 'Iterative development with TDD' },
-  { num: '04', label: 'Handoff',    desc: 'Deployment, docs & team training' },
-];
-
-const ICON_MAP = {
-  'web-development': Code2,
-  terminal: Code2,
-  wordpress: SlidersHorizontal,
-  settings_input_component: SlidersHorizontal,
-  'api-development': Webhook,
-  api: Webhook,
-  'mobile-app': Smartphone,
-  smartphone: Smartphone,
-  account_tree: Network,
-  shopify: ShoppingCart,
-  shopping_cart: ShoppingCart,
-  'ui-ux-design': Palette,
-  design_services: Palette,
-  saas: Cloud,
-  cloud_done: Cloud,
-  database: Database,
-  globe: Globe,
-  layers: Layers,
-};
-
-const getIcon = (iconName) => {
-  const Icon = ICON_MAP[iconName] || Terminal;
-  return <Icon className="w-5 h-5" />;
-};
-
-const CARD_ACCENT_COLORS = [
-  { border: 'hover:border-cyan-500/40', glow: 'hover:shadow-cyan-500/10', dot: 'bg-cyan-400', iconBg: 'bg-cyan-500/10', iconText: 'text-cyan-400' },
-  { border: 'hover:border-blue-500/40',  glow: 'hover:shadow-blue-500/10',  dot: 'bg-blue-400',  iconBg: 'bg-blue-500/10',  iconText: 'text-blue-400'  },
-  { border: 'hover:border-violet-500/40',glow: 'hover:shadow-violet-500/10',dot: 'bg-violet-400',iconBg: 'bg-violet-500/10',iconText: 'text-violet-400'},
-  { border: 'hover:border-emerald-500/40',glow:'hover:shadow-emerald-500/10',dot:'bg-emerald-400',iconBg:'bg-emerald-500/10',iconText:'text-emerald-400'},
-  { border: 'hover:border-amber-500/40', glow: 'hover:shadow-amber-500/10', dot: 'bg-amber-400', iconBg: 'bg-amber-500/10', iconText: 'text-amber-400' },
-  { border: 'hover:border-rose-500/40',  glow: 'hover:shadow-rose-500/10',  dot: 'bg-rose-400',  iconBg: 'bg-rose-500/10',  iconText: 'text-rose-400'  },
+  { num: '01', label: 'Discovery',  desc: 'Technical audit & requirements scoping to define scope and goals.' },
+  { num: '02', label: 'Blueprint',  desc: 'Architecture design, database modeling, and interface prototyping.' },
+  { num: '03', label: 'Execution',  desc: 'Iterative development with strict type-safety and unit testing.' },
+  { num: '04', label: 'Handoff',    desc: 'Deployment, documentation, and training for your internal teams.' },
 ];
 
 export const Services = () => {
@@ -92,126 +78,125 @@ export const Services = () => {
     : services.filter(s => s.category_id === activeCategory);
 
   return (
-    <div className="bg-[#060D18] min-h-screen text-[#dce3f3] selection:bg-cyan-500/20 relative">
+    <div className="bg-[#060D18] min-h-screen text-[#dce3f3] selection:bg-[#22D3EE]/20">
       <div className="fixed inset-0 dot-matrix pointer-events-none z-0" />
 
       <main className="relative z-10">
 
         {/* ── Hero Header ── */}
-        <section className="pt-16 pb-12 px-6 max-w-[1160px] mx-auto text-center">
+        <section className="pt-16 pb-12 px-6 sm:px-8 max-w-[1280px] mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/8 border border-emerald-500/20 rounded-full mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[10px] tracking-widest text-emerald-400 uppercase">Available for new projects</span>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-emerald-400 uppercase">Available for new projects</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#F1F5F9] mb-4 leading-tight">
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-[62px] font-extrabold tracking-tight text-[#F1F5F9] mb-5 leading-tight">
             Technical{' '}
             <span className="bg-gradient-to-r from-[#22D3EE] to-[#0891B2] bg-clip-text text-transparent">
               Services
             </span>
           </h1>
-          <p className="text-[#94A3B8] text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-            Engineered from first principles — not templates. Scalable, production-ready software for serious businesses.
+          <p className="text-[#94A3B8] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Tailored technical packages designed for digital growth, reliability, and precision.
+            I build from first principles — not from templates.
           </p>
         </section>
 
         {/* ── Category Filter Tabs ── */}
         {categories.length > 0 && (
-          <div className="flex items-center justify-center gap-2 flex-wrap px-6 mb-10">
+          <div className="flex items-center justify-center gap-2 flex-wrap px-6 mb-12">
             <button
               onClick={() => setActiveCategory('all')}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border font-mono tracking-wider ${
                 activeCategory === 'all'
-                  ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300'
-                  : 'border-white/8 text-slate-500 hover:text-slate-300 hover:border-white/15'
+                  ? 'bg-[#22D3EE]/10 border-[#22D3EE]/40 text-[#22D3EE]'
+                  : 'border-[#1E3A5F]/60 text-[#64748B] hover:text-[#94A3B8] hover:border-[#1E3A5F]'
               }`}
             >
-              All Services
+              ALL
             </button>
             {categories.map(cat => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border font-mono tracking-wider ${
                   activeCategory === cat.id
-                    ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300'
-                    : 'border-white/8 text-slate-500 hover:text-slate-300 hover:border-white/15'
+                    ? 'bg-[#22D3EE]/10 border-[#22D3EE]/40 text-[#22D3EE]'
+                    : 'border-[#1E3A5F]/60 text-[#64748B] hover:text-[#94A3B8] hover:border-[#1E3A5F]'
                 }`}
               >
-                {cat.name}
+                {cat.name?.toUpperCase()}
               </button>
             ))}
           </div>
         )}
 
-        {/* ── Services Grid ── */}
-        <section className="px-6 max-w-[1160px] mx-auto pb-16">
+        {/* ── Services Grid — matches Home.jsx card style exactly ── */}
+        <section className="px-6 sm:px-8 max-w-[1280px] mx-auto pb-20">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="rounded-2xl border border-white/6 bg-white/3 p-5 animate-pulse h-[160px]" />
+                <div key={i} className="bg-[#0B1423] rounded-3xl border border-[#1E3A5F]/60 p-8 sm:p-10 animate-pulse h-[240px]" />
               ))}
             </div>
           ) : filteredServices.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/8 flex items-center justify-center">
-                <Terminal className="w-6 h-6 text-slate-600" />
-              </div>
-              <p className="text-slate-400 font-semibold text-sm">No services found</p>
-              <p className="text-slate-600 text-xs">Try selecting a different category or check back soon.</p>
-              <Link to="/contact" className="text-xs font-bold text-cyan-400 border border-cyan-500/30 px-4 py-2 rounded-lg hover:bg-cyan-500/8 transition mt-1">
-                Contact Me →
-              </Link>
+            <div className="text-center py-24 border border-dashed border-[#1E3A5F] rounded-3xl">
+              <span className="material-symbols-outlined text-5xl text-[#1E3A5F] block mb-4">build_circle</span>
+              <p className="font-semibold text-sm text-[#64748B] mb-1">No services found</p>
+              <p className="text-xs text-[#475569]">
+                Try a different category or{' '}
+                <Link to="/contact" className="text-[#0891B2] hover:underline">contact me directly</Link>.
+              </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredServices.map((svc, idx) => {
-                const accent = CARD_ACCENT_COLORS[idx % CARD_ACCENT_COLORS.length];
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {filteredServices.map((service, index) => {
+                const catSlug = service.category?.slug || service.icon_url || service.slug || '';
+                const icon = CATEGORY_ICONS[catSlug] || 'widgets';
                 return (
                   <Link
-                    key={svc.id || svc.name}
-                    to={`/start-project?service=${encodeURIComponent(svc.name)}`}
-                    className={`group relative flex flex-col rounded-2xl border border-white/8 bg-white/[0.03] hover:bg-white/[0.055] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl ${accent.border} ${accent.glow} cursor-pointer`}
+                    key={service.id || service.name}
+                    to={`/start-project?service=${encodeURIComponent(service.name)}`}
+                    className={`bg-[#0B1423] p-8 sm:p-10 rounded-3xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] transition-all duration-350 group flex flex-col justify-start items-start reveal ${staggerDelays[index % 4]}`}
                   >
-                    {/* Top Row: Icon + Name */}
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border border-white/8 ${accent.iconBg} ${accent.iconText}`}>
-                        {getIcon(svc.icon_url || svc.icon || 'terminal')}
-                      </div>
-                      <div className="flex-1 min-w-0 pt-0.5">
-                        <h3 className="font-bold text-[#F1F5F9] text-sm leading-snug group-hover:text-white transition-colors line-clamp-1">
-                          {svc.name}
-                        </h3>
-                        {svc.category?.name && (
-                          <span className="text-[10px] text-slate-600 font-medium mt-0.5 block">{svc.category.name}</span>
-                        )}
-                      </div>
+                    {/* Icon */}
+                    <div className="w-12 h-12 bg-[#0891B2]/5 border border-[#0891B2]/20 rounded-xl flex items-center justify-center text-[#22D3EE] mb-6 group-hover:bg-[#22D3EE] group-hover:text-[#060D18] transition-all duration-350">
+                      <span className="material-symbols-outlined text-2xl">{icon}</span>
                     </div>
+
+                    {/* Service Name */}
+                    <h3 className="font-heading text-lg font-bold mb-3 text-[#F1F5F9] group-hover:text-[#22D3EE] transition-colors duration-300">
+                      {service.name}
+                    </h3>
 
                     {/* Description */}
-                    <p className="text-[#64748B] text-xs leading-relaxed line-clamp-2 mb-4 flex-1">
-                      {svc.description || 'Professional service tailored to your project requirements.'}
+                    <p className="text-[#94A3B8] text-sm leading-relaxed mb-4 flex-grow line-clamp-3">
+                      {service.description || 'Professional service tailored to your project requirements and business goals.'}
                     </p>
 
-                    {/* Bottom Row: Price + Delivery + Arrow */}
-                    <div className="flex items-center justify-between gap-2 mt-auto">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        {svc.price_from && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-400/8 border border-amber-400/15 px-2 py-0.5 rounded-md">
-                            <DollarSign className="w-2.5 h-2.5" />
-                            From ${Number(svc.price_from).toLocaleString()}
-                          </span>
-                        )}
-                        {svc.delivery_days && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-cyan-400 bg-cyan-400/8 border border-cyan-400/15 px-2 py-0.5 rounded-md">
-                            <Zap className="w-2.5 h-2.5" />
-                            {svc.delivery_days}d
-                          </span>
-                        )}
-                      </div>
-                      <span className="flex-shrink-0 w-6 h-6 rounded-full border border-white/10 flex items-center justify-center text-slate-600 group-hover:border-cyan-500/40 group-hover:text-cyan-400 transition-all duration-200">
-                        <ArrowRight className="w-3 h-3" />
-                      </span>
+                    {/* Badges row */}
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {service.price_from && (
+                        <span className="font-mono text-[10px] text-[#F59E0B] bg-[#F59E0B]/5 border border-[#F59E0B]/20 px-2 py-0.5 rounded uppercase tracking-widest">
+                          From ${Number(service.price_from).toLocaleString()}
+                        </span>
+                      )}
+                      {service.delivery_days && (
+                        <span className="font-mono text-[10px] text-[#22D3EE] bg-[#22D3EE]/5 border border-[#22D3EE]/20 px-2 py-0.5 rounded uppercase tracking-widest">
+                          ⚡ {service.delivery_days}d delivery
+                        </span>
+                      )}
+                      {service.category?.name && (
+                        <span className="font-mono text-[10px] text-[#64748B] bg-white/3 border border-white/8 px-2 py-0.5 rounded uppercase tracking-widest">
+                          {service.category.name}
+                        </span>
+                      )}
                     </div>
+
+                    {/* CTA Link */}
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#22D3EE] tracking-wider uppercase group-hover:gap-2.5 transition-all duration-350 mt-auto">
+                      <span>Start Project</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </Link>
                 );
               })}
@@ -220,57 +205,60 @@ export const Services = () => {
         </section>
 
         {/* ── Stats Strip ── */}
-        <section className="border-y border-white/5 bg-white/[0.02] py-8 px-6">
-          <div className="max-w-[1160px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <section className="border-y border-[#1E3A5F]/40 bg-[#040912] py-10 px-6 sm:px-8">
+          <div className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { val: '50+', label: 'Projects Delivered' },
-              { val: '100%', label: 'Client Satisfaction' },
-              { val: '<48h', label: 'Response Time' },
-              { val: '3yr+', label: 'Industry Experience' },
+              { val: '50+',  label: 'Projects Delivered'    },
+              { val: '100%', label: 'Client Satisfaction'   },
+              { val: '<48h', label: 'Response Time'         },
+              { val: '3yr+', label: 'Industry Experience'   },
             ].map(stat => (
               <div key={stat.label} className="flex flex-col items-center gap-1">
-                <span className="text-2xl font-bold text-[#F1F5F9] tabular-nums">{stat.val}</span>
-                <span className="text-[11px] text-slate-500 font-medium">{stat.label}</span>
+                <span className="font-heading text-2xl sm:text-3xl font-extrabold text-[#F1F5F9] tabular-nums">{stat.val}</span>
+                <span className="font-mono text-[10px] text-[#475569] uppercase tracking-widest">{stat.label}</span>
               </div>
             ))}
           </div>
         </section>
 
         {/* ── Engineering Process ── */}
-        <section className="py-16 px-6 max-w-[1160px] mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F1F5F9] mb-2">The Engineering Process</h2>
-            <p className="text-[#64748B] text-sm max-w-md mx-auto">A rigorous methodology to eliminate risk and deliver technical excellence.</p>
+        <section className="py-16 lg:py-20 px-6 sm:px-8 max-w-[1280px] mx-auto">
+          <div className="text-center mb-14">
+            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Transparent Process</span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] mb-4 tracking-tight">The Engineering Methodology</h2>
+            <p className="text-[#94A3B8] max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+              A rigorous methodology designed to eliminate risk and ensure technical excellence on every engagement.
+            </p>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PROCESS_STEPS.map((step, i) => (
-              <div key={step.num} className="relative flex flex-col rounded-xl border border-white/6 bg-white/[0.025] p-5 group hover:border-cyan-500/20 hover:bg-white/[0.04] transition-all duration-200">
-                <span className="font-mono text-[10px] text-cyan-500/60 font-bold mb-3">{step.num}</span>
-                <h4 className="font-bold text-[#F1F5F9] text-sm mb-1.5">{step.label}</h4>
-                <p className="text-[#64748B] text-[11px] leading-relaxed">{step.desc}</p>
-                {i < PROCESS_STEPS.length - 1 && (
-                  <ChevronRight className="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-700 z-10" />
-                )}
+              <div
+                key={step.num}
+                className="bg-[#0B1423] rounded-2xl p-7 border border-[#1E3A5F]/60 hover:border-[#22D3EE]/40 hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.06)] transition-all duration-300 flex flex-col gap-4 group"
+              >
+                <span className="font-mono text-[#22D3EE] text-[11px] font-bold tracking-widest">{step.num}</span>
+                <h4 className="font-heading font-bold text-[#F1F5F9] text-base group-hover:text-[#22D3EE] transition-colors">{step.label}</h4>
+                <p className="text-[#94A3B8] text-xs leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* ── Value Props ── */}
-        <section className="px-6 max-w-[1160px] mx-auto pb-16">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section className="px-6 sm:px-8 max-w-[1280px] mx-auto pb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
-              { icon: CheckCircle, color: 'text-emerald-400', bg: 'bg-emerald-400/8', border: 'border-emerald-500/15', title: 'Production-Ready', desc: 'Every project is built with scalability, security, and performance from day one.' },
-              { icon: Clock,       color: 'text-cyan-400',    bg: 'bg-cyan-400/8',    border: 'border-cyan-500/15',    title: 'On-Time Delivery', desc: 'Structured sprints with clear milestones. No surprises, no missed deadlines.' },
-              { icon: Zap,         color: 'text-amber-400',   bg: 'bg-amber-400/8',   border: 'border-amber-500/15',   title: 'Post-Launch Support', desc: 'Bug fixes, updates, and scaling support for 30 days after project delivery.' },
-            ].map(({ icon: Icon, color, bg, border, title, desc }) => (
-              <div key={title} className={`flex gap-4 rounded-xl border ${border} ${bg} p-5`}>
-                <div className={`flex-shrink-0 w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center ${color}`}>
-                  <Icon className="w-4 h-4" />
+              { icon: CheckCircle, color: 'text-emerald-400', border: 'border-emerald-500/20', bg: 'bg-emerald-500/5', title: 'Production-Ready Code', desc: 'Every project is built with scalability, security, and performance from day one — no shortcuts.' },
+              { icon: Clock,       color: 'text-[#22D3EE]',  border: 'border-[#22D3EE]/20',   bg: 'bg-[#22D3EE]/5',   title: 'On-Time Delivery',    desc: 'Structured sprints with clear milestones. No surprises, no scope creep, no missed deadlines.' },
+              { icon: Zap,         color: 'text-[#F59E0B]',  border: 'border-[#F59E0B]/20',   bg: 'bg-[#F59E0B]/5',   title: '30-Day Support',       desc: 'Bug fixes, performance updates, and scaling support included for 30 days after launch.' },
+            ].map(({ icon: Icon, color, border, bg, title, desc }) => (
+              <div key={title} className={`bg-[#0B1423] flex gap-5 rounded-2xl border ${border} p-6`}>
+                <div className={`flex-shrink-0 w-10 h-10 rounded-xl ${bg} border ${border} flex items-center justify-center ${color}`}>
+                  <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#F1F5F9] text-sm mb-1">{title}</h4>
-                  <p className="text-[#64748B] text-[11px] leading-relaxed">{desc}</p>
+                  <h4 className="font-bold text-[#F1F5F9] text-sm mb-1.5">{title}</h4>
+                  <p className="text-[#64748B] text-xs leading-relaxed">{desc}</p>
                 </div>
               </div>
             ))}
@@ -278,28 +266,30 @@ export const Services = () => {
         </section>
 
         {/* ── CTA Banner ── */}
-        <section className="px-6 pb-20 max-w-[1160px] mx-auto">
-          <div className="relative rounded-2xl border border-white/8 overflow-hidden bg-gradient-to-br from-[#0c1929] via-[#070e18] to-[#060D18] p-8 sm:p-12 text-center">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none" />
-            <div className="absolute -top-20 -right-20 w-64 h-64 bg-cyan-500/8 rounded-full blur-[80px] pointer-events-none" />
+        <section className="px-6 sm:px-8 pb-24 max-w-[1280px] mx-auto">
+          <div className="relative bg-[#0B1423] rounded-3xl border border-[#1E3A5F]/60 overflow-hidden p-10 md:p-16 text-center">
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#22D3EE]/5 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#0891B2]/5 rounded-full blur-[100px] pointer-events-none" />
             <div className="relative z-10">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#F1F5F9] mb-3 tracking-tight">
+              <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-4">// Let's Build Together</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-[#F1F5F9] mb-4 tracking-tight">
                 Ready to build something{' '}
                 <span className="bg-gradient-to-r from-[#22D3EE] to-[#0891B2] bg-clip-text text-transparent">real?</span>
               </h2>
-              <p className="text-[#64748B] text-sm max-w-md mx-auto mb-8 leading-relaxed">
-                Let's scope your project, define architecture, and get started — usually within 48 hours.
+              <p className="text-[#94A3B8] text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+                Stop worrying about the tech stack and start focusing on your business logic.
+                Let's scope your project and get started — usually within 48 hours.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   to="/start-project"
-                  className="inline-flex items-center justify-center gap-2 bg-[#22D3EE] hover:bg-[#0891B2] text-[#060D18] px-7 py-3 rounded-xl font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-cyan-500/20"
+                  className="inline-flex items-center justify-center gap-2 bg-[#22D3EE] hover:bg-[#0891B2] text-[#060D18] px-8 py-4 rounded-xl font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-[#22D3EE]/20"
                 >
                   Start a Project <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 border border-white/10 text-[#94A3B8] hover:text-[#F1F5F9] hover:border-white/20 px-7 py-3 rounded-xl font-bold text-sm transition-all"
+                  className="inline-flex items-center justify-center gap-2 border border-[#1E3A5F] hover:border-[#22D3EE]/40 text-[#94A3B8] hover:text-[#F1F5F9] px-8 py-4 rounded-xl font-bold text-sm transition-all"
                 >
                   <Calendar className="w-4 h-4" />
                   Book a Consultation
