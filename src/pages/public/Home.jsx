@@ -10,6 +10,8 @@ import {
 import api from '../../services/api';
 import { useReveal } from '../../hooks/useReveal';
 import { mergeProfile, DEFAULT_PROFILE, getReviewComment, unwrapList } from '../../utils/apiHelpers';
+import { ServiceCard } from '../../components/ServiceCard';
+import { useServices, FALLBACK_SERVICES } from '../../hooks/useServices';
 
 const DEFAULT_PROFILE_IMAGE =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuD9Mn0TRrxznYBFhwBcLuRS3zuxHqtlhaYJi4SKWs3Ni755t3_exrIULhmc3VuUXnMCjggvVUXNNeDVb19GUjJVCBzll9SZIvMvEYEhokazIy5wI56NPHiCWO11vvZBvYX4t-96jFptHRMNYC8hojEOy3F3BKkEhYq2cDCRzUZoxpIck8E_41w_n05fni-WeDDCLbniWKoIvpiJBt3u5hAkqZ7-aiKSSDgCJXFTD54NvqPC2wXD_XnFzwd82Q2jq7QTAfvhIl6To9ai';
@@ -19,16 +21,9 @@ const PROCESS_PHASES = [
   'Development', 'QA Testing', 'Deployment', 'Support'
 ];
 
-const CATEGORY_ICONS = {
-  'web-development': 'web',
-  'wordpress': 'article',
-  'shopify': 'shopping_bag',
-  'mobile-app': 'smartphone',
-  'api-development': 'hub',
-  'ui-ux-design': 'palette',
-  'saas': 'rocket_launch',
-  'e-commerce': 'shopping_cart'
-};
+// CATEGORY_ICONS moved to src/hooks/useServices.js (SERVICE_ICON_MAP)
+// Kept here only as empty placeholder to avoid breaking any remaining references
+const CATEGORY_ICONS = {};
 
 const getAvailabilityLabel = (status) => {
   if (status === 'available') return 'Available for Projects';
@@ -45,7 +40,6 @@ export const Home = () => {
   const [reviews, setReviews] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [services, setServices] = useState([]);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
 
   // Typewriter effect state
@@ -99,13 +93,7 @@ export const Home = () => {
       })
       .catch(err => console.log('Service Categories Snapshot fallbacks:', err));
 
-    // 4b. Fetch actual Services
-    api.get('/services')
-      .then(res => {
-        const list = Array.isArray(res.data) ? res.data : (res.data?.data || []);
-        setServices(list.filter(s => s.is_active).slice(0, 6));
-      })
-      .catch(err => console.log('Services Snapshot fallbacks:', err));
+    // 4b. Services fetched via useServices hook below — removed from here
 
     // 5. Fetch Client Reviews
     api.get('/project-reviews/public')
@@ -278,18 +266,9 @@ export const Home = () => {
 
   const staggerDelays = ['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-4'];
 
-  const fallbackServices = [
-    { id: 's1', name: 'Custom Web Application Development', price_from: 750, description: 'Design and develop scalable, secure, and high-performance web applications tailored to your business needs.' },
-    { id: 's2', name: 'SaaS Platform Development', price_from: 2000, description: 'Build modern Software-as-a-Service (SaaS) platforms with multi-user authentication, subscription-ready architecture, and dashboards.' },
-    { id: 's3', name: 'Business Website Development', price_from: 500, description: 'Develop modern business websites for companies, startups, agencies, and organizations with responsive design.' },
-    { id: 's4', name: 'E-Commerce Store Development', price_from: 850, description: 'Build feature-rich eCommerce solutions using WooCommerce or custom development with secure payment integration.' },
-    { id: 's5', name: 'Content Management System (CMS) Development', price_from: 650, description: 'Develop customized Content Management Systems enabling businesses to manage blogs, pages, users, and content.' },
-    { id: 's6', name: 'REST API & Backend Development', price_from: 600, description: 'Develop secure, scalable RESTful APIs and backend services using NestJS and PHP with JWT authentication.' },
-    { id: 's7', name: 'Portfolio & Personal Branding Websites', price_from: 300, description: 'Create premium personal portfolio websites that showcase your skills, projects, services, and achievements.' },
-    { id: 's8', name: 'Website Maintenance & Technical Support', price_from: 150, description: 'Provide continuous website maintenance, feature enhancements, bug fixing, security updates, and performance optimization.' }
-  ];
-
-  const displayedServices = services.length > 0 ? services : fallbackServices;
+  // Services loaded via useServices hook (manages API + fallback automatically)
+  const { services: apiServices } = useServices({ limit: 6 });
+  const displayedServices = apiServices;
 
   const PROCESS_SUBTEXTS = {
     'Discovery': 'Scope & Spec',
@@ -762,32 +741,15 @@ export const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {displayedServices.map((service, index) => {
-              const catSlug = service.category?.slug || service.slug || '';
-              const icon = CATEGORY_ICONS[catSlug] || CATEGORY_ICONS[service.icon_url] || 'widgets';
-              return (
-                <Link
-                  key={service.id}
-                  to={`/start-project?service=${encodeURIComponent(service.name)}`}
-                  className={`bg-[#0B1423] p-8 sm:p-10 rounded-3xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:scale-[1.02] hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] transition-all duration-350 group flex flex-col justify-start items-start reveal ${staggerDelays[index % 4]} ${servicesVisible ? 'visible' : ''}`}
-                >
-                  <div className="w-12 h-12 bg-[#0891B2]/5 border border-[#0891B2]/20 rounded-xl flex items-center justify-center text-[#22D3EE] mb-6 group-hover:bg-[#22D3EE] group-hover:text-[#060D18] transition-all duration-350">
-                    <span className="material-symbols-outlined text-2xl">{icon}</span>
-                  </div>
-                  <h3 className="font-heading text-lg font-bold mb-3 text-[#F1F5F9] group-hover:text-[#22D3EE] transition-colors duration-300">{service.name}</h3>
-                  <p className="text-[#94A3B8] text-sm leading-relaxed mb-4 flex-grow">{service.description}</p>
-                  {service.price_from && (
-                    <span className="font-mono text-[10px] text-[#F59E0B] bg-[#F59E0B]/5 border border-[#F59E0B]/20 px-2 py-0.5 rounded mb-4 uppercase tracking-widest">
-                      From ${Number(service.price_from).toLocaleString()}
-                    </span>
-                  )}
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#22D3EE] tracking-wider uppercase group-hover:gap-2.5 transition-all duration-350 mt-auto">
-                    <span>Start Project</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </Link>
-              );
-            })}
+            {displayedServices.map((service, index) => (
+              <ServiceCard
+                key={service.id}
+                service={service}
+                index={index}
+                reveal
+                className={servicesVisible ? 'visible' : ''}
+              />
+            ))}
           </div>
         </div>
       </section>
