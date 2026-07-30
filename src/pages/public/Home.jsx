@@ -44,7 +44,7 @@ export const Home = () => {
 
   // Typewriter effect state
   const [typingText, setTypingText] = useState('Product Builder');
-  const words = ['Product Builder', 'Full-Stack Engineer', 'Cloud Architect', 'Systems AI'];
+  const words = ['Product Builder', 'MERN & LAMP Engineer', 'Laravel & React Specialist', 'SaaS Platform Architect'];
 
 
   useEffect(() => {
@@ -448,42 +448,58 @@ export const Home = () => {
                 </div>
               </div>
 
-              {/* ── Tech tags — 6 tags positioned symmetrically around the 280x280 circle ── */}
+              {/* ── Tech tags — 8 animated tags representing MERN & LAMP stacks ── */}
 
               {/* React · top-left */}
-              <div className="absolute z-20 hero-tag hero-tag-react" style={{ top: '-15px', left: '-55px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-react" style={{ top: '-18px', left: '-60px', '--tag-delay': '0s', animationDelay: '0.3s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#61DAFB] animate-pulse flex-shrink-0" />
                   <span className="text-slate-200">React</span>
                 </div>
               </div>
 
-              {/* NestJS · top-right */}
-              <div className="absolute z-20 hero-tag hero-tag-nest" style={{ top: '-15px', right: '-60px', '--tag-delay': '1.2s', animationDelay: '0.5s' }}>
+              {/* Laravel · top-right */}
+              <div className="absolute z-20 hero-tag hero-tag-laravel" style={{ top: '-18px', right: '-65px', '--tag-delay': '0.6s', animationDelay: '0.4s' }}>
+                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
+                  <span className="w-2 h-2 rounded-full bg-[#FF2D20] animate-pulse flex-shrink-0" />
+                  <span className="text-slate-200">Laravel</span>
+                </div>
+              </div>
+
+              {/* PHP · middle-left */}
+              <div className="absolute z-20 hero-tag hero-tag-php" style={{ top: '65px', left: '-95px', '--tag-delay': '1.2s', animationDelay: '0.6s' }}>
+                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
+                  <span className="w-2 h-2 rounded-full bg-[#777BB4] flex-shrink-0" />
+                  <span className="text-slate-200">PHP 8</span>
+                </div>
+              </div>
+
+              {/* NestJS · middle-right */}
+              <div className="absolute z-20 hero-tag hero-tag-nest" style={{ top: '65px', right: '-95px', '--tag-delay': '1.8s', animationDelay: '0.8s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#E0234E] animate-pulse flex-shrink-0" />
                   <span className="text-slate-200">NestJS</span>
                 </div>
               </div>
 
-              {/* Node.js · middle-left */}
-              <div className="absolute z-20 hero-tag hero-tag-node" style={{ top: '115px', left: '-90px', '--tag-delay': '2.5s', animationDelay: '0.7s' }}>
+              {/* MySQL · lower-left */}
+              <div className="absolute z-20 hero-tag hero-tag-mysql" style={{ top: '150px', left: '-90px', '--tag-delay': '2.4s', animationDelay: '1.0s' }}>
+                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
+                  <span className="w-2 h-2 rounded-full bg-[#00758F] flex-shrink-0" />
+                  <span className="text-slate-200">MySQL</span>
+                </div>
+              </div>
+
+              {/* Node.js · lower-right */}
+              <div className="absolute z-20 hero-tag hero-tag-node" style={{ top: '150px', right: '-90px', '--tag-delay': '3.0s', animationDelay: '1.2s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#68A063] flex-shrink-0" />
                   <span className="text-slate-200">Node.js</span>
                 </div>
               </div>
 
-              {/* Docker · middle-right */}
-              <div className="absolute z-20 hero-tag hero-tag-docker" style={{ top: '115px', right: '-95px', '--tag-delay': '3.7s', animationDelay: '0.9s' }}>
-                <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
-                  <span className="w-2 h-2 rounded-full bg-[#2496ED] flex-shrink-0" />
-                  <span className="text-slate-200">Docker</span>
-                </div>
-              </div>
-
               {/* TypeScript · bottom-left */}
-              <div className="absolute z-20 hero-tag hero-tag-ts" style={{ bottom: '-15px', left: '-45px', '--tag-delay': '0.8s', animationDelay: '1.1s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-ts" style={{ bottom: '-18px', left: '-45px', '--tag-delay': '3.6s', animationDelay: '1.4s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#3178C6] flex-shrink-0" />
                   <span className="text-slate-200">TypeScript</span>
@@ -491,7 +507,7 @@ export const Home = () => {
               </div>
 
               {/* PostgreSQL · bottom-right */}
-              <div className="absolute z-20 hero-tag hero-tag-pg" style={{ bottom: '-15px', right: '-50px', '--tag-delay': '2.0s', animationDelay: '1.3s' }}>
+              <div className="absolute z-20 hero-tag hero-tag-pg" style={{ bottom: '-18px', right: '-50px', '--tag-delay': '4.2s', animationDelay: '1.6s' }}>
                 <div className="glass-panel flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-mono shadow-lg shadow-black/40 hover:border-[#22D3EE]/60 hover:scale-110 transition-all duration-300 cursor-default select-none">
                   <span className="w-2 h-2 rounded-full bg-[#336791] flex-shrink-0" />
                   <span className="text-slate-200">Postgres</span>
@@ -511,7 +527,7 @@ export const Home = () => {
             { icon: 'code_blocks', title: 'Software Engineer', sub: 'Full-Stack Architecture' },
             { icon: 'rocket_launch', title: '6+ Live Apps', sub: 'Production Systems' },
             { icon: 'public', title: 'Global Clients', sub: 'UK & International' },
-            { icon: 'terminal', title: 'Modern Stack', sub: 'React • NestJS • PHP' }
+            { icon: 'terminal', title: 'MERN & LAMP Stacks', sub: 'React • Laravel • Node • PHP' }
           ].map((item, idx) => (
             <div key={idx} className="glass-panel p-4 rounded-xl border border-[#1E3A5F]/50 flex flex-col items-center text-center hover:border-[#22D3EE]/50 hover:bg-[#0F2236]/60 transition-all duration-300">
               <span className="material-symbols-outlined text-[#22D3EE] text-2xl mb-1.5">{item.icon}</span>
@@ -521,6 +537,7 @@ export const Home = () => {
           ))}
         </div>
       </section>
+
 
       {/* ────────────────────────────────────────── WHAT I CAN BUILD (CAPABILITY SECTION) ────────────────────────────────────────── */}
       <section className="py-20 lg:py-24 bg-[#060D18] relative">

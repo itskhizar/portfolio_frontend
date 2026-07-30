@@ -112,9 +112,9 @@ export const About = () => {
   }));
 
   const specialties = dynamicSpecialties.length > 0 ? dynamicSpecialties : [
-    { title: 'Backend Architecture', iconType: 'terminal', desc: 'Designing robust microservices and distributed systems using NestJS, Node.js, and PostgreSQL. Focus on database optimization and high-availability clusters.' },
-    { title: 'Frontend Engineering', iconType: 'layers', desc: 'Building pixel-perfect, high-performance interfaces with React, TypeScript, and Tailwind CSS. Emphasis on accessibility and performance profiling.' },
-    { title: 'DevOps & Cloud', iconType: 'cloud', desc: 'Automating infrastructure with Docker and CI/CD pipelines. Experienced deployment across AWS environments with PostgreSQL and Redis.' }
+    { title: 'Backend & System Architecture', iconType: 'terminal', desc: 'Designing robust web ecosystems using NestJS, Node.js, Laravel, PHP 8, MySQL, and PostgreSQL. Focused on database optimization and microservices.' },
+    { title: 'Frontend Engineering', iconType: 'layers', desc: 'Building pixel-perfect, high-performance interfaces with React, TypeScript, Vite, and Tailwind CSS. Emphasis on speed, state management, and UX.' },
+    { title: 'DevOps & Infrastructure', iconType: 'cloud', desc: 'Automating deployments with Docker, Nginx, Railway, Vercel, and CI/CD pipelines across cloud platforms.' }
   ];
 
   const getSpecIcon = (iconType) => {

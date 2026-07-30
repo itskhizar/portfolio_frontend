@@ -466,4 +466,19 @@
     bottom: -20px !important;
     right: -10px !important;
   }
+
+  .hero-tag-php {
+    top: 35px !important;
+    left: -30px !important;
+  }
+
+  .hero-tag-laravel {
+    top: 35px !important;
+    right: -30px !important;
+  }
+
+  .hero-tag-mysql {
+    bottom: 30px !important;
+    left: -25px !important;
+  }
 }
