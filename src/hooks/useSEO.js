@@ -1,18 +1,8 @@
 /**
  * useSEO – Per-page dynamic meta tag injector
- * Uses react-helmet-async for client-side <head> management.
- * Call this hook at the top of every public page component.
- *
- * Usage:
- *   useSEO({
- *     title: 'Khizar Ahmad | Projects',
- *     description: '...',
- *     canonical: 'https://www.khizarahmad.com/projects',
- *     type: 'website'  // or 'article'
- *   });
+ * Updates document.title, meta tags, OpenGraph, Twitter Cards, canonical links,
+ * and JSON-LD structured data directly in the document <head>.
  */
-
-import { useHelmet } from 'react-helmet-async';
 
 const SITE_NAME = 'Khizar Ahmad – Software Engineer';
 const BASE_URL = 'https://www.khizarahmad.com';
@@ -27,23 +17,32 @@ export function useSEO({
   type = 'website',
   schema = null,
 }) {
-  const { helmet } = useHelmet();
-
   if (typeof document !== 'undefined') {
     // Title
-    document.title = title;
+    if (title) {
+      document.title = title;
+    }
 
     // Helper to set/update a meta tag
     const setMeta = (selector, attr, value) => {
+      if (!value) return;
       let el = document.querySelector(selector);
       if (!el) {
         el = document.createElement('meta');
+        if (selector.includes('property=')) {
+          const propMatch = selector.match(/property="([^"]+)"/);
+          if (propMatch) el.setAttribute('property', propMatch[1]);
+        } else if (selector.includes('name=')) {
+          const nameMatch = selector.match(/name="([^"]+)"/);
+          if (nameMatch) el.setAttribute('name', nameMatch[1]);
+        }
         document.head.appendChild(el);
       }
       el.setAttribute(attr, value);
     };
 
     const setLink = (rel, href) => {
+      if (!href) return;
       let el = document.querySelector(`link[rel="${rel}"]`);
       if (!el) {
         el = document.createElement('link');
@@ -54,21 +53,21 @@ export function useSEO({
     };
 
     // Primary SEO
-    setMeta('meta[name="description"]', 'content', description);
-    setLink('canonical', canonical || BASE_URL);
+    if (description) setMeta('meta[name="description"]', 'content', description);
+    if (canonical) setLink('canonical', canonical);
 
     // Open Graph
-    setMeta('meta[property="og:title"]', 'content', title);
-    setMeta('meta[property="og:description"]', 'content', description);
-    setMeta('meta[property="og:url"]', 'content', canonical || BASE_URL);
-    setMeta('meta[property="og:image"]', 'content', image);
-    setMeta('meta[property="og:type"]', 'content', type);
+    if (title) setMeta('meta[property="og:title"]', 'content', title);
+    if (description) setMeta('meta[property="og:description"]', 'content', description);
+    if (canonical) setMeta('meta[property="og:url"]', 'content', canonical);
+    if (image) setMeta('meta[property="og:image"]', 'content', image);
+    if (type) setMeta('meta[property="og:type"]', 'content', type);
     setMeta('meta[property="og:site_name"]', 'content', SITE_NAME);
 
     // Twitter
-    setMeta('meta[name="twitter:title"]', 'content', title);
-    setMeta('meta[name="twitter:description"]', 'content', description);
-    setMeta('meta[name="twitter:image"]', 'content', image);
+    if (title) setMeta('meta[name="twitter:title"]', 'content', title);
+    if (description) setMeta('meta[name="twitter:description"]', 'content', description);
+    if (image) setMeta('meta[name="twitter:image"]', 'content', image);
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
     setMeta('meta[name="twitter:creator"]', 'content', TWITTER_HANDLE);
 

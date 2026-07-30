@@ -17,7 +17,7 @@ export default function AdminBlog() {
   const [search, setSearch] = useState('');
 
   const [editingPost, setEditingPost] = useState(null);
-  const [form, setForm] = useState({ title: '', slug: '', excerpt: '', body_html: '', tags: '', is_published: false });
+  const [form, setForm] = useState({ title: '', slug: '', excerpt: '', body_html: '', cover_image_url: '', tags: '', is_published: true });
   const [submitting, setSubmitting] = useState(false);
   const [previewMode, setPreviewMode] = useState(false);
 
@@ -47,13 +47,14 @@ export default function AdminBlog() {
         title: post.title || '',
         slug: post.slug || '',
         excerpt: post.excerpt || '',
-        body_html: post.body_html || '',
-        tags: post.tags ? post.tags.join(', ') : '',
-        is_published: post.is_published || false,
+        body_html: post.body_html || post.content || '',
+        cover_image_url: post.cover_image_url || '',
+        tags: post.tags ? (Array.isArray(post.tags) ? post.tags.join(', ') : post.tags) : '',
+        is_published: post.is_published !== undefined ? post.is_published : true,
       });
     } else {
       setEditingPost({ isNew: true });
-      setForm({ title: '', slug: '', excerpt: '', body_html: '', tags: '', is_published: false });
+      setForm({ title: '', slug: '', excerpt: '', body_html: '', cover_image_url: '', tags: '', is_published: true });
     }
     setPreviewMode(false);
   };
@@ -62,7 +63,15 @@ export default function AdminBlog() {
     e.preventDefault();
     setSubmitting(true);
     const parsedTags = form.tags.split(',').map(t => t.trim()).filter(t => t !== '');
-    const payload = { title: form.title, slug: form.slug, excerpt: form.excerpt, body_html: form.body_html, tags: parsedTags, is_published: form.is_published };
+    const payload = {
+      title: form.title,
+      slug: form.slug,
+      excerpt: form.excerpt,
+      body_html: form.body_html,
+      cover_image_url: form.cover_image_url || null,
+      tags: parsedTags,
+      is_published: form.is_published
+    };
     try {
       if (editingPost.isNew) {
         await api.post('/blog-posts', payload);
@@ -200,6 +209,22 @@ export default function AdminBlog() {
                       placeholder="NestJS, SQL, Redis"
                       className={inputCls}
                     />
+                  </div>
+                </div>
+                <div>
+                  <label className={labelCls}>Featured Cover Image URL</label>
+                  <div className="flex gap-3 items-center">
+                    <input
+                      type="url" value={form.cover_image_url}
+                      onChange={e => setForm({ ...form, cover_image_url: e.target.value })}
+                      placeholder="https://images.unsplash.com/photo-..."
+                      className={inputCls}
+                    />
+                    {form.cover_image_url && (
+                      <div className="w-12 h-10 rounded-lg overflow-hidden border border-white/20 flex-shrink-0 bg-slate-900">
+                        <img src={form.cover_image_url} alt="Cover preview" className="w-full h-full object-cover" />
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div>
