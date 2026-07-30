@@ -123,28 +123,30 @@ export default function AdminBlog() {
     e.preventDefault();
     setSubmitting(true);
     const parsedTags = form.tags.split(',').map(t => t.trim()).filter(t => t !== '');
+    // Use undefined (not null) for optional string fields so class-validator @IsString doesn't reject them
     const payload = {
-      title: form.title,
-      slug: form.slug,
-      category: form.category || null,
-      excerpt: form.excerpt,
+      title: form.title.trim(),
+      slug: form.slug.trim(),
+      ...(form.category ? { category: form.category } : {}),
+      ...(form.excerpt ? { excerpt: form.excerpt.trim() } : {}),
       body_html: form.body_html,
-      cover_image_url: form.cover_image_url || null,
+      ...(form.cover_image_url?.trim() ? { cover_image_url: form.cover_image_url.trim() } : {}),
       tags: parsedTags,
       is_published: form.is_published,
     };
     try {
       if (editingPost.isNew) {
         await api.post('/blog-posts', payload);
-        addToast('Blog post published!', 'success');
+        addToast('Blog post created and saved!', 'success');
       } else {
         await api.patch(`/blog-posts/${editingPost.id}`, payload);
-        addToast('Blog post updated!', 'success');
+        addToast('Blog post updated successfully!', 'success');
       }
       setEditingPost(null);
       loadPosts();
     } catch (err) {
-      addToast(err.response?.data?.message || 'Failed to save blog post.', 'error');
+      const msg = err.response?.data?.message;
+      addToast(Array.isArray(msg) ? msg.join(', ') : (msg || 'Failed to save blog post.'), 'error');
     } finally {
       setSubmitting(false);
     }
@@ -332,21 +334,26 @@ export default function AdminBlog() {
                       <span className="text-[10px] text-slate-600">or paste URL below</span>
                     </div>
 
-                    {/* URL input */}
+                    {/* URL paste input */}
                     <div className="flex gap-3 items-center">
                       <div className="relative flex-grow">
                         <Image className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-600" />
                         <input
-                          type="url"
+                          type="text"
                           value={form.cover_image_url}
                           onChange={e => setForm({ ...form, cover_image_url: e.target.value })}
-                          placeholder="https://res.cloudinary.com/da8iwndzu/..."
-                          className={`${inputCls} pl-9`}
+                          placeholder="https://res.cloudinary.com/da6iwndzu/image/upload/..."
+                          className={`${inputCls} pl-9 font-mono text-xs`}
                         />
                       </div>
-                      {form.cover_image_url && (
+                      {form.cover_image_url?.trim() && (
                         <div className="w-14 h-10 rounded-lg overflow-hidden border border-white/20 flex-shrink-0 bg-slate-900">
-                          <img src={form.cover_image_url} alt="Preview" className="w-full h-full object-cover" />
+                          <img
+                            src={form.cover_image_url.trim()}
+                            alt="Preview"
+                            className="w-full h-full object-cover"
+                            onError={e => { e.target.onerror = null; e.target.style.opacity = '0.3'; }}
+                          />
                         </div>
                       )}
                     </div>
@@ -354,7 +361,7 @@ export default function AdminBlog() {
                     {/* Cloud folder info */}
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-600">
                       <Folder className="w-3 h-3" />
-                      Uploads saved to: <code className="text-cyan-600">da8iwndzu / portfolio / blogs</code>
+                      Cloudinary cloud: <code className="text-cyan-600">da6iwndzu</code> — folder: <code className="text-cyan-600">portfolio/blogs</code>
                     </div>
                   </div>
                 </div>
