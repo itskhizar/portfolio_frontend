@@ -100,7 +100,7 @@ export default function AdminCMS() {
         skill: { name: '', category: '', proficiency_level: 4, icon_url: '', is_active: true },
         journey: { title: '', company_name: '', milestone_type: 'career', event_date: '', description: '', icon_url: '' },
         project: { title: '', short_description: '', full_description: '', is_featured: false, repository_url: '', live_demo_url: '', image_url: '', tech_stack_input: '', is_published: true },
-        service: { name: '', description: '', price_from: '', delivery_days: '', service_category_id: '', is_active: true },
+        service: { name: '', description: '', price_from: '', delivery_days: '', category_id: '', is_active: true },
         qualification: { title: '', institution: '', type: 'degree', year: '', description: '', icon: '', display_order: 0, is_active: true },
       };
       setCmsForm(defaults[type] || {});
@@ -143,9 +143,28 @@ export default function AdminCMS() {
       delete payload.tech_stack_input;
     }
     if (type === 'service') {
-      if (!payload.service_category_id) {
-        delete payload.service_category_id;
-      }
+      // Build a clean payload with ONLY whitelisted fields the DTO accepts
+      const catId = cmsForm.category_id || cmsForm.service_category_id;
+      const cleanPayload = {
+        name: cmsForm.name,
+        is_active: cmsForm.is_active !== false,
+      };
+
+      if (catId && String(catId).trim() !== '') cleanPayload.category_id = String(catId).trim();
+      if (cmsForm.description && cmsForm.description.trim() !== '') cleanPayload.description = cmsForm.description.trim();
+
+      const priceNum = parseFloat(cmsForm.price_from);
+      if (!isNaN(priceNum) && priceNum > 0) cleanPayload.price_from = priceNum;
+
+      const daysNum = parseInt(cmsForm.delivery_days, 10);
+      if (!isNaN(daysNum) && daysNum > 0) cleanPayload.delivery_days = daysNum;
+
+      if (cmsForm.icon_url && cmsForm.icon_url.trim() !== '') cleanPayload.icon_url = cmsForm.icon_url.trim();
+
+      const orderNum = parseInt(cmsForm.display_order, 10);
+      if (!isNaN(orderNum)) cleanPayload.display_order = orderNum;
+
+      payload = cleanPayload;
     }
     try {
       if (isNew) {
@@ -157,7 +176,11 @@ export default function AdminCMS() {
       }
       setEditingItem(null);
       loadCMSData();
-    } catch { addToast('Operation failed.', 'error'); }
+    } catch (err) {
+      const errMsg = err?.response?.data?.message;
+      const detail = Array.isArray(errMsg) ? errMsg.join(', ') : (errMsg || 'Operation failed.');
+      addToast(detail, 'error');
+    }
     finally { setSubmitting(false); }
   };
 
@@ -366,19 +389,28 @@ export default function AdminCMS() {
                   <label className={labelCls}>Service Name *</label>
                   <input type="text" required value={cmsForm.name || ''} onChange={e => setCmsForm({ ...cmsForm, name: e.target.value })} className={inputCls} placeholder="e.g. Web Development" />
                 </div>
+                <div>
+                  <label className={labelCls}>Category (Optional)</label>
+                  <select value={cmsForm.category_id || cmsForm.service_category_id || ''} onChange={e => setCmsForm({ ...cmsForm, category_id: e.target.value })} className={selectCls}>
+                    <option value="">No Category (Standalone Service)</option>
+                    {categories.map(c => (
+                      <option key={c.id} value={c.id}>{c.name}</option>
+                    ))}
+                  </select>
+                </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className={labelCls}>Starting Price ($)</label>
-                    <input type="number" min="0" value={cmsForm.price_from || ''} onChange={e => setCmsForm({ ...cmsForm, price_from: e.target.value ? Number(e.target.value) : null })} className={inputCls} />
+                    <input type="number" min="0" value={cmsForm.price_from ?? ''} onChange={e => setCmsForm({ ...cmsForm, price_from: e.target.value ? Number(e.target.value) : '' })} className={inputCls} placeholder="e.g. 1500" />
                   </div>
                   <div>
                     <label className={labelCls}>Delivery Time (Days)</label>
-                    <input type="number" min="1" value={cmsForm.delivery_days || ''} onChange={e => setCmsForm({ ...cmsForm, delivery_days: e.target.value ? Number(e.target.value) : null })} className={inputCls} />
+                    <input type="number" min="1" value={cmsForm.delivery_days ?? ''} onChange={e => setCmsForm({ ...cmsForm, delivery_days: e.target.value ? Number(e.target.value) : '' })} className={inputCls} placeholder="e.g. 7" />
                   </div>
                 </div>
                 <div>
                   <label className={labelCls}>Description *</label>
-                  <textarea rows={3} required value={cmsForm.description || ''} onChange={e => setCmsForm({ ...cmsForm, description: e.target.value })} className={`${inputCls} resize-none`} />
+                  <textarea rows={3} required value={cmsForm.description || ''} onChange={e => setCmsForm({ ...cmsForm, description: e.target.value })} className={`${inputCls} resize-none`} placeholder="Describe the service offerings..." />
                 </div>
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={cmsForm.is_active ?? true} onChange={e => setCmsForm({ ...cmsForm, is_active: e.target.checked })} className="rounded accent-cyan-400" />

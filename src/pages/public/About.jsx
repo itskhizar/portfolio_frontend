@@ -289,7 +289,7 @@ export const About = () => {
 
         <div className="space-y-8 border-l border-[#1E3A5F] pl-6 sm:pl-8 relative">
           {[
-            { period: '2022 – 2026', title: 'BS Computer Science Degree', org: 'AWKUM University', desc: 'Core computer science fundamentals, data structures, relational DBMS, operating systems, and web architecture.' },
+            { period: '2022 – 2026', title: 'BS Computer Science Degree', org: 'Hazara University', desc: 'Core computer science fundamentals, data structures, relational DBMS, operating systems, and web architecture.' },
             { period: '2023 – 2024', title: 'Filenod Academy Platform', org: 'SaaS Engineering', desc: 'Engineered a complete Learning Management SaaS platform managing students, courses, grades, & administrative operations.' },
             { period: '2024 – 2025', title: 'Enterprise Web & UK Client Projects', org: 'International Deliverables', desc: 'Delivered TA Recruit (UK Recruitment system), Al Rasheed Hospital Management, and Roomzy Student Accommodation marketplace.' },
             { period: '2025 – Present', title: 'Software Engineering & SaaS Expansion', org: 'Full-Stack Architecture', desc: 'Building high-throughput NestJS microservices, PostgreSQL databases, React interfaces, and digital client collaboration platforms.' }
