@@ -43,8 +43,8 @@ export const Home = () => {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
 
   // Typewriter effect state
-  const [typingText, setTypingText] = useState('Product Builder');
-  const words = ['Product Builder', 'MERN & LAMP Engineer', 'Laravel & React Specialist', 'SaaS Platform Architect'];
+  const [typingText, setTypingText] = useState('Full-Stack Software Engineer');
+  const words = ['Full-Stack Software Engineer', 'MERN & LAMP Stack Expert', 'React & Laravel Architect', 'SaaS Platform Engineer'];
 
 
   useEffect(() => {

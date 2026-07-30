@@ -122,7 +122,6 @@ export const Projects = () => {
         fingerprint: 'local-session-hash-visitor'
       });
     } catch (err) {
-      // 409 = already liked — fine; any other error: silently ignore (optimistic already applied)
       if (err?.response?.status !== 409) {
         console.warn('Like API error:', err?.response?.status);
       }
@@ -133,7 +132,6 @@ export const Projects = () => {
   const filteredAndSorted = useMemo(() => {
     let result = [...displayedProjects];
 
-    // Filter by search query
     if (searchQuery.trim() !== '') {
       const query = searchQuery.toLowerCase();
       result = result.filter(p =>
@@ -143,12 +141,10 @@ export const Projects = () => {
       );
     }
 
-    // Filter by category
     if (selectedCategory !== 'All') {
-      result = result.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
+      result = result.filter(p => p.category?.toLowerCase() === selectedCategory.toLowerCase());
     }
 
-    // Sort
     if (sortBy === 'newest') {
       result.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     } else if (sortBy === 'featured') {
@@ -161,7 +157,7 @@ export const Projects = () => {
   }, [displayedProjects, searchQuery, selectedCategory, sortBy]);
 
   const categoriesList = useMemo(() => {
-    const cats = new Set(displayedProjects.map(p => p.category?.toUpperCase()));
+    const cats = new Set(displayedProjects.map(p => p.category?.toUpperCase()).filter(Boolean));
     return ['All', ...cats];
   }, [displayedProjects]);
 
@@ -175,7 +171,7 @@ export const Projects = () => {
         <header className="mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0891B2]/30 bg-[#0891B2]/10 mb-6">
             <span className="w-2 h-2 rounded-full bg-[#0891B2] animate-pulse"></span>
-            <span className="font-mono text-[12px] text-[#0891B2] uppercase tracking-wider">Current Status: Open for Q4</span>
+            <span className="font-mono text-[12px] text-[#0891B2] uppercase tracking-wider">Current Status: Open for Projects</span>
           </div>
           <h1 className="font-heading text-5xl md:text-6xl text-[#F1F5F9] mb-4 tracking-tight">My Projects</h1>
           <p className="text-[#94A3B8] text-lg max-w-2xl leading-relaxed">
@@ -205,7 +201,7 @@ export const Projects = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#0F2236] border border-[#1E3A5F] rounded-lg px-4 py-3 font-mono text-[11px] text-[#bdc8ce] focus:outline-none focus:border-[#0891B2] transition"
+              className="bg-[#0F2236] border border-[#1E3A5F] rounded-lg px-4 py-3 font-mono text-[11px] text-[#bdc8ce] focus:outline-none focus:border-[#0891B2] transition cursor-pointer"
             >
               <option value="newest">Newest First</option>
               <option value="featured">Featured First</option>
@@ -226,7 +222,7 @@ export const Projects = () => {
           </div>
         </section>
 
-        {/* Project Bento Grid */}
+        {/* Project Grid — entire card is a Link for seamless navigation */}
         {loading ? (
           <div className="flex justify-center py-20">
             <div className="w-12 h-12 border-4 border-[#0891B2] border-t-transparent rounded-full animate-spin"></div>
@@ -234,57 +230,69 @@ export const Projects = () => {
         ) : filteredAndSorted.length > 0 ? (
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredAndSorted.map((project) => (
-              <article key={project.id} className="glass-card rounded-2xl overflow-hidden group hover:border-[#0891B2] hover:shadow-[0_0_25px_rgba(8,145,178,0.3)] transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  {/* Thumbnail — click to view full image */}
-                  <div
-                    className="relative overflow-hidden bg-[#070e19] flex items-center justify-center min-h-[190px] cursor-pointer group/img"
-                    onClick={e => { e.preventDefault(); if (project.thumbnail_url) setLightboxUrl(project.thumbnail_url); }}
-                  >
+              <article
+                key={project.id}
+                className="glass-card rounded-2xl overflow-hidden group hover:border-[#0891B2] hover:shadow-[0_0_25px_rgba(8,145,178,0.25)] transition-all duration-300 flex flex-col justify-between"
+              >
+                <Link to={`/projects/${project.id}`} className="block flex-1 group/link cursor-pointer">
+                  {/* Thumbnail */}
+                  <div className="relative overflow-hidden bg-[#070e19] flex items-center justify-center min-h-[190px] group/img">
                     <img
                       alt={project.title}
-                      className="w-full max-h-[230px] object-contain p-1 group-hover:scale-[1.02] transition-transform duration-500"
+                      className="w-full max-h-[230px] object-contain p-1 group-hover/link:scale-[1.03] transition-transform duration-500"
                       src={project.thumbnail_url || 'https://lh3.googleusercontent.com/aida-public/AB6AXuDYNd8L1AbI4eIAtJalCTQH0bEsKSap-Fjmt-98E4Gts8Qc5LeSh8vVoNpM4DEWHjoeitmlZtVcWYJhC03gQ6-CezwHi3oALdeh-xs1Pscks2zU41G4ZLYTTp8KcnrZ-CrDaVL6PDu99BObkeQnslBVhn6tpELxFo7N_rIonw6NmbCfdXpffcM5Zk3Xb-EXgdAPDLkwLPfNQQGps7ZitYi05_LS7kqOVlHHIlrr666YTxggWydkmVgmKWTttjskwUUhAOGzNun8096u'}
                     />
                     {project.thumbnail_url && (
-                      <div className="absolute inset-0 bg-[#0c141f]/50 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity">
-                        <span className="text-[10px] font-bold text-white bg-[#0c141f]/90 border border-[#3e484d] px-2.5 py-1.5 rounded-lg">🔍 View</span>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setLightboxUrl(project.thumbnail_url);
+                        }}
+                        title="Zoom Image"
+                        className="absolute top-3 right-3 p-2 bg-[#0c141f]/80 hover:bg-[#0891B2] text-[#0891B2] hover:text-[#060D18] backdrop-blur-md rounded-lg transition-all border border-[#0891B2]/30 opacity-0 group-hover/img:opacity-100"
+                      >
+                        <span className="material-symbols-outlined text-sm">zoom_in</span>
+                      </button>
                     )}
                     <div className="absolute top-3 left-3">
-                      <span className="px-3 py-1 bg-[#0c141f]/80 backdrop-blur-md rounded-lg font-mono text-[10px] text-[#0891B2] border border-[#0891B2]/30 uppercase">
+                      <span className="px-3 py-1 bg-[#0c141f]/80 backdrop-blur-md rounded-lg font-mono text-[10px] text-[#0891B2] border border-[#0891B2]/30 uppercase font-bold">
                         {project.category}
                       </span>
                     </div>
                   </div>
 
                   <div className="p-6">
-                    <h3 className="font-heading text-xl text-[#F1F5F9] mb-2 group-hover:text-[#0891B2] transition-colors">
+                    <h3 className="font-heading text-xl text-[#F1F5F9] mb-2 group-hover/link:text-[#0891B2] transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-sm text-[#bdc8ce] mb-6 line-clamp-2 leading-relaxed">
                       {project.short_description}
                     </p>
                     <div className="flex flex-wrap gap-2 mb-2">
-                      {project.tech_stack?.slice(0, 3).map((tech, index) => (
+                      {project.tech_stack?.slice(0, 4).map((tech, index) => (
                         <span key={index} className="px-2.5 py-1 bg-[#232a36] rounded font-mono text-[10px] text-[#bdc8ce] border border-[#1E3A5F]">
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
-                </div>
+                </Link>
 
                 <div className="p-6 pt-0 border-t border-[#1E3A5F]/50 mt-4 flex justify-between items-center">
                   <button
                     onClick={(e) => handleLike(e, project.id)}
-                    className={`flex items-center gap-1 text-xs font-mono transition-colors hover:text-rose-400 ${likedProjects[project.id] ? 'text-rose-400' : 'text-[#bdc8ce]'}`}
+                    className={`flex items-center gap-1 text-xs font-mono transition-colors hover:text-rose-400 ${likedProjects[project.id] ? 'text-rose-400 font-bold' : 'text-[#bdc8ce]'}`}
                   >
                     <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: likedProjects[project.id] ? "'FILL' 1" : "'FILL' 0" }}>favorite</span> {project.likes_count || 0}
                   </button>
-                  <Link className="font-mono text-[12px] text-[#0891B2] flex items-center gap-1 group/link" to={`/projects/${project.id}`}>
-                    View details
-                    <span className="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+                  <Link
+                    className="font-mono text-[12px] text-[#0891B2] font-bold flex items-center gap-1 group/btn hover:text-cyan-300 transition-colors"
+                    to={`/projects/${project.id}`}
+                  >
+                    <span>View details</span>
+                    <span className="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
                   </Link>
                 </div>
               </article>
@@ -295,7 +303,7 @@ export const Projects = () => {
             <span className="material-symbols-outlined text-4xl text-[#1E3A5F] mb-4">search</span>
             <h3 className="text-md font-bold text-[#F1F5F9]">No Projects Found</h3>
             <p className="text-xs text-[#bdc8ce] opacity-75 mt-1">
-              There are no published portfolio entries matching the parameters "{searchQuery}".
+              There are no published portfolio entries matching "{searchQuery}".
             </p>
             <button
               onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }}
@@ -305,21 +313,6 @@ export const Projects = () => {
             </button>
           </div>
         )}
-
-        {/* Pagination */}
-        <div className="mt-20 flex justify-center items-center gap-4 relative z-10 select-none">
-          <button className="w-10 h-10 rounded-full border border-[#1E3A5F] flex items-center justify-center text-[#bdc8ce] hover:border-[#0891B2] hover:text-[#0891B2] transition-all">
-            <span className="material-symbols-outlined">chevron_left</span>
-          </button>
-          <div className="flex gap-2">
-            <button className="w-10 h-10 rounded-full bg-[#0891B2] text-[#0c141f] font-mono font-bold">1</button>
-            <button className="w-10 h-10 rounded-full border border-[#1E3A5F] text-[#bdc8ce] font-mono hover:border-[#0891B2] hover:text-[#0891B2] transition-all">2</button>
-            <button className="w-10 h-10 rounded-full border border-[#1E3A5F] text-[#bdc8ce] font-mono hover:border-[#0891B2] hover:text-[#0891B2] transition-all">3</button>
-          </div>
-          <button className="w-10 h-10 rounded-full border border-[#1E3A5F] flex items-center justify-center text-[#bdc8ce] hover:border-[#0891B2] hover:text-[#0891B2] transition-all">
-            <span className="material-symbols-outlined">chevron_right</span>
-          </button>
-        </div>
       </main>
 
       {/* ── LIGHTBOX ── */}

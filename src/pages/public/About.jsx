@@ -279,6 +279,73 @@ export const About = () => {
         </div>
       </section>
 
+      {/* ── TECH STACK MASTERY (MERN & LAMP ECOSYSTEMS) ── */}
+      <section className="pb-24 px-8 max-w-[1200px] mx-auto relative z-10">
+        <div className="mb-12">
+          <span className="font-mono text-[11px] text-[#0891B2] uppercase tracking-widest font-bold block mb-3">// Technology Stack Proficiency</span>
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#F1F5F9] mb-4">Dual Stack Mastery: MERN &amp; LAMP</h2>
+          <div className="h-0.5 w-16 bg-gradient-to-r from-[#0891B2] to-transparent" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* MERN STACK CARD */}
+          <div className="glass-card p-8 rounded-2xl border border-[#1E3A5F] hover:border-[#0891B2]/60 hover:shadow-[0_0_30px_rgba(8,145,178,0.15)] transition-all duration-300">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#61DAFB]/10 border border-[#61DAFB]/30 flex items-center justify-center text-[#61DAFB]">
+                  <span className="material-symbols-outlined text-2xl">code</span>
+                </div>
+                <div>
+                  <h3 className="font-heading text-xl font-bold text-[#F1F5F9]">MERN Ecosystem</h3>
+                  <span className="font-mono text-[10px] text-[#61DAFB] uppercase tracking-widest font-bold">Modern JavaScript &amp; TypeScript</span>
+                </div>
+              </div>
+              <span className="px-3 py-1 bg-[#61DAFB]/10 border border-[#61DAFB]/30 text-[#61DAFB] font-mono text-[10px] rounded-full font-bold uppercase">React • Node</span>
+            </div>
+
+            <p className="text-sm text-[#bdc8ce] leading-relaxed mb-6">
+              Building scalable single-page applications, real-time dashboards, and microservices backends with React, Node.js, NestJS, and TypeScript.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {['React.js', 'Node.js', 'NestJS', 'TypeScript', 'Express', 'Next.js', 'PostgreSQL', 'Tailwind CSS'].map(tech => (
+                <span key={tech} className="px-3 py-1.5 bg-[#0F2236] border border-[#1E3A5F] rounded-lg font-mono text-xs text-[#dce3f3] hover:border-[#61DAFB]/50 transition-all">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* LAMP STACK CARD */}
+          <div className="glass-card p-8 rounded-2xl border border-[#1E3A5F] hover:border-[#FF2D20]/60 hover:shadow-[0_0_30px_rgba(255,45,32,0.15)] transition-all duration-300">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#777BB4]/10 border border-[#777BB4]/30 flex items-center justify-center text-[#777BB4]">
+                  <span className="material-symbols-outlined text-2xl">terminal</span>
+                </div>
+                <div>
+                  <h3 className="font-heading text-xl font-bold text-[#F1F5F9]">LAMP &amp; PHP Ecosystem</h3>
+                  <span className="font-mono text-[10px] text-[#FF2D20] uppercase tracking-widest font-bold">Laravel &amp; Relational Data</span>
+                </div>
+              </div>
+              <span className="px-3 py-1 bg-[#FF2D20]/10 border border-[#FF2D20]/30 text-[#FF2D20] font-mono text-[10px] rounded-full font-bold uppercase">Laravel • PHP</span>
+            </div>
+
+            <p className="text-sm text-[#bdc8ce] leading-relaxed mb-6">
+              Architecting secure, high-performance web applications, enterprise portals, and REST APIs powered by PHP 8, Laravel, MySQL, and Nginx.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {['PHP 8', 'Laravel 11', 'MySQL', 'REST APIs', 'Blade', 'Eloquent ORM', 'WordPress', 'WooCommerce'].map(tech => (
+                <span key={tech} className="px-3 py-1.5 bg-[#0F2236] border border-[#1E3A5F] rounded-lg font-mono text-xs text-[#dce3f3] hover:border-[#FF2D20]/50 transition-all">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── CAREER JOURNEY TIMELINE ── */}
       <section className="pb-24 px-8 max-w-[1200px] mx-auto relative z-10">
         <div className="mb-12">
