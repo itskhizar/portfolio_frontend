@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Calendar, Eye, ArrowRight, Tag, BookOpen } from 'lucide-react';
+import { Sparkles, Calendar, Eye, ArrowRight, BookOpen, Layers } from 'lucide-react';
 import api from '../../services/api';
 import { useSEO } from '../../hooks/useSEO';
 
@@ -8,98 +8,104 @@ const DEFAULT_COVER_IMAGES = [
   'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
   'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
   'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80'
+  'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80',
 ];
+
+const CATEGORY_COLORS = {
+  'Software Development': 'from-blue-900/40 to-cyan-900/20',
+  'Artificial Intelligence': 'from-purple-900/40 to-pink-900/20',
+  'Web Development': 'from-cyan-900/40 to-blue-900/20',
+  'Backend Engineering': 'from-green-900/40 to-emerald-900/20',
+  'Frontend Engineering': 'from-orange-900/40 to-yellow-900/20',
+  'Mobile Development': 'from-indigo-900/40 to-purple-900/20',
+  'Cloud & DevOps': 'from-slate-800/60 to-gray-900/20',
+  'Cybersecurity': 'from-red-900/40 to-pink-900/20',
+  'Databases': 'from-yellow-900/40 to-orange-900/20',
+  'Technology Insights': 'from-teal-900/40 to-cyan-900/20',
+  'Project Case Studies': 'from-violet-900/40 to-purple-900/20',
+  'Career & Freelancing': 'from-emerald-900/40 to-green-900/20',
+  'Business Technology': 'from-blue-900/40 to-indigo-900/20',
+  'UI/UX Design': 'from-pink-900/40 to-rose-900/20',
+  'Programming Tutorials': 'from-cyan-900/40 to-teal-900/20',
+};
 
 export const Blog = () => {
   const [posts, setPosts] = useState([]);
-  const [allTags, setAllTags] = useState([]);
-  const [activeTag, setActiveTag] = useState('All');
+  const [allCategories, setAllCategories] = useState([]);
+  const [activeCategory, setActiveCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const PER_PAGE = 9;
 
   useSEO({
-    title: 'Technical Blog & Case Studies | Khizar Ahmad – Software Engineer',
-    description: 'Deep-dives into React, NestJS, PostgreSQL, SaaS architecture, web performance, and software engineering tutorials by Khizar Ahmad.',
+    title: 'Technical Blog | Khizar Ahmad – Software Engineer & Developer',
+    description: 'In-depth software development tutorials, AI insights, NestJS, React, PostgreSQL, SaaS architecture, and case studies by Khizar Ahmad from Pakistan.',
     canonical: 'https://www.khizarahmad.com/blog',
-    type: 'website'
+    type: 'website',
   });
 
   useEffect(() => {
     api.get('/blog-posts')
       .then(res => {
         const raw = Array.isArray(res.data) ? res.data : (res.data?.data || []);
-        // Match either is_published === true or published status
         const published = raw.filter(p => p.is_published !== false);
         setPosts(published);
 
-        const tags = new Set();
-        published.forEach(p => {
-          if (Array.isArray(p.tags)) p.tags.forEach(t => tags.add(t));
-          else if (typeof p.tags === 'string' && p.tags) tags.add(p.tags);
-        });
-        setAllTags(['All', ...Array.from(tags)]);
+        const cats = new Set();
+        published.forEach(p => { if (p.category) cats.add(p.category); });
+        setAllCategories(['All', ...Array.from(cats)]);
       })
-      .catch(err => console.log('Blog API fetch notice:', err))
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 
   const fallbackPosts = [
     {
-      id: 'b-fullstack',
-      title: 'How I Built a Modern Full-Stack Portfolio Website with React, NestJS & PostgreSQL',
+      id: 'f1', title: 'How I Built a Modern Full-Stack Portfolio with React, NestJS & PostgreSQL',
       slug: 'build-full-stack-portfolio-react-nestjs-postgresql',
-      excerpt: 'Learn how I built a modern full-stack portfolio website using React, NestJS, PostgreSQL, and Tailwind CSS with a built-in CMS, project management, client portal, blog system, and scalable backend architecture.',
-      tags: ['React', 'NestJS', 'PostgreSQL', 'Portfolio', 'Full Stack'],
-      cover_image_url: DEFAULT_COVER_IMAGES[0],
-      views_count: 1250,
-      published_at: new Date().toISOString(),
-      is_published: true
+      category: 'Project Case Studies', excerpt: 'Learn how I built a full-stack portfolio website with React, NestJS, PostgreSQL, and a custom CMS.',
+      tags: ['React', 'NestJS', 'PostgreSQL'], cover_image_url: DEFAULT_COVER_IMAGES[0], views_count: 1250, published_at: new Date().toISOString(), is_published: true
     },
     {
-      id: 'b1',
-      title: 'Building Scalable Multi-Tenant SaaS with NestJS & PostgreSQL',
-      slug: 'nestjs-saas-architecture',
-      excerpt: 'A deep dive into designing tenant isolation, schema partitioning, and row-level security in PostgreSQL for enterprise multi-tenant applications.',
-      tags: ['NestJS', 'PostgreSQL', 'Architecture', 'SaaS'],
-      cover_image_url: DEFAULT_COVER_IMAGES[1],
-      views_count: 1420,
-      published_at: '2026-04-15T12:00:00Z',
-      is_published: true
+      id: 'f2', title: 'Building Scalable Multi-Tenant SaaS with NestJS & PostgreSQL',
+      slug: 'nestjs-saas-architecture', category: 'Backend Engineering',
+      excerpt: 'Deep dive into tenant isolation, schema partitioning, and row-level security in PostgreSQL.',
+      tags: ['NestJS', 'PostgreSQL', 'SaaS'], cover_image_url: DEFAULT_COVER_IMAGES[1], views_count: 1420, published_at: '2026-04-15T12:00:00Z', is_published: true
     },
     {
-      id: 'b2',
-      title: 'React State Management: Context vs Zustand vs Redux Toolkit',
-      slug: 'react-state-management-comparison',
-      excerpt: 'Comparing the three dominant state management patterns in modern React applications with real performance benchmarks and use-case recommendations.',
-      tags: ['React', 'Frontend', 'TypeScript', 'Performance'],
-      cover_image_url: DEFAULT_COVER_IMAGES[2],
-      views_count: 892,
-      published_at: '2026-03-10T12:00:00Z',
-      is_published: true
+      id: 'f3', title: 'React State Management: Context vs Zustand vs Redux Toolkit',
+      slug: 'react-state-management-comparison', category: 'Frontend Engineering',
+      excerpt: 'Comparing three dominant state management patterns in modern React with real benchmarks.',
+      tags: ['React', 'TypeScript', 'Performance'], cover_image_url: DEFAULT_COVER_IMAGES[2], views_count: 892, published_at: '2026-03-10T12:00:00Z', is_published: true
     },
     {
-      id: 'b3',
-      title: 'PostgreSQL Indexing Strategies for High-Volume REST APIs',
-      slug: 'postgresql-indexing-strategies',
-      excerpt: 'Practical query optimization techniques using B-tree, GiST, and partial indexes to reduce database response times at scale.',
-      tags: ['PostgreSQL', 'Database', 'Backend', 'Performance'],
-      cover_image_url: DEFAULT_COVER_IMAGES[3],
-      views_count: 654,
-      published_at: '2026-02-20T12:00:00Z',
-      is_published: true
-    }
+      id: 'f4', title: 'How AI is Changing Software Development in 2026',
+      slug: 'ai-changing-software-development-2026', category: 'Artificial Intelligence',
+      excerpt: 'An in-depth look at how ChatGPT, Claude, Cursor, and AI tools are transforming how developers write code.',
+      tags: ['AI', 'ChatGPT', 'Development'], cover_image_url: DEFAULT_COVER_IMAGES[3], views_count: 765, published_at: '2026-05-01T12:00:00Z', is_published: true
+    },
+    {
+      id: 'f5', title: 'PostgreSQL Indexing Strategies for High-Volume REST APIs',
+      slug: 'postgresql-indexing-strategies', category: 'Databases',
+      excerpt: 'Practical B-tree, GiST, and partial index techniques that reduce database query latency at scale.',
+      tags: ['PostgreSQL', 'Database', 'Performance'], cover_image_url: DEFAULT_COVER_IMAGES[4], views_count: 654, published_at: '2026-02-20T12:00:00Z', is_published: true
+    },
+    {
+      id: 'f6', title: 'How to Become a Freelance Full-Stack Developer in 2026',
+      slug: 'become-freelance-fullstack-developer-2026', category: 'Career & Freelancing',
+      excerpt: 'A complete guide on building your portfolio, finding clients, and earning as a full-stack developer freelancer.',
+      tags: ['Freelancing', 'Career', 'Portfolio'], cover_image_url: DEFAULT_COVER_IMAGES[5], views_count: 532, published_at: '2026-01-10T12:00:00Z', is_published: true
+    },
   ];
 
   const displayedPosts = posts.length > 0 ? posts : fallbackPosts;
+  const displayCategories = allCategories.length > 1 ? allCategories : ['All', 'Software Development', 'Artificial Intelligence', 'Web Development', 'Backend Engineering', 'Databases', 'Career & Freelancing'];
 
-  const filtered = activeTag === 'All'
+  const filtered = activeCategory === 'All'
     ? displayedPosts
-    : displayedPosts.filter(p => {
-      const tags = Array.isArray(p.tags) ? p.tags : (p.tags ? [p.tags] : []);
-      return tags.includes(activeTag);
-    });
+    : displayedPosts.filter(p => p.category === activeCategory);
 
   const paginated = filtered.slice(0, page * PER_PAGE);
   const hasMore = paginated.length < filtered.length;
@@ -111,28 +117,30 @@ export const Blog = () => {
         {/* Page Header */}
         <div className="flex flex-col items-start gap-3 mb-12">
           <div className="text-xs font-bold text-[#22D3EE] tracking-widest uppercase flex items-center gap-1.5 px-3 py-1 bg-[#22D3EE]/10 border border-[#22D3EE]/20 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" />
-            Engineering Journal
+            <Sparkles className="w-3.5 h-3.5" /> Engineering Journal
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Articles & Technical Insights</h1>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+            Articles & Technical Insights
+          </h1>
           <p className="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-            In-depth engineering tutorials, architectural case studies, performance optimizations, and full-stack software development patterns by Khizar Ahmad.
+            Software development tutorials, AI insights, SaaS architecture case studies, and technology perspectives by
+            <strong className="text-slate-300"> Khizar Ahmad</strong>.
           </p>
         </div>
 
-        {/* Tag Filter Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none select-none">
-          {(allTags.length > 1 ? allTags : ['All', 'React', 'NestJS', 'PostgreSQL', 'Architecture', 'Performance', 'SaaS']).map(tag => (
+        {/* Category Filter — scrollable */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-10 scrollbar-none select-none">
+          {displayCategories.map(cat => (
             <button
-              key={tag}
-              onClick={() => { setActiveTag(tag); setPage(1); }}
-              className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wider border transition whitespace-nowrap ${
-                activeTag === tag
+              key={cat}
+              onClick={() => { setActiveCategory(cat); setPage(1); }}
+              className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wide border transition-all whitespace-nowrap ${
+                activeCategory === cat
                   ? 'bg-[#132237] border-[#22D3EE]/50 text-[#22D3EE] shadow-[0_0_15px_rgba(34,211,238,0.1)]'
                   : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
               }`}
             >
-              {tag}
+              {cat === 'All' ? <span className="flex items-center gap-1.5"><Layers className="w-3 h-3" /> All Articles</span> : cat}
             </button>
           ))}
         </div>
@@ -140,7 +148,7 @@ export const Blog = () => {
         {/* Blog Grid */}
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="w-12 h-12 border-4 border-[#22D3EE] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-12 h-12 border-4 border-[#22D3EE] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : paginated.length > 0 ? (
           <>
@@ -148,22 +156,28 @@ export const Blog = () => {
               {paginated.map((post, idx) => {
                 const coverImg = post.cover_image_url || DEFAULT_COVER_IMAGES[idx % DEFAULT_COVER_IMAGES.length];
                 const postTags = Array.isArray(post.tags) ? post.tags : (post.tags ? [post.tags] : []);
+                const bgGradient = CATEGORY_COLORS[post.category] || 'from-[#0B1524] to-[#132237]';
+
                 return (
                   <Link
                     key={post.id || post.slug}
                     to={`/blog/${post.slug}`}
-                    className="rounded-2xl border border-slate-800/80 bg-[#0B1524]/60 overflow-hidden hover:border-[#22D3EE]/50 hover:shadow-[0_8px_30px_rgba(34,211,238,0.08)] transition duration-500 group flex flex-col"
+                    className="rounded-2xl border border-slate-800/80 bg-[#0B1524]/60 overflow-hidden hover:border-[#22D3EE]/40 hover:shadow-[0_8px_40px_rgba(34,211,238,0.07)] transition-all duration-500 group flex flex-col"
                   >
-                    <div className="aspect-[16/10] bg-slate-900 relative overflow-hidden">
+                    {/* Cover Image */}
+                    <div className={`aspect-[16/10] bg-gradient-to-tr ${bgGradient} relative overflow-hidden`}>
                       <img
                         src={coverImg}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-700 brightness-95 group-hover:brightness-100"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-700 brightness-90 group-hover:brightness-100"
                         loading="lazy"
+                        onError={e => { e.target.style.display = 'none'; }}
                       />
-                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#060D18]/80 backdrop-blur-md border border-[#22D3EE]/30 rounded-lg text-[10px] font-mono font-semibold uppercase tracking-wider text-[#22D3EE]">
-                        Article
-                      </div>
+                      {post.category && (
+                        <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#060D18]/80 backdrop-blur-md border border-[#22D3EE]/30 rounded-lg text-[10px] font-bold uppercase tracking-wider text-[#22D3EE] max-w-[180px] truncate">
+                          {post.category}
+                        </div>
+                      )}
                     </div>
 
                     <div className="p-6 flex flex-col flex-grow gap-3">
@@ -188,7 +202,7 @@ export const Blog = () => {
                         </span>
                         {post.views_count > 0 && (
                           <span className="flex items-center gap-1.5">
-                            <Eye className="w-3.5 h-3.5 text-slate-400" />
+                            <Eye className="w-3.5 h-3.5" />
                             {post.views_count.toLocaleString()} views
                           </span>
                         )}
@@ -196,8 +210,7 @@ export const Blog = () => {
                     </div>
 
                     <div className="px-6 pb-5 text-xs font-bold text-[#22D3EE] flex items-center gap-1 group-hover:gap-2.5 transition-all">
-                      <span>Read Full Article</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      Read Full Article <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </Link>
                 );
@@ -218,8 +231,8 @@ export const Blog = () => {
         ) : (
           <div className="text-center p-16 border border-dashed border-slate-800 rounded-2xl text-slate-500 bg-[#0B1524]/20">
             <BookOpen className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-            <p className="text-md font-bold text-slate-300">No articles found for this filter.</p>
-            <button onClick={() => setActiveTag('All')} className="mt-4 text-xs text-[#22D3EE] hover:underline font-bold">
+            <p className="text-md font-bold text-slate-300">No articles found in this category.</p>
+            <button onClick={() => setActiveCategory('All')} className="mt-4 text-xs text-[#22D3EE] hover:underline font-bold">
               Show All Articles
             </button>
           </div>
