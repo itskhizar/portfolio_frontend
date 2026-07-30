@@ -154,7 +154,7 @@ export const Blog = () => {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
               {paginated.map((post, idx) => {
-                const coverImg = post.cover_image_url || DEFAULT_COVER_IMAGES[idx % DEFAULT_COVER_IMAGES.length];
+                const coverImg = post.cover_image_url || post.cover_image || post.image_url || post.thumbnail_url || post.featured_image || DEFAULT_COVER_IMAGES[idx % DEFAULT_COVER_IMAGES.length];
                 const postTags = Array.isArray(post.tags) ? post.tags : (post.tags ? [post.tags] : []);
                 const bgGradient = CATEGORY_COLORS[post.category] || 'from-[#0B1524] to-[#132237]';
 

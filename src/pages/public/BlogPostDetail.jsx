@@ -173,10 +173,10 @@ export const BlogPostDetail = () => {
     );
   }
 
-  const rawHtml = article.body_html || article.content || '';
+  const rawHtml = article.body_html || article.content || article.body || '';
   const textLength = rawHtml.replace(/<[^>]+>/g, '').split(/\s+/).filter(Boolean).length;
   const estimatedReadTime = Math.max(1, Math.ceil(textLength / 200));
-  const coverImage = article.cover_image_url || DEFAULT_COVER_IMAGE;
+  const coverImage = article.cover_image_url || article.cover_image || article.image_url || article.thumbnail_url || article.featured_image || DEFAULT_COVER_IMAGE;
   const articleTags = Array.isArray(article.tags) ? article.tags : (article.tags ? [article.tags] : []);
 
   return (

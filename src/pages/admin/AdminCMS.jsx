@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   User, Code, Compass, Image, Award, Plus, Trash2, Edit3, Save,
-  Loader2, RefreshCw, FileCode2, GraduationCap
+  Loader2, RefreshCw, FileCode2, GraduationCap, Upload
 } from 'lucide-react';
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
@@ -35,6 +35,39 @@ export default function AdminCMS() {
   const [editingItem, setEditingItem] = useState(null);
   const [cmsForm, setCmsForm] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const handleDirectUpload = async (e, fieldName) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      addToast('Image file must be under 10MB.', 'error');
+      return;
+    }
+
+    setUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('folder', 'portfolio');
+
+      const res = await api.post('/uploads', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      if (res.data?.url) {
+        setCmsForm(prev => ({ ...prev, [fieldName]: res.data.url }));
+        addToast('Uploaded directly to Cloudinary portfolio folder!', 'success');
+      }
+    } catch (err) {
+      const errMsg = err?.response?.data?.message || 'Cloudinary upload failed.';
+      addToast(errMsg, 'error');
+    } finally {
+      setUploadingImage(false);
+      if (e.target) e.target.value = '';
+    }
+  };
 
   const loadCMSData = useCallback(async () => {
     setLoading(true);
@@ -345,17 +378,26 @@ export default function AdminCMS() {
                   <label className={labelCls}>Full Description (Markdown)</label>
                   <textarea rows={5} value={cmsForm.full_description || ''} onChange={e => setCmsForm({ ...cmsForm, full_description: e.target.value })} className={`${inputCls} resize-none font-mono text-xs`} />
                 </div>
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { key: 'image_url', label: 'Cover Image URL' },
-                    { key: 'repository_url', label: 'Repository URL' },
-                    { key: 'live_demo_url', label: 'Live Demo URL' },
-                  ].map(f => (
-                    <div key={f.key}>
-                      <label className={labelCls}>{f.label}</label>
-                      <input type="text" value={cmsForm[f.key] || ''} onChange={e => setCmsForm({ ...cmsForm, [f.key]: e.target.value })} className={inputCls} placeholder="https://..." />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className={labelCls}>Cover Image URL / File Upload</label>
+                    <div className="flex gap-2 items-center">
+                      <input type="text" value={cmsForm.image_url || ''} onChange={e => setCmsForm({ ...cmsForm, image_url: e.target.value })} className={inputCls} placeholder="https://..." />
+                      <label className="flex-shrink-0 cursor-pointer px-3 py-2.5 bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 text-cyan-400 font-bold text-xs rounded-xl transition flex items-center gap-1.5 select-none">
+                        {uploadingImage ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                        <span>Upload</span>
+                        <input type="file" accept="image/*" className="hidden" onChange={e => handleDirectUpload(e, 'image_url')} disabled={uploadingImage} />
+                      </label>
                     </div>
-                  ))}
+                  </div>
+                  <div>
+                    <label className={labelCls}>Repository URL</label>
+                    <input type="text" value={cmsForm.repository_url || ''} onChange={e => setCmsForm({ ...cmsForm, repository_url: e.target.value })} className={inputCls} placeholder="https://github.com/..." />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Live Demo URL</label>
+                    <input type="text" value={cmsForm.live_demo_url || ''} onChange={e => setCmsForm({ ...cmsForm, live_demo_url: e.target.value })} className={inputCls} placeholder="https://..." />
+                  </div>
                 </div>
                 <div>
                   <label className={labelCls}>Technologies (comma-separated) *</label>
