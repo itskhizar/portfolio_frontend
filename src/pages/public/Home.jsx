@@ -528,7 +528,7 @@ export const Home = () => {
       <section className="py-8 bg-[#040912] border-y border-[#1E3A5F]/40 relative z-20">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-8 grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
           {[
-            { icon: 'school', title: 'BS CS Graduate', sub: 'AWKUM University' },
+            { icon: 'school', title: 'BS CS Graduate', sub: 'Hazara University' },
             { icon: 'code_blocks', title: 'Software Engineer', sub: 'Full-Stack Architecture' },
             { icon: 'rocket_launch', title: '6+ Live Apps', sub: 'Production Systems' },
             { icon: 'public', title: 'Global Clients', sub: 'UK & International' },
