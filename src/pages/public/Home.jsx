@@ -975,71 +975,122 @@ export const Home = () => {
 
       {/* ────────────────────────────────────────── CLIENT REVIEWS ────────────────────────────────────────── */}
       {displayedReviews.length > 0 && (
-        <section className="py-24 bg-[#040912]" id="reviews">
+        <section className="py-20 bg-[#040912]" id="reviews">
           <div className="max-w-[1280px] mx-auto px-6 sm:px-8">
-            <span className="font-mono text-[#22D3EE] text-[11.5px] uppercase tracking-[0.25em] font-bold block mb-3">// Client Feedback</span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F1F5F9] mb-16 tracking-tight">Client Sentiment</h2>
 
-            <div className="grid lg:grid-cols-12 gap-8 items-start">
-              {/* Featured Review */}
-              <div className="lg:col-span-8 bg-[#0B1423] p-10 sm:p-12 rounded-3xl border border-[#1E3A5F]/60 relative overflow-hidden group shadow-lg">
-                <div className="absolute top-0 right-0 p-8 text-[#22D3EE] opacity-[0.03] select-none pointer-events-none">
-                  <span className="material-symbols-outlined text-[150px] font-light leading-none">format_quote</span>
+            {/* Heading */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div>
+                <span className="font-mono text-[#22D3EE] text-[11px] uppercase tracking-[0.25em] font-bold block mb-2">// Client Feedback</span>
+                <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight">Client Sentiment</h2>
+              </div>
+              <Link
+                to="/reviews"
+                className="flex items-center gap-1.5 font-mono text-xs text-[#22D3EE] hover:text-white border border-[#22D3EE]/30 hover:border-[#22D3EE] px-4 py-2 rounded-xl transition-all duration-200 self-start sm:self-auto"
+              >
+                View All Reviews <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-5 items-start">
+
+              {/* Featured Review — large card */}
+              <div className="lg:col-span-7 bg-[#0B1423] p-8 rounded-2xl border border-[#1E3A5F]/60 relative overflow-hidden shadow-lg">
+                <div className="absolute top-0 right-0 p-6 text-[#22D3EE] opacity-[0.04] select-none pointer-events-none">
+                  <span className="material-symbols-outlined text-[120px] font-light leading-none">format_quote</span>
                 </div>
                 <div className="relative z-10 flex flex-col h-full">
-                  <div className="flex gap-1.5 text-[#22D3EE] mb-8">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <span key={star} className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                  {/* Stars */}
+                  <div className="flex gap-1 text-[#22D3EE] mb-5">
+                    {[1,2,3,4,5].map(s => (
+                      <span key={s} className="material-symbols-outlined text-base" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                     ))}
                   </div>
-                  <p className="font-heading text-2xl sm:text-3xl leading-relaxed text-[#f1f5f9] italic mb-10 font-medium">
+                  {/* Quote — concise, max 2 lines */}
+                  <p className="font-heading text-lg sm:text-xl leading-relaxed text-[#E2E8F0] italic mb-6 line-clamp-3">
                     "{getReviewComment(displayedReviews[currentReviewIndex])}"
                   </p>
-                  <div className="mt-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-6 border-t border-[#1E3A5F]/20">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 flex items-center justify-center text-[#22D3EE] font-bold text-lg">
+                  {/* Reviewer + controls */}
+                  <div className="flex items-center justify-between gap-4 pt-5 border-t border-[#1E3A5F]/20 mt-auto">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 flex items-center justify-center text-[#22D3EE] font-bold">
                         {displayedReviews[currentReviewIndex].reviewer_name.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-bold text-[#F1F5F9]">{displayedReviews[currentReviewIndex].reviewer_name}</p>
-                        <p className="font-mono text-[10.5px] text-[#94A3B8] uppercase tracking-wider font-semibold">{displayedReviews[currentReviewIndex].project_category}</p>
+                        <p className="font-bold text-sm text-[#F1F5F9]">{displayedReviews[currentReviewIndex].reviewer_name}</p>
+                        <p className="font-mono text-[10px] text-[#64748B] uppercase tracking-wider">{displayedReviews[currentReviewIndex].project_category}</p>
                       </div>
                     </div>
-
                     {/* Carousel Controls */}
                     <div className="flex gap-2">
-                      <button onClick={prevReview} className="w-10 h-10 rounded-xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:text-[#22D3EE] bg-[#060D18] flex items-center justify-center transition-all duration-300">
-                        <ChevronLeft className="w-5 h-5 text-[#94A3B8] hover:text-[#22D3EE]" />
+                      <button onClick={prevReview} className="w-9 h-9 rounded-xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] bg-[#060D18] flex items-center justify-center transition-all duration-300 group">
+                        <ChevronLeft className="w-4 h-4 text-[#64748B] group-hover:text-[#22D3EE]" />
                       </button>
-                      <button onClick={nextReview} className="w-10 h-10 rounded-xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] hover:text-[#22D3EE] bg-[#060D18] flex items-center justify-center transition-all duration-300">
-                        <ChevronRight className="w-5 h-5 text-[#94A3B8] hover:text-[#22D3EE]" />
+                      <button onClick={nextReview} className="w-9 h-9 rounded-xl border border-[#1E3A5F]/60 hover:border-[#22D3EE] bg-[#060D18] flex items-center justify-center transition-all duration-300 group">
+                        <ChevronRight className="w-4 h-4 text-[#64748B] group-hover:text-[#22D3EE]" />
                       </button>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Stacked reviews */}
-              <div className="lg:col-span-4 flex flex-col gap-6">
-                {displayedReviews.filter((_, idx) => idx !== currentReviewIndex).slice(0, 2).map((rev, idx) => (
-                  <div key={idx} className="bg-[#0B1423] p-8 rounded-3xl border border-[#1E3A5F]/60 hover:border-[#22D3EE]/30 transition-all duration-300">
-                    <p className="text-[#94A3B8] text-[13.5px] leading-relaxed italic mb-6">"{getReviewComment(rev)}"</p>
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-9 h-9 rounded-xl bg-[#22D3EE]/5 border border-[#22D3EE]/20 flex items-center justify-center text-[#22D3EE] text-sm font-bold">
-                        {rev.reviewer_name.charAt(0)}
-                      </div>
-                      <div>
-                        <p className="font-bold text-xs text-[#F1F5F9]">{rev.reviewer_name}</p>
-                        <p className="font-mono text-[9px] text-[#94A3B8] uppercase tracking-wider font-semibold">{rev.project_category}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+              {/* Sidebar mini-cards — clickable to set as featured */}
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                {displayedReviews
+                  .filter((_, idx) => idx !== currentReviewIndex)
+                  .slice(0, 3)
+                  .map((rev, idx) => {
+                    const realIdx = displayedReviews.findIndex(r => r === rev);
+                    const quote = getReviewComment(rev);
+                    const shortQuote = quote.length > 110 ? quote.slice(0, 110).trimEnd() + '…' : quote;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => setCurrentReviewIndex(realIdx)}
+                        className="text-left bg-[#0B1423] p-5 rounded-2xl border border-[#1E3A5F]/60 hover:border-[#22D3EE]/50 hover:bg-[#0F2236] transition-all duration-300 group"
+                      >
+                        {/* Stars */}
+                        <div className="flex gap-0.5 text-[#22D3EE] mb-2">
+                          {[1,2,3,4,5].map(s => (
+                            <span key={s} className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                          ))}
+                        </div>
+                        <p className="text-[#94A3B8] text-[12.5px] leading-relaxed italic mb-3 group-hover:text-[#CBD5E1] transition-colors">"{shortQuote}"</p>
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-[#22D3EE]/8 border border-[#22D3EE]/20 flex items-center justify-center text-[#22D3EE] text-xs font-bold flex-shrink-0">
+                            {rev.reviewer_name.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-bold text-[11px] text-[#E2E8F0] group-hover:text-white transition-colors">{rev.reviewer_name}</p>
+                            <p className="font-mono text-[9px] text-[#475569] uppercase tracking-wider">{rev.project_category}</p>
+                          </div>
+                          <span className="material-symbols-outlined text-[13px] text-[#475569] group-hover:text-[#22D3EE] ml-auto transition-colors">chevron_right</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+
+                {/* Dot indicator */}
+                <div className="flex justify-center gap-2 pt-1">
+                  {displayedReviews.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCurrentReviewIndex(idx)}
+                      className={`rounded-full transition-all duration-300 ${
+                        idx === currentReviewIndex
+                          ? 'w-6 h-1.5 bg-[#22D3EE]'
+                          : 'w-1.5 h-1.5 bg-[#1E3A5F] hover:bg-[#22D3EE]/50'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
+
             </div>
           </div>
         </section>
       )}
+
 
       {/* ────────────────────────────────────────── LATEST INSIGHTS ────────────────────────────────────────── */}
       {displayedBlogs.length > 0 && (

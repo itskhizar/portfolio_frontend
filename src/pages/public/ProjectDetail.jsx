@@ -8,6 +8,7 @@ import {
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { formatExternalUrl } from '../../utils/urlHelper';
+import { getVisitorFingerprint, getLikedProjects, setProjectLiked } from '../../utils/fingerprint';
 
 const TABS = ['overview', 'reviews', 'write-review'];
 
@@ -18,7 +19,12 @@ export const ProjectDetail = () => {
   const [project, setProject] = useState(null);
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [liked, setLiked] = useState(false);
+  const [liked, setLiked] = useState(() => Boolean(getLikedProjects()[id]));
+
+  useEffect(() => {
+    setLiked(Boolean(getLikedProjects()[id]));
+  }, [id]);
+
   const [reviews, setReviews] = useState([]);
   const [activeImageIndex, setActiveImageIndex] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
@@ -95,14 +101,19 @@ export const ProjectDetail = () => {
 
   const handleLike = async () => {
     if (liked) return;
+
+    // Optimistic UI update
+    setProject(prev => prev ? { ...prev, likes_count: (prev.likes_count || 0) + 1 } : null);
+    setLiked(true);
+    setProjectLiked(id);
+
     try {
-      await api.post(`/portfolio-projects/${displayedProject.id}/like`, {
-        visitor_fingerprint: 'local-session-hash-visitor',
-        fingerprint: 'local-session-hash-visitor',
+      await api.post(`/portfolio-projects/${id}/like`, {
+        visitor_fingerprint: getVisitorFingerprint(),
+        fingerprint: getVisitorFingerprint(),
       });
-      setProject(prev => prev ? { ...prev, likes_count: (prev.likes_count || 0) + 1 } : null);
-      setLiked(true);
     } catch {
+      // Keep liked state active
       setLiked(true);
     }
   };

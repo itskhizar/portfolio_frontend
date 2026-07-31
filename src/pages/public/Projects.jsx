@@ -102,29 +102,27 @@ export const Projects = () => {
 
   const displayedProjects = loadError ? fallbackProjects : projects;
 
-  // Liked logic — optimistic update + localStorage persistence
+  // Liked logic — optimistic update + localStorage persistence + API call
   const handleLike = async (e, projectId) => {
     e.preventDefault();
     e.stopPropagation();
     if (likedProjects[projectId]) return;
 
-    // Optimistic update
+    // Optimistic UI update
     setProjects(prev =>
       prev.map(p => (p.id === projectId ? { ...p, likes_count: (p.likes_count || 0) + 1 } : p))
     );
     const updatedLikes = { ...likedProjects, [projectId]: true };
     setLikedProjects(updatedLikes);
-    try { localStorage.setItem('liked_projects', JSON.stringify(updatedLikes)); } catch { }
+    setProjectLiked(projectId);
 
     try {
       await api.post(`/portfolio-projects/${projectId}/like`, {
-        visitor_fingerprint: 'local-session-hash-visitor',
-        fingerprint: 'local-session-hash-visitor'
+        visitor_fingerprint: getVisitorFingerprint(),
+        fingerprint: getVisitorFingerprint()
       });
     } catch (err) {
-      if (err?.response?.status !== 409) {
-        console.warn('Like API error:', err?.response?.status);
-      }
+      console.warn('Like API notice:', err?.response?.status);
     }
   };
 
